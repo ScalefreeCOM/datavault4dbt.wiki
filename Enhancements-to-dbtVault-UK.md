@@ -6,6 +6,8 @@ At [Scalefree](http://www.scalefree.com), we are using a wide range of vendor so
 
 The same applies with dbtVault-UK. We have been using the package over the years with multiple clients and, based on this experience, started to work on an enhanced version of it, Scalefree dbtVault. In this document, we are describing the differences to the initial version of dbtVault-UK, developed by Datavault-UK, and the reasoning behind our modifications.
 
+We decided to create and modify a fork of dbtVault-UK as some of our changes are in the design of the package and might affect existing dbtVault-UK users. On the other hand, we also decided to open source our enhanced version under the same Apache 2.0 license to the advantage of the dbtVault community. 
+
 ## Enhancements to System Attributes
 
 ### Record Source Table Code
