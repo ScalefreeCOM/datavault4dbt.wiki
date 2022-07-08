@@ -68,11 +68,13 @@ In dbtVault-UK, a constant salt is used to make the hash function more secure
 Hash functions don't have the purpose to make data more secure to external forces. Salt can be left out as internal employees would have access to the salt and therefore it does not increase security in any way. See [here](https://blog.scalefree.com/2018/06/13/still-struggling-with-gdpr/) for better advice.
 
 FIXME multi-active satellite group-wise
-FIXME links and null values and filtering
+FIXME links and null values and filtering (and hubs)?
 FIXME what else? 
 FIXME go through best practice document https://dbtvault.readthedocs.io/en/latest/best_practices/
 FIXME as-of date -> PIT, sdts introduced
 FIXME virtual end -date
+
+fixme added support sha-1
 
 
 fixme satellites: initial load grabs multiple batches at once
@@ -82,5 +84,9 @@ fixme satellites: added a virtual load end date
 fixme satellites: version 0 and version 1 satellite template(virtual LEDTS)
 fixme satellites: added a non-historized satellite template
 
-fixme replaced pit macro by faster option (fast loading, querying), based on the book, partitioned by type code to support temporal and quality pits, 
+fixme replaced pit macro by faster option (fast loading, querying), based on the book, partitioned by type code to support temporal and quality pits, support for logarithmic PIT table including maintenance functions
+
+
+fixme replaced effectivity satellite
+
 
