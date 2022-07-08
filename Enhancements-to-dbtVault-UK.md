@@ -75,3 +75,12 @@ FIXME as-of date -> PIT, sdts introduced
 FIXME virtual end -date
 
 
+fixme satellites: initial load grabs multiple batches at once
+fixme satellites: fixed multiple issues by replacing the whole code
+fixme satellites: added ghost records
+fixme satellites: added a virtual load end date
+fixme satellites: version 0 and version 1 satellite template(virtual LEDTS)
+fixme satellites: added a non-historized satellite template
+
+fixme replaced pit macro by faster option (fast loading, querying), based on the book, partitioned by type code to support temporal and quality pits, 
+
