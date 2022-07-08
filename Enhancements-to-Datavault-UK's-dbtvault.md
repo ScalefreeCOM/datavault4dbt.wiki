@@ -14,13 +14,22 @@ dbtVault suggests using a code for your record source. This can be anything that
 
 Not recommended, instead use a combination of an abbreviation of the record source name and account identifier. E. g. when having multiple Salesforce systems, each one gets it’s own account identifier number. When not naturally given, this can be a surrogate number uniquely identifying the account.
 
+FIXME 
 
 ## Enhancements to Hash Keys and Hash Diffs
 
-Alphabetical Sorting of Hashdiff columns: dbtVault recommends that all columns contained in a hashdiff should be alphabetically sorted. This is sorting mechanism is implemented in the dbtvault.hash macro for hashdiffs by default. 
-Not recommended, because when new attributes are added to a satellite, the columns contained in a hashdiff would change its order due to the alphabetical order. To avoid the need of recalculating the hashdiff for all old records, instead the order of the hashdiff columns should be defined in the metadata. When a new attribute is added, it can be appended to this list of columns in the metadata and the old hashdiffs do not need to be recalculated. 
-Alphabetical sorting of link hashkeys: dbtVault recommends that the primary keys of the hubs referred by a link are sorted alphabetically when calculating the links hashkey. 
-The same recommendation as above, order of hashing contents should be defined in the metadata. 
+### Alphabetical Sorting of Hashdiff columns
+
+dbtVault recommends that all columns contained in a hashdiff should be alphabetically sorted. This is sorting mechanism is implemented in the dbtvault.hash macro for hashdiffs by default.
+
+This code has been modified, as it is best practice to **control** the order of descriptive attributes used in the calculation of the hash diff value by a sort order in the metadata. First, the order doesn't really matter, as long as it is stable (it should not change). By controlling the meta-data sort order, it is possible to create a future-proof hash diff that doesn't change, even if the satellite is being modified. This is described in section 11.2.5.1, "Maintaining the Hash Diffs" on page 367 of the book "Building a Scalable Data Warehouse with Data Vault 2.0". A list of descriptive attributes ordered alphabetically would limit or prevent the option of creating such hash diff. 
+ 
+### Alphabetical sorting of link hashkeys
+
+dbtVault recommends that the primary keys of the hubs referred by a link are sorted alphabetically when calculating the links hashkey. 
+
+The same recommendation as above, order of hashing contents should be defined in the metadata to allow changes to link structure while limiting change impact.
+
 Storing hash values as datatype BINARY: dbtVault casts hash values in their dbtvault.hash macro as binary datatype.
 This should be made optional since CHAR(32) is better compatible with tools like Rapidminer or biztalk.
 Hash strings: The dbtvault.hash macro allows to set a concat string and a null placeholder string for multicolumn hashing. By default “||” is used as a concat string and “^^” is used as a null placeholder string. 
