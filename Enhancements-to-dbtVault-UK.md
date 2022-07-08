@@ -64,3 +64,4 @@ FIXME multi-active satellite group-wise
 FIXME links and null values and filtering
 FIXME what else? 
 FIXME go through best practice document https://dbtvault.readthedocs.io/en/latest/best_practices/
+FIXME as-of date -> PIT, sdts introduced
