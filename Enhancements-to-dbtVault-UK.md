@@ -8,6 +8,13 @@ The same applies with dbtVault-UK. We have been using the package over the years
 
 We decided to create and modify a fork of dbtVault-UK as some of our changes are in the design of the package and might affect existing dbtVault-UK users. On the other hand, we also decided to open source our enhanced version under the same Apache 2.0 license to the advantage of the dbtVault community. 
 
+## Enhancements to Staging Area
+
+fixme stage - prejoining
+fixme handle missing columns from source data by adding null values
+fixme ghost records for unknown and errorounous cases
+fixme added zero key
+
 ## Enhancements to System Attributes
 
 ### Record Source Table Code
@@ -52,7 +59,7 @@ By doing so, the goal is to prevent duplicate hash values when dealing with NULL
 
 This has been enhanced by extending by filtering and replacing escape characters to avoid hash key (and diff) collisions. 
 
-FIXME what about quote character? we actually define 3 characters and then search fo rhte delimiters (not just hte escape character)
+FIXME what about quote character? we actually define 3 characters and then search fo rhte delimiters (not just hte escape character) - this is done, hard-code
  
 ### Use salts to make hashes more secure
 
@@ -65,3 +72,6 @@ FIXME links and null values and filtering
 FIXME what else? 
 FIXME go through best practice document https://dbtvault.readthedocs.io/en/latest/best_practices/
 FIXME as-of date -> PIT, sdts introduced
+FIXME virtual end -date
+
+
