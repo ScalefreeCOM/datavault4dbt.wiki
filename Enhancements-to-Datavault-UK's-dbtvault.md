@@ -14,7 +14,7 @@ dbtVault suggests using a code for your record source. This can be anything that
 
 Not recommended, instead use a combination of an abbreviation of the record source name and account identifier. E. g. when having multiple Salesforce systems, each one gets it’s own account identifier number. When not naturally given, this can be a surrogate number uniquely identifying the account.
 
-FIXME 
+FIXME are the recordsources used by dbtvault-uk? for queries, in the PK or what?
 
 ## Enhancements to Hash Keys and Hash Diffs
 
@@ -30,9 +30,30 @@ dbtVault recommends that the primary keys of the hubs referred by a link are sor
 
 The same recommendation as above, order of hashing contents should be defined in the metadata to allow changes to link structure while limiting change impact.
 
-Storing hash values as datatype BINARY: dbtVault casts hash values in their dbtvault.hash macro as binary datatype.
-This should be made optional since CHAR(32) is better compatible with tools like Rapidminer or biztalk.
-Hash strings: The dbtvault.hash macro allows to set a concat string and a null placeholder string for multicolumn hashing. By default “||” is used as a concat string and “^^” is used as a null placeholder string. 
-Already a good practice, but should be extended by filtering and replacing escape characters to avoid breaking the code. This can be easily achieved by regular expression filtering. 
-Use salts to make hashes more secure: Constant salt that is saved securely to make hash function more secure
-Hash functions dont have the purpose to make data more secure to external forces. Salt can be left out as internal employees would have the salt and therefor it does not help security in any way. See [here](https://blog.scalefree.com/2018/06/13/still-struggling-with-gdpr/) for better advice.
+### Storing hash values as datatype BINARY
+
+dbtVault casts hash values in their dbtvault.hash macro to binary datatype.
+
+Storing the hash keys and hash diffs using binary datatypes is a valid option and we see the trend in the industry to do so. However, there is also a risk associated with it: if binary datatypes are used instead of fixed length characters, all tools that load (and query) the Raw Data Vault and the Business Vault must support the binary data type. In many scenarios, this is not the case. For example, in the Microsoft stack, T-SQL, SSIS, C# all support the binary datatype. However, Biztalk Server, which is used to process real-time messages into the Raw Data Vault, only supports basic datatypes, such as integers, numerics, and characters. But not binary. 
+
+The same applies to many data mining tools, used for loading the Business Vault. For example, Rapidminer also only supports basic datatypes. 
+
+Therefore, the Scalefree dbtVault version provides the option to use either binary or character datatypes.
+
+FIXME: char(32) and char(40)? MD5. vs SHA-1
+
+### Hash strings
+
+The dbtvault.hash macro allows to set a concat string and a null placeholder string for multicolumn hashing. By default “||” is used as a concat string and “^^” is used as a null placeholder string. 
+
+By doing so, the goal is to prevent duplicate hash values when dealing with NULL values in the incoming data. However, the issue is that the approach doesn't prevent the case when one of the used placeholders are provided by the datasource (e.g. “^^” is delivered by the source). 
+
+This has been enhanced by extending by filtering and replacing escape characters to avoid hash key (and diff) collisions. 
+
+FIXME what about quote character? we actually define 3 characters and then search fo rhte delimiters (not just hte escape character)
+ 
+### Use salts to make hashes more secure
+
+In dbtVault, a constant salt is used to make the hash function more secure
+
+Hash functions don't have the purpose to make data more secure to external forces. Salt can be left out as internal employees would have access to the salt and therefore it does not increase security in any way. See [here](https://blog.scalefree.com/2018/06/13/still-struggling-with-gdpr/) for better advice.
