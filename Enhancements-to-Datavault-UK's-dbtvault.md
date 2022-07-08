@@ -57,3 +57,8 @@ FIXME what about quote character? we actually define 3 characters and then searc
 In dbtVault, a constant salt is used to make the hash function more secure
 
 Hash functions don't have the purpose to make data more secure to external forces. Salt can be left out as internal employees would have access to the salt and therefore it does not increase security in any way. See [here](https://blog.scalefree.com/2018/06/13/still-struggling-with-gdpr/) for better advice.
+
+FIXME multi-active satellite group-wise
+FIXME links and null values and filtering
+FIXME what else? 
+FIXME go through best practice document https://dbtvault.readthedocs.io/en/latest/best_practices/
