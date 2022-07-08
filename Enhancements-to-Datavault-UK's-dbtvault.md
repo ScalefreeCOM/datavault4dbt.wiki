@@ -8,7 +8,10 @@ The same applies with dbtvault. We have been using the package over the years wi
 
 ## Enhancements to System Attributes
 
-Record source table code: dbtVault suggests using a code for your record source. This can be anything that makes sense for your particular context, though usually an integer or alpha-numeric value works well. The code often gets used to look up the full table name in a reference table. 
+### Record Source Table Code
+
+dbtVault suggests using a code for your record source. This can be anything that makes sense for your particular context, though usually an integer or alpha-numeric value works well. The code often gets used to look up the full table name in a reference table. 
+
 Not recommended, instead use a combination of an abbreviation of the record source name and account identifier. E. g. when having multiple Salesforce systems, each one gets it’s own account identifier number. When not naturally given, this can be a surrogate number uniquely identifying the account.
 
 
