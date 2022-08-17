@@ -317,6 +317,20 @@ Features:
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and nh-link column names
 
+        {%- macro nh_link(link_hashkey, foreign_hashkeys, payload, source_models, src_ldts=none, src_rsrc=none) -%}
+        
+        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+
+        {{- adapter.dispatch('nh_link', 'dbtvault_scalefree')(link_hashkey=link_hashkey,
+                                                            payload=payload, 
+                                                            foreign_hashkeys=foreign_hashkeys,
+                                                            src_ldts=src_ldts, 
+                                                            src_rsrc=src_rsrc,
+                                                            source_models=source_models) -}}
+
+        {%- endmacro -%}
+
 <table border = "1" cellpadding = "5">
 <tr>
 <th>Parameters</th>
@@ -396,11 +410,418 @@ Features:
 </table>
 
 ## Satellites
-
 ***
+#### v0
+This macro creates a standard satellite version 0, meaning that it should be materialized as an incremental table. It should beapplied 'on top' of the staging layer, and is either connected to a Hub or a Link. On top of each version 0 satellite, a version 1 satellite should be created, using the sat_v1 macro. This extends the v0 satellite by a virtually calculated load end date. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
+
+Features:
+* Can handle multiple updates per batch, without loosing intermediate changes. Therefor initial loading is supported.
+* Using a dynamic high-water-mark to optimize loading performance of multiple loads
+
+        {%- macro sat_v0(parent_hashkey, src_hashdiff, src_payload, source_model, src_ldts=none, src_rsrc=none) -%}
+        
+        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+
+        {{ adapter.dispatch('sat_v0', 'dbtvault_scalefree')(parent_hashkey=parent_hashkey, 
+                                            src_hashdiff=src_hashdiff,
+                                            src_payload=src_payload,
+                                            src_ldts=src_ldts,
+                                            src_rsrc=src_rsrc,
+                                            source_model=source_model) }}
+
+         {%- endmacro -%}
+
+<table border = "1" cellpadding = "5">
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>parent_hashkey::string</td>
+<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
+
+    Examples:
+        'hk_account_h'          The satellite would be attached to the hub account, which has the
+                                column 'hk_account_h' as a hashkey column.
+
+        'hk_account_contact_l'  The satellite would be attached to the link between account and contact,
+                                which has the column 'hk_account_contact_l' as a hashkey column.
+</td>
+</tr>
+<tr>
+<td>src_hashdiff::string</td>
+<td>Name of the hashdiff column of this satellite, that was created inside the staging area and is
+    calculated out of the entire payload of this satellite. The stage must hold one hashdiff per
+    satellite entity.
+
+    Examples:
+        'hd_account_data_sfdc_s'    Since we recommend naming the hashdiff column similar to the name
+                                    of the satellite entity, just with a prefix, this would be the
+                                    hashdiff column of the data satellite for account.
+</td>
+</tr>
+<tr>
+<td>src_payload::list of strings</td>
+<td>A list of all the descriptive attributes that should be included in this satellite. Needs to be the
+    columns that are feeded into the hashdiff calculation of this satellite.
+
+    Examples:
+        ['name', 'address', 'country', 'phone', 'email']    This satellite would hold the columns 'name',
+                                                            'address', 'country', 'phone' and 'email', coming
+                                                            out of the underlying staging area.
+</td>
+</tr>
+<tr>
+<td>source_model::string</td>
+<td>Name of the underlying staging model, must be available inside dbt as a model. 
+
+    Examples:
+        'stage_account'     This satellite is loaded out of the stage for account.
+</td>
+</tr>
+<tr>
+<td>src_ldts::string </td>
+<td>Name of the ldts column inside the source model. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>Name of the rsrc column inside the source model. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+</table>
+
+#### v1
+This macro calculates a virtualized load end date on top of a version 0 satellite. This column is generated for
+usage in the PIT tables, and only virtualized to follow the insert-only approach. Usually one version 1 sat would
+be created for each version 0 sat. A version 1 satellite should be materialized as a view by default. 
+
+Features: 
+* Calculating a virtualized load-end-date on top of a version 0 satellite
+* Enforces insert-only approach without loosing time ranges for business vault entities
+
+    {%- macro sat_v1(sat_v0, hashkey, hashdiff, src_ldts=none, src_rsrc=none, ledts_alias=none) -%}
+        
+        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+        {%- set src_ledts = dbtvault_scalefree.replace_standard(src_ledts, 'dbtvault_scalefree.ledts_alias', 'ledts') -%}
+
+        {{ adapter.dispatch('sat_v1', 'dbtvault_scalefree')(sat_v0=sat_v0,
+                                            hashkey=hashkey,
+                                            hashdiff=hashdiff,
+                                            src_ldts=src_ldts,
+                                            src_rsrc=src_rsrc,
+                                            ledts_alias=ledts_alias) }}
+
+    {%- endmacro -%}
+
+<table border = "1" cellpadding = "5">
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>sat_v0::string</td>
+<td>Name of the underlying version 0 satellite. 
+
+    Examples:
+        'account_data_sfdc_0_s'     This satellite would be the version 1 satellite of the underlying
+                                    version 0 data satellite for account.
+</td>
+</tr>
+<tr>
+<td>hashkey::string</td>
+<td>Name of the parent hashkey column inside the version 0 satellite. Would either be the hashkey of a hub or a link. Needs to be similar to the 'parent_hashkey' parameter inside the sat_v0 model.
+
+    Examples: 
+        'hk_account_h'          The satellite would be attached to the hub account, which has the
+                                column 'hk_account_h' as a hashkey column.
+
+        'hk_account_contact_l'  The satellite would be attached to the link between account and contact,
+                                which has the column 'hk_account_contact_l' as a hashkey column.
+</td>
+</tr>
+<tr>
+<td>hashdiff::string</td>
+<td>Name of the hashdiff column inside the underlying version 0 satellite. Needs to be similar to the 'src_hashdiff' pararmeter inside the sat_v0 model. 
+
+    Examples:
+        'hd_account_data_sfdc_s'    Since we recommend naming the hashdiff column similar to the name
+                                    of the satellite entity, just with a prefix, this would be the
+                                    hashdiff column of the data satellite for account.
+</td>
+</tr>
+<tr>
+<td>src_ldts::string</td>
+<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>ledts_alias::string</td>
+<td> Desired alias for the load end date column. Is optional, will use the global variable 'dbtvault_scalefree.ledts_alias' if set here.
+</td>
+</tr>
+</table>
+
 
 ### Effectivity
+#### v0
+This macro creates an effectivity satellite version 0 for a link entity, based on the stage data. It can handle multiple loads and is therefor ready for both initial loads on persistent staging areas, and incremental loads on transient staging areas. This version is the 0 version, because it does not include virtualized effectivity time ranges. For that you should create one version 1 effectivity satellite for each version 0 effectivity satellite using the eff_sat_link_v1 macro.
+    
+Features: 
+* Calculates an 'is_active' flag, based on the assumption that only one relationship per driving key can be active at the same time
+* Delivers the base to calculate effectivity ranges in the version 1 effectivity satellite
+* Supports multiple updates per batch and therefor initial loading
+* Using a dynamic high-water-mark to optimize loading performance of multiple loads
+* Allows the driving key to hold mutliple keys of a relationship
+
+        {%- macro eff_sat_link_v0(link_hashkey, driving_key, secondary_fks, source_model, src_ldts=none, src_rsrc=none) -%}
+            
+            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+
+            {{ return(adapter.dispatch('eff_sat_link_v0', 'dbtvault_scalefree')(link_hashkey=link_hashkey, 
+                                                                            driving_key=driving_key,
+                                                                            secondary_fks=secondary_fks,
+                                                                            src_ldts=src_ldts,
+                                                                            src_rsrc=src_rsrc,
+                                                                            source_model=source_model)) }}
+
+        {%- endmacro -%}
+
+<table border = "1" cellpadding = "5">
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>link_hashkey::string</td>
+<td>Name of the hashkey column inside the stage, that represents the primary key of the link.
+
+    Examples: 
+        'hk_account_contact_l'  This hashkey belongs to the link between account and contact and
+                                was calculated before in the staging area by the stage macro.
+</td>
+</tr>
+<tr>
+<td>driving_key::string | list of strings</td>
+<td>Name(s) of the driving key column(s) inside staging model. Based on this column one active row per ldts is set.
+
+    Examples: 
+        'hk_account_h'                      With this configuration, inside the link an account 
+                                            is always only connected to one contact at a time.
+
+        ['hk_account_h', 'hk_contact_h']    Now the combination of the account hashkey and the
+                                            contact hashkey would be used as a driving key. Therefor
+                                            for each combination of account and contact, only one 
+                                            relationship to other objects exists.
+</td>
+</tr>
+<tr>
+<td>secondary_fks::string | list of strings</td>
+<td>Name(s) of all other foreign keys inside the link, called secondary foreign keys. A link that connects two hubs usually has one driving key and one secondary foreign key. All foreign keys inside a link are either the driving key, or a secondary foreign key.
+
+    Examples:
+        'hk_contact_h'                          Contact is the secondary foreign key in the link. That indicates
+                                                that multiple accounts could be connected to the same contacts.
+
+        ['hk_contact_h', 'hk_opportunity_h']    The link now connects three objects, out of them contact and
+                                                opporunity are the secondary foreign objects.
+</td>
+</tr>
+<tr>
+<td>source_model::string</td>
+<td> Name of the source model that is available inside dbt. Usually this would be a staging model that was created via the stage macro.
+
+    Examples:
+        'stage_account'         The effectivity satellite is based on the staging model for account.
+</td>
+</tr>
+<tr>
+<td>src_ldts::string</td>
+<td>Name of the ldts column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.</td>
+</tr>
+</table>
+
+#### v1
+This macro calculates the effective_from and effective_to timestamps of relationships based on an effectivity satelliteversion 0. This model is best materialized as a view, because otherwise it would require updates. For each version 0 effectivity satellite for a link, one version 1 effectivity satellite should be created. 
+
+Features:
+* Calculates virtualized effectivity ranges based on a version 0 eff_sat_link
+* Enforces insert-only-approach by view materialization
+* Allows aliasing the effectivity range columns
+
+        {%- macro eff_sat_link_v1(eff_sat_link_v0, link_hashkey, driving_key, secondary_fks, src_ldts=none, src_rsrc=none, eff_from_alias=none, eff_to_alias=none) -%}
+            
+            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+            {%- set eff_from_alias = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.eff_from_alias', 'effective_from') -%}
+            {%- set eff_to_alias = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.eff_to_alias', 'effective_to') -%}
+
+            {{ return(adapter.dispatch('eff_sat_link_v1', 'dbtvault_scalefree')(eff_sat_link_v0=eff_sat_link_v0,
+                                                                                link_hashkey=link_hashkey, 
+                                                                                driving_key=driving_key,
+                                                                                secondary_fks=secondary_fks,
+                                                                                src_ldts=src_ldts,
+                                                                                src_rsrc=src_rsrc,
+                                                                                eff_from_alias=eff_from_alias,
+                                                                                eff_to_alias=eff_to_alias)) }}
+
+        {%- endmacro -%}
+
+<table border = "1" cellpadding = "5">
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>eff_sat_link_v0::string</td>
+<td>The name of the underlying version 0 effectivity satellite model.
+                                                
+    Examples:
+        'account_contact_sfdc_0_es'     The underlying v0 effectivity satellite for the
+                                        link between account and contact is referenced.
+</td>
+</tr>
+<tr>
+<td>link_hashkey::string</td>
+<td>Name of the hashkey column inside the v0 effectivity satellite. Must be the same as in the v0 effectivity satellite.</td>
+</tr>
+<tr>
+<td>driving_key::string | list of strings</td>
+<td>Name(s) of the driving key column(s) inside the v0 effectivity satellite. </td>
+</tr>
+<tr>
+<td>secondary_fks::string | list of strings</td>
+<td>Name(s) of the secondary foreign key(s) inside the v0 effectivity satellite.</td>
+</tr>
+<tr>
+<td>src_ldts::string</td>
+<td>Name of the ldts column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.</td>
+</tr>
+<tr>
+<td>eff_from_alias::string</td>
+<td>Desired alias of the effective_from column. Is optional, will use the global variable 'dbtvault_scalfree.eff_from_alias' if not set here.</td>
+</tr>
+<tr>
+<td>eff_to_alias::string</td>
+<td>Desired alias of the effective_to column. Is optional, will use the global variable 'dbtvault_scalfree.eff_to_alias' if not set here.
+</td>
+</tr>
+</table>
+
 ### Multi-active
+
+#### v1
+This macro calulates the load end dates for multi active data, based on a multi active attribute. It must be based on a regular version 0 satellite, that would then hold multiple records per hashkey+ldts combination. You have to identify one or more attributes inside the source, that in combination with the hashkey/business key will uniquely identify a record.
+
+Features: 
+* Applies a multi-active logic on top of a regular version 0 satellite
+* Calculates virtualized load-end-dates to correctly identify multiple active records per batch
+* Enforces insert-only approach by view materialization
+* Allows multiple attributes to be used as the multi-active-attribute
+
+        {%- macro ma_sat_v1(sat_v0, hashkey, hashdiff, ma_attribute, src_ldts=none, ledts_alias=none) -%}
+
+            {# Applying the default aliases as stored inside the global variables, if src_ldts, src_rsrc, and ledts_alias are not set. #}
+            
+            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+            {%- set src_ledts = dbtvault_scalefree.replace_standard(src_ledts, 'dbtvault_scalefree.ledts_alias', 'ledts') -%}
+
+            {{ adapter.dispatch('ma_sat_v1', 'dbtvault_scalefree')(sat_v0=sat_v0,
+                                                hashkey=hashkey,
+                                                hashdiff=hashdiff,
+                                                ma_attribute=ma_attribute,
+                                                src_ldts=src_ldts,
+                                                ledts_alias=ledts_alias) }}
+
+        {%- endmacro -%} 
+
+<table border = "1" cellpadding = "5">
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>sat_v0::string</td>
+<td>Name of the underlying version 0 satellite. 
+
+    Examples:
+        'contact_phonenumber_0_s'   This satellite would be the version 1 satellite of the underlying
+                                    version 0 phonenumber satellite for contacts.
+</td>
+</tr>
+<tr>
+<td>hashkey::string</td>
+<td>Name of the parent hashkey column inside the version 0 satellite. Would either be the hashkey of a hub or a link. Needs to be similar to the 'parent_hashkey' parameter inside the sat_v0 model.
+
+    Examples: 
+        'hk_contact_h'          The satellite would be attached to the hub contact, which has the
+                                column 'hk_contact_h' as a hashkey column.
+
+        'hk_order_contact_l'    The satellite would be attached to the link between order and contact,
+                                which has the column 'hk_order_contact_l' as a hashkey column.
+</td>
+</tr>
+<tr>
+<td>hashdiff::string</td>
+<td> Name of the hashdiff column inside the underlying version 0 satellite. Needs to be similar to the 'src_hashdiff' pararmeter inside the sat_v0 model. Must include the ma_attribute in calculation.
+
+    Examples:
+        'hd_contact_phonenumber_s'      Since we recommend naming the hashdiff column similar to the name
+                                        of the satellite entity, just with a prefix, this would be the
+                                        hashdiff column of the phonenumber satellite for contacts.
+</td>
+</tr>
+<tr>
+<td>ma_attribute::string|list of strings</td>
+<td>Name of the multi active attribute inside the v0 satellite. This needs to be identified under the requirement that the combination of hashkey + ldts + ma_attribute is unique over the entire stage / satellite.
+
+    Examples:
+        'phone_type'            Phone numbers are a good example for multi active data. One person could have an unlimited
+                                number of phone numbers, i. e. a mobile phone number, a home phone number, and a work phone
+                                number. Therefor a contact has one active phone number per type per ldts and the phone_type
+                                uniquely identifies a record inside a hashkey+ldts combination.  
+
+        ['phone_type', 'iid']   If a contact could have multiple mobile phonenumbers, the phone_type alone would not be
+                                enough to uniquely identify a record inside a hashkey+ldts combination. Additionally the attribute 
+                                iid, which is an increasing identifier within a phone_type, is added as a ma_attribute.
+</td>
+</tr>
+<tr>
+<td>src_ldts::string</td>
+<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>ledts_alias::string</td>
+<td>Desired alias for the load end date column. Is optional, will use the global variable 'dbtvault_scalefree.ledts_alias' if set here.  
+</td>
+</tr>
+</table>
+
+
 ### Record-tracking
 ### Non-Historised
 ## BusinessVault
