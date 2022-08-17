@@ -20,15 +20,14 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 <tr>
 <th>Parameter</td>
 <th>Explanation</th>
-<th>Examples</th>
 </tr>
 <tr>
 <td>ldts::string</td>
 <td>Name of the column inside the source data, that holds information about the Load Date Timestamp. Can also be a SQL expression.
-</td>
-<td>
-    `'edwLoadDate'`                                           Uses the column called 'edwLoadDate' as it is from the source model.
-    'PARSE_TIMESTAMP('%Y-%m-%dT%H-%M-%S', edwLoadDate)'     Applies the SQL function 'PARSE_TIMESTAMP' on the input column 'edwLoadDate'
+
+    Examples: 
+        'edwLoadDate'                                           Uses the column called 'edwLoadDate' as it is from the source model.
+        'PARSE_TIMESTAMP('%Y-%m-%dT%H-%M-%S', edwLoadDate)'     Applies the SQL function 'PARSE_TIMESTAMP' on the input column 'edwLoadDate'.
 </td>
 </tr>
 <tr>
@@ -59,14 +58,23 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 <td> Defines the names and input for all hashkeys and hashdiffs to create. The key of each hash column is the name of the hash column. The value for Hashkeys is a list of input Business Keys, for Hashdiffs another dictionary with the pairs 'is_hashdiff:true' and 'columns: <list of columns>'.
 
     Examples:
-        {'hk_account_h': ['account_number', 'account_key'],                         A hashkey called 'hk_account_h' is defined, that is calculated out of the two business
-        'hd_account_s': {'is_hashdiff': true,                                      keys 'account_number' and 'account_key'. A hashdiff called 'hd_account_s' is calculated
-                         'columns': ['name', 'address', 'phone', 'email']}}        out of the descriptive attributes 'name', 'address', 'phone', and 'email'. More hashkeys and hashdiffs would be added as other keys of the dictionary.
+        {'hk_account_h': ['account_number', 'account_key'],                         A hashkey called 'hk_account_h' is defined, that is calculated out of the two business keys 'account_number' and 'account_key'.
+        'hd_account_s': {'is_hashdiff': true,                                       A hashdiff called 'hd_account_s' is calculated out of the descriptive attributes 'name', 'address', 'phone', and 'email'. More hashkeys and hashdiffs would be added as other keys of the dictionary.
+                         'columns': ['name', 'address', 'phone', 'email']}}         
 </td>
 </tr>
 <tr>
 <td>derived_columns::dictionary</td>
-<td></td>
+<td>Defines values and datatypes for derived ('added' or 'calculated') columns. The values of this dictionary are the desired column names, the value is another dictionary with the keys 'value' (holding a column name, a SQL expression, or a static string beginning with '!') and 'datatype' (holding a valid SQL datatype for the target database).
+
+    Examples:
+        {'conversion_duration': {'value': 'TIMESTAMP_DIFF(conversion_date, created_date, DAY)',     Creates three derived columns. The column 'conversion_duration' calculates the amount of days between two columns available inside the source data.
+                                 'datatype': 'INT64'},                                               
+         'country_isocode':     {'value': '!GER',                                                   The column 'country_isocode' inserts the static string 'EUR' for all rows. 
+                                 'datatype': 'STRING'},                                            
+         'account_name':        {'value': 'name',                                                   The column 'account_name' duplicates an already existing column and gives it another name. More derived columns can be added as other keys of the dictionary.
+                                 'datatype': 'String'}}                                             
+</td>
 </tr>
 <tr>
 <td>sequence::string</td>
