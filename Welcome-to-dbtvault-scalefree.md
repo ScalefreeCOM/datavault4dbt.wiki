@@ -233,6 +233,19 @@ Features:
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and hub column names
 
+        {%- macro link(link_hashkey, foreign_hashkeys, source_models, src_ldts=none, src_rsrc=none) -%}
+
+            {# Applying the default aliases as stored inside the global variables, if src_ldts and src_rsrc are not set. #}
+            
+            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+
+            {{- adapter.dispatch('link', 'dbtvault_scalefree')(link_hashkey=link_hashkey, foreign_hashkeys=foreign_hashkeys,
+                                                    src_ldts=src_ldts, src_rsrc=src_rsrc,
+                                                    source_models=source_models) -}}
+
+        {%- endmacro -%}
+
 <table border = "1" cellpadding = "5">
 <tr>
 <th>Parameters</th>
