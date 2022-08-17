@@ -78,15 +78,42 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 </tr>
 <tr>
 <td>sequence::string</td>
-<td></td>
+<td>Name of the column inside the source data, that holds a sequence number that was generated during the data source extraction process. 
+    Optional and not required.
+
+    Example: 
+        'edwSequence'       Uses the column 'edwSequence' that is available inside the source data.
+</td>
 </tr>
 <tr>
 <td>prejoined_columns::dictionary</td>
-<td></td>
+<td>Defines information about information that needs to be prejoined. Most commonly used to create links, when the source data does not  hold the Business Key, but the technical key of the refered object. The values of the dict are the aliases you want to give the prejoined columns. Typically, but not always, this should be the same as the name of the prejoined column inside the prejoined entity. For each prejoined column a few things need to be defined inside another dictionary now. 'src_name' holding the name of the source of the prejoined entity, as defined in the .yml file. 'src_table' holds the name of the prejoined table, as defined inside the .yml file. 'bk' Holds the name of the business key column inside the prejoined table. 'this_column_name' holds the name of the column inside the original source data, that refers to the prejoined table. 'ref_column_name' holds the name of the column, that is refered by 'this_column_name' inside the prejoined table.
+
+    Example:
+        {'contractnumber':    {'src_name': 'source_data',                  Prejoins with two other entities to extract one Business Key each. Creates a
+                               'src_table': 'contract',                    column called 'contractnumber' that holds values of the column with the same
+                               'bk': 'contractnumber',                     name (specified in 'bk') from the source table 'contract' in the source 'source_data'
+                               'this_column_name': 'ContractId',           by joining on 'this.ContractId = contract.Id'. In this case the prejoined
+                               'ref_column_name': 'Id'},                   column alias equals the name of the original business key column, which should be 
+        'master_account_key': {'src_name': 'source_data',                  the case for most prejoins. But sometimes the same object is prejoined multiple times
+                               'src_table': 'account',                     or a self-prejoin happens, and then you would have to rename the final columns to not
+                               'bk': 'account_key',                        have duplicate column names. The column 'master_account_key' holds values of the column
+                               'this_column_name': 'master_account_id',   'account_key' inside the source table 'account'. If this prejoin is done inside account,
+                               'ref_column_name': 'Id'}}                   we would now have a self-prejoin ON 'account.master_account_id = account.Id'. Because                                                                   
+                                                                           the table 'account' already has a column 'account_key', we rename the prejoined column                                            
+                                                                           to 'master_account_key'. More prejoined columns can be added as other keys of the dictionary.
+
+
+</td>
 </tr>
 <tr>
 <td>missing_columns::dictionary</td>
-<td></td>
+<td>If the schema of the source changes over time and columns are disappearing, this parameter gives you the option to create additional columns holding NULL values, that replace columns that were previously there. By this procedure, hashdiff calculations and satellite payloads wont break. The dictionary holds the names of those columns as keys, and the SQL datatypes of these columns as values. 
+
+    Example:
+        {'legacy_account_uuid': 'INT64',        Two additional columns are added to the source table holding NULL values. The column 'legacy_account_uuid' will
+         'shipping_address'   : 'STRING'}       have the datatype 'INT64' and the column 'shipping_address' will have the datatype 'STRING'.
+</td>
 </tr>
 </table>
 
