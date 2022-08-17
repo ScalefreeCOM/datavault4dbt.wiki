@@ -13,7 +13,6 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 
 ***
 # Staging
-***
 [This macro](https://github.com/ScalefreeCOM/dbt-public-release/blob/pre-release/macros/staging/stage.sql) creates the staging layer for the Data Vault model. This layer is mainly for hashing, and additionally gives the option to create derived columns, conduct prejoins and add NULL values for missing columns. Always create one stage per source table that you want to add to the Data Vault model. The staging layer is not to harmonize data. That will be done in the later layers.
 
     {%- macro stage(ldts, rsrc, source_model, include_source_columns=true, hashed_columns=none, derived_columns=none, sequence=none, prejoined_columns=none, missing_columns=none) -%}
@@ -132,7 +131,7 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 </table>
 
 # DV-Entities
-***
+
 ## Hubs
 This macro creates a Hub entity based on one or more stage models. The macro requires an input source model similar to the output of the dbtvault-scalefree stage macro. So by default the stage models would be used as source models for hubs.
 
@@ -222,7 +221,7 @@ Features:
     </tr>
 </table>
 
-***
+
 ## Links
 
 This macro creates a link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or more source staging tables, if multiple sources share the same buisness definitions. Typically a link would only be loaded by multiple sources, if those multiple sources also share the business defintions of the hubs, and therefor load the connected hubs together aswell. If multiple sources are used, it is requried that they all have the same number of foreign keys inside, otherwise they would not share the same business definition of that link.
@@ -314,7 +313,7 @@ Features:
 </table>
 
 
-***
+
 
 ### Non-Historized
 
@@ -423,7 +422,7 @@ Features:
 </table>
 
 ## Satellites
-***
+
 #### v0
 This macro creates a standard satellite version 0, meaning that it should be materialized as an incremental table. It should beapplied 'on top' of the staging layer, and is either connected to a Hub or a Link. On top of each version 0 satellite, a version 1 satellite should be created, using the sat_v1 macro. This extends the v0 satellite by a virtually calculated load end date. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
 
@@ -990,7 +989,6 @@ Name of the ldts column inside the source models. Is optional, will use the glob
 
 ## BusinessVault
 
-***
 
 ### PIT
 
