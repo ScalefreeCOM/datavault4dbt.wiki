@@ -506,9 +506,7 @@ Features:
 </table>
 
 #### v1
-This macro calculates a virtualized load end date on top of a version 0 satellite. This column is generated for
-usage in the PIT tables, and only virtualized to follow the insert-only approach. Usually one version 1 sat would
-be created for each version 0 sat. A version 1 satellite should be materialized as a view by default. 
+This macro calculates a virtualized load end date on top of a version 0 satellite. This column is generated for usage in the PIT tables, and only virtualized to follow the insert-only approach. Usually one version 1 sat would be created for each version 0 sat. A version 1 satellite should be materialized as a view by default. 
 
 Features: 
 * Calculating a virtualized load-end-date on top of a version 0 satellite
@@ -750,8 +748,6 @@ Features:
 * Allows multiple attributes to be used as the multi-active-attribute
 
         {%- macro ma_sat_v1(sat_v0, hashkey, hashdiff, ma_attribute, src_ldts=none, ledts_alias=none) -%}
-
-            {# Applying the default aliases as stored inside the global variables, if src_ldts, src_rsrc, and ledts_alias are not set. #}
             
             {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
             {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
@@ -836,10 +832,442 @@ Features:
 
 
 ### Record-tracking
+
+This macro creates a Record Tracking Satellite and is most commonly used to track the appearances of hashkeys (calculated out of business keys) inside one or multiple source systems. This can either be the hashkey of a hub, or the hashkey of a link. Therefor Record Tracking Satellites can be build both for Hubs and Links. Typically if a hub is loaded from three sources, the corresponding Record Tracking Satellite would track the same three sources, since they apparently share the same business definition. For each source a rsrc_static must be defined, and optionally the name of the hashkey column inside that source, if it deviates between sources.
+
+Features:
+* Tracks the appearance of a specific hashkey in one or more staging areas
+* Allows source mappings for deviations between the hashkey name inside the stages and the target
+* Supports mutliple updates per batch and therefor initial loading
+* Using a dynamic high-water-mark to optimize loading performance of multiple loads
+* Can either track link- or hub-hashkeys
+
+        {%- macro rec_track_sat(tracked_hashkey, source_models, src_ldts=none, src_rsrc=none) -%}
+            
+            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+
+
+            {{ return(adapter.dispatch('rec_track_sat', 'dbtvault_scalefree')(tracked_hashkey=tracked_hashkey,
+                                                                            source_models=source_models,
+                                                                            src_ldts=src_ldts,
+                                                                            src_rsrc=src_rsrc)) }}
+
+        {%- endmacro -%}
+
+<table border = "1" cellpadding = "5">
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>tracked_hashkey::string</td>
+<td>The name of the hashkey column you want to track. Needs to be available in the underlying staging layer. If you want to track multiple hashkeys out of one stage, you need to create one record tracking satellite for each hashkey. 
+
+    Examples:
+        "hk_contact_h"              This record tracking satellite tracks the appearance of the hashkey for the contact hub.
+
+        "hk_contact_account_l"      This record tracking satellite tracks the appearance of the hashkey for the link between contacts and accounts.
+</td>
+</tr>
+<tr>
+<td>source_models::dictionary</td>
+<td>
+Dictionary with information about the source model. The key of the dict is the name of the source model, and the value is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the key 'hk_column'.
+
+    Examples: 
+        {'stage_account': {'hk_column': 'hk_account_h',                         This record tracking satellite tracks the hashkey "hk_account_h" inside the
+                           'rsrc_static': '*/SAP/Accounts/*'}}                  source model named "stage_account".
+
+        {'stage_contact': {'rsrc_static': '*/SALESFORCE/Contact/*'},            This tracks the appearance of one hub hashkey that is loaded from the two source
+        'stage_partner': {'hk_column': 'hk_partner_h',                          models "stage_contact" and "stage_partner". For "stage_account" no 'hk_column' is defined,
+                          'rsrc_static': '*/SALESFORCE/Partners/*'}}            and therefor the input of the upper level variable 'tracked_hashkey' will be used. 
+                                                                                For "stage_partner" the name of the hashkey column differs from the upper level definition
+                                                                                and therefor this other name is set under the variable 'hk_column.'
+
+                                                                                The 'rsrc_static' attribute defines a STRING that will be always the same over all
+                                                                                loads of one source. Something like this needs to be identified for each source system,
+                                                                                and strongly depends on the actual content of the rsrc column inside the stage.
+                                                                                Sometimes the rsrc column includes the ldts of each load and could look something
+                                                                                like this: 'SALESFORCE/Partners/2022-01-01T07:00:00'. Obviously the timestamp part
+                                                                                inside that rsrc would change from load to load, and we now need to identify parts of
+                                                                                it that will be static over all loads. Here it would be 'SALESFORCE/Partners'. This static
+                                                                                part is now enriched by wildcard expressions (in BigQuery that would be '*') to catch
+                                                                                the variable part of the rsrc values.
+                                                                                If my rsrc would be the same over all loads, then it might look something like
+                                                                                this: 'SAP/Accounts/'. Here everything would be static over all loads and
+                                                                                therefor I would set rsrc_static to 'SAP/Accounts/' without any wildcards in place.
+</td>
+</tr>
+<tr>
+<td>src_ldts::string</td>
+<td>
+Name of the ldts column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>
+ Name of the rsrc column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+
+</table>
+
 ### Non-Historised
+
+This macro creates a non-historized satellite that should be materialized as an incremental table. It should be applied 'on top' of the staging layer, and is either connected to a Hub or a Link. Besides the missing hashdiff, a non-historized satellite applies the same loading logic as a regular version 0 satellite. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
+
+Features:
+* High-Perfomance loading of non-historized satellite data
+
+        {%- macro nh_sat(parent_hashkey, src_payload, source_model, src_ldts=none, src_rsrc=none) -%}
+            
+            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
+
+            {{ adapter.dispatch('nh_sat', 'dbtvault_scalefree')(parent_hashkey=parent_hashkey, 
+                                                src_payload=src_payload,
+                                                src_ldts=src_ldts,
+                                                src_rsrc=src_rsrc,
+                                                source_model=source_model) }}
+
+        {%- endmacro -%}    
+
+<table border = "1" cellpadding = "5">
+
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>parent_hashkey::string</td>
+<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
+
+    Examples:
+        'hk_account_h'          The satellite would be attached to the hub account, which has the
+                                column 'hk_account_h' as a hashkey column.
+
+        'hk_account_contact_l'  The satellite would be attached to the link between account and contact,
+                                which has the column 'hk_account_contact_l' as a hashkey column.
+</td>
+</tr>
+<tr>
+<td>src_payload::list of strings</td>
+<td>
+A list of all the descriptive attributes that should be included in this satellite.
+
+    Examples:
+        ['name', 'address', 'country', 'phone', 'email']    This satellite would hold the columns 'name',
+                                                            'address', 'country', 'phone' and 'email', coming
+                                                            out of the underlying staging area.
+</td>
+</tr>
+<tr>
+<td>source_model::string</td>
+<td>
+Name of the underlying staging model, must be available inside dbt as a model. 
+
+    Examples:
+        'stage_account'     This satellite is loaded out of the stage for account.
+
+</td>
+</tr>
+<tr>
+<td>src_ldts::string</td>
+<td>
+Name of the ldts column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>src_rsrc::string</td>
+<td>
+ Name of the rsrc column inside the source models. Is optional, will use the global variable 'dbtvault_scalefree.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+
+</table>
+
 ## BusinessVault
 
 ***
 
 ### PIT
+
+This macro creates a PIT table to gather snapshot based information of one hub and its surrounding satellites. For this macro to work, a snapshot table is required, that has a trigger collumn to identify which snapshots to include in the PIT table. The easiest way to create such a snapshot table is to use the control_snap macros provided by this package.
+
+Features: 
+* Tracks the active satellite entries for each entry in a Hub for each snapshot
+* Strongly improves performance if upstream queries requires many JOIN operations
+* Creates a unique dimension key to optimize loading performance of incremental loads
+* Allows to insert a static string as record source column, matching business vault definition of a record source
+
+        {%- macro pit(pit_type, tracked_entity, hashkey, sat_names, snapshot_relation, snapshot_trigger_column, dimension_key, ldts=none, custom_rsrc=none, ledts=none) -%}
+            
+            {%- set ldts = dbtvault_scalefree.replace_standard(ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
+            {%- set ledts = dbtvault_scalefree.replace_standard(ledts, 'dbtvault_scalefree.ledts_alias', 'ledts') -%}
+
+            {%- if custom_rsrc is none -%}
+                {%- set custom_rsrc = 'PIT_' + tracked_entity|string -%}
+            {%- endif -%}
+
+            {{ return(adapter.dispatch('pit','dbtvault_scalefree')(pit_type=pit_type,
+                                                                tracked_entity=tracked_entity,
+                                                                hashkey=hashkey,
+                                                                sat_names=sat_names,
+                                                                ldts=ldts,
+                                                                custom_rsrc=custom_rsrc,
+                                                                ledts=ledts,
+                                                                snapshot_relation=snapshot_relation,
+                                                                snapshot_trigger_column=snapshot_trigger_column,
+                                                                dimension_key=dimension_key)) }}
+
+        {%- endmacro -%}
+
+<table border = "1" cellpadding = "5">
+
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>pit_type::string</td>
+<td>String to insert into the 'pit_type' column. Allows for future implementations of other
+                                        PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
+</td>
+</tr>
+<tr>
+<td>tracked_entity::string</td>
+<td>Name of the tracked Hub entity. Must be available as a model inside the dbt project.
+</td>
+</tr>
+<tr>
+<td>hashkey::string</td>
+<td>The name of the hashkey column inside the previously refered Hub entity.
+</td>
+</tr>
+<tr>
+<td>sat_names::list of strings</td>
+<td>A list of all the satellites that should be included in this PIT table. Can only be satellites that are attached to the tracked Hub, and should typically include all those satellites. You should always refer here to the version 1 satellites, since those hold the load-end-date. The macro currently supports regular satellites and nh-satellites.
+</td>
+</tr>
+<tr>
+<td>snapshot_relation::string</td>
+<td>The name of the snapshot relation. It needs to be available as a model inside this dbt project.
+</td>
+</tr>
+<tr>
+<td>snapshot_trigger_column::string</td>
+<td>The name of the column inside the previously mentioned snapshot relation, that is boolean and identifies the snapshots that should be included in the PIT table.
+</td>
+</tr>
+<tr>
+<td>dimension_key::string</td>
+<td>The desired name of the dimension key inside the PIT table. Should follow some naming conventions. Recommended is the name of the hashkey with a '_d' suffix.
+</td>
+</tr>
+<tr>
+<td>ldts::string</td>
+<td>Name of the ldts column inside all source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>custom_rsrc::string</td>
+<td>A custom string that should be inserted into the 'rsrc' column inside the PIT table. Since a PIT table is a business vault entity, the technical record source is no longer used here.
+</td>
+</tr>
+<tr>
+<td>ledts::string</td>
+<td>Name of the load-end-date column inside the satellites. Is optional, will use the global variable 'dbtvault_scalefree.ledts_alias' if not set here.  
+</td>
+</tr>
+
+</table>
+
 ### Snapshot
+
+#### v0
+This macro creates a snapshot table to control snapshot-based tables like PITs and Bridges. The snapshot table will hold daily snapshots starting at a specific start_date and has a configurable daytime. Usual application would involve creating one snapshot table per Data Vault environment, and therefor creating one dbt model using this macro. The model needs to be scheduled daily, with a execution time that matches your desired snapshot time, since the macro automatically inserts all snapshots until the current day, no matter which time it is, and a snapshot for 08:00:00 should be calculated at that time. So if the snapshot table is configured to have a 'daily_snapshot_time' of '07:00:00', all snapshots in the table will have the timestamp '07:00:00'. Therefore you need to schedule the building of the snapshot table also to '07:00:00'.
+
+        {%- macro control_snap_v0(start_date, daily_snapshot_time) -%}
+
+            {{ return(adapter.dispatch('control_snap_v0', 'dbtvault_scalefree')(start_date=start_date,
+                                                                                daily_snapshot_time=daily_snapshot_time)) }}
+
+        {%- endmacro -%}
+
+<u>In addition to the actual snapshot-datetimestamp (sdts), the macro generates the following columns:</u>
+
+
+<table border = "1" cellpadding = "5">
+
+<tr>
+<th>Coloumn</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>replacement_sdts::timestamp</td>
+<td>Allows users to replace a sdts with another one, without having to update the actual sdts column. By default this column is filled with the regular sdts.
+</td>
+</tr>
+<tr>
+<td>caption::string</td>
+<td>Allows users to title their snapshots. Examples would be something like: 'Christmas 2022', or 'End-of-year report 2021'. By default this is filled with 'Snapshot {sdts}', holding the respective sdts.
+</td>
+</tr>
+<tr>
+<td>is_hourly::boolean</td>
+<td>Captures if the time of a sdts is on an exact hours, meaning minutes=0 and seconds=0. All sdts created by this macro are daily and therefor always hourly, but this column enables future inserts of custom, user-defined sdts.
+</td>
+</tr>
+<tr>
+<td>is_daily::boolean</td>
+<td>Captures if the time of a sdts is on exactly midnight, meaning hours=0, minutes=0 and seconds=0. This depends on your desired daily_snapshot_time, but is not used by the downstream macros, and just generates additional metadata for potential future use.
+</td>
+</tr>
+<tr>
+<td>is_weekly::boolean</td>
+<td>Captures if the day of the week of a sdts is monday.
+</td>
+</tr>
+<tr>
+<td>is_monothly::boolean</td>
+<td>Captures if a sdts is the first day of a month.
+</td>
+</tr>
+<tr>
+<td>is_yearly::boolean</td>
+<td>Captures if a sdts is the first day of a year
+</td>
+</tr>
+<tr>
+<td>comment::string</td>
+<td>Allows users to write custom comments for each sdts. By default this column is set to NULL.
+</td>
+</tr>
+
+</table>
+
+<table border = "1" cellpadding = "5">
+
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>start_date::timestamp</td>
+<td>Defines the earliest timestamp that should be available inside the snapshot_table. The time part of this timestamp needs to be set to '00:00:00'. The format of this timestamp must equal to the timestamp format defined in the global variable 'dbtvault_scalefree..timestamp_format'.
+
+    Examples:
+        '2015-01-01T00-00-00'   This snapshot table would hold daily snapshots beginning at 2015.
+        
+</td>
+</tr>
+<tr>
+<td>daily_snapshot_time::time</td>
+<td>
+Defines the time that your daily snapshots should have. Usually this is either something right before daily business starts, or after daily business is over.
+
+    Examples:
+        '07:30:00'      The snapshots inside this table would all have the time '07:30:00'.
+        '23:00:00'      The snapshots inside this table would all have the time '23:00:00'.
+</td>
+</tr>
+
+</table>
+
+#### v1
+
+
+This macro creates a view that extends an existing control_snap_v0 table by dynamically changing information. These information include a logic to implement logarithmic snapshots. That means that the further i look into  the past, the more coarsely the snapshots should be granulated. For example i want to keep daily snapshots for the past 30 days, but i am not interested in daily snapshots for the past 10 years, and therefor i only keep weekly snaphots for the past 6 months, monthly snapshots for the past 3 years, and yearly snapshots for ever. This procedure strongly reduces the number of active snapshots, and therefor also the number of rows, and the required computation inside all PITs and Bridges. This logic is optional and would be captured in a boolean column called 'is_active'.
+
+Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a logic is required that deletes records out of PIT tables, that are no longer active. For this a post_hook called "clean_up_pit" is provided in this package, that should be applied for each PIT table.
+
+        {%- macro control_snap_v1(control_snap_v0, log_logic=none) -%}
+
+        {{ return(adapter.dispatch('control_snap_v1', 'dbtvault_scalefree')(control_snap_v0=control_snap_v0,
+                                                                            log_logic=log_logic)) }}
+
+        {%- endmacro -%}
+
+<u>In addition to that, a few other dynamic columns are generated:</u>
+
+<table border = "1" cellpadding = "5">
+
+<tr>
+<th>Coloumn</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>is_latest::boolean</td>
+<td> Captures if a sdts is the latest one inside the snapshot table. There is always only one snapshot inside the view, that has TRUE here.
+
+
+</td>
+</tr>
+<tr>
+<td>is_current_year::boolean</td>
+<td>Captures if a sdts is part of the current calender year.
+
+</td>
+</tr>
+<tr>
+<td>is_last_year::boolean  </td>
+<td>Captures if a sdts is part of the last calender year.
+
+
+</td>
+</tr>
+<tr>
+<td>is_rolling_year::boolean </td>
+<td>Captures if a sdts is inside the past year, starting from the current date.
+
+</td>
+</tr>
+<tr>
+<td>is_last_rolling_year::boolean</td>
+<td>Captures if a sdts is inside the range that starts two years ago (from the current date) and ranges until one year ago (from the current date).
+
+</td>
+</tr>
+
+</table>
+
+<table border = "1" cellpadding = "5">
+
+<tr>
+<th>Parameters</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>control_snap_v0::string</td>
+<td>The name of the underlying version 0 control snapshot table. Needs to be
+                                            available as a dbt model.
+
+</td>
+</tr>
+<tr>
+<td>log_logic::dictionary</td>
+<td>
+Defining the desired durations of each granularity. Available granularities are 'daily', 'weekly', 'monthly', and 'yearly'. For each granularity the duration can be defined as an integer, and the time unit for that duration.  The units include (in BigQuery): DAY, WEEK, MONTH, QUARTER, YEAR. Besides defining a duration and a unit for each granularity, there is also the option to set a granularity to 'forever'. E.g. reporting requires daily snapshots for 3 months, and after that the monthly snapshots should be kept forever.
+<p>If log_logic is not set, no logic will be applied, and all snapshots will stay active. The other dynamic columns are calculated anyway. </p>
+
+The duration is always counted from the current date. 
+
+    Examples:
+        {'daily': {'duration': 3,               This configuration would keep daily
+                    'unit': 'MONTH',            snapshots for 3 months, weekly snapshots
+                    'forever': 'FALSE'},        for 1 year, monthly snapshots for 5
+        'weekly': {'duration': 1,               years and yearly snapshots forever. 
+                    'unit': 'YEAR'},            If 'forever' is not defined here, it 
+        'monthly': {'duration': 5,              is automatically set to 'FALSE'.
+                    'unit': 'YEAR'},            Therefor it could have been left out
+        'yearly': {'forever': 'TRUE'} }         in the configurtaion for daily snapshots.
+
+        {'daily': {'duration': 90,              This would keep daily snapshots for 90
+                    'unit': 'DAY'},              days, and monthly snapshots forever.
+            'monthly': {'forever': 'TRUE'}}
+</td>
+</tr>
+
+</table>
