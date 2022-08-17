@@ -316,7 +316,7 @@ Features:
 
 ***
 
-### Non-Historised
+### Non-Historized
 
 This macro creates a non-historized (former transactional) link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or
 more source staging tables, if multiple sources share the same buisness definitions. If multiple sources are used, it is requried that they all have the same 
@@ -914,7 +914,7 @@ Name of the ldts column inside the source models. Is optional, will use the glob
 
 </table>
 
-### Non-Historised
+### Non-Historized
 
 This macro creates a non-historized satellite that should be materialized as an incremental table. It should be applied 'on top' of the staging layer, and is either connected to a Hub or a Link. Besides the missing hashdiff, a non-historized satellite applies the same loading logic as a regular version 0 satellite. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
 
