@@ -16,6 +16,20 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 ***
 [This macro](https://github.com/ScalefreeCOM/dbt-public-release/blob/pre-release/macros/staging/stage.sql) creates the staging layer for the Data Vault model. This layer is mainly for hashing, and additionally gives the option to create derived columns, conduct prejoins and add NULL values for missing columns. Always create one stage per source table that you want to add to the Data Vault model. The staging layer is not to harmonize data. That will be done in the later layers.
 
+    {%- macro stage(ldts, rsrc, source_model, include_source_columns=true, hashed_columns=none, derived_columns=none, sequence=none, prejoined_columns=none, missing_columns=none) -%}
+    
+    {{ return(adapter.dispatch('stage', 'dbtvault_scalefree')(include_source_columns=include_source_columns,
+                                        ldts=ldts,
+                                        rsrc=rsrc, 
+                                        source_model=source_model, 
+                                        hashed_columns=hashed_columns, 
+                                        derived_columns=derived_columns,
+                                        sequence=sequence,
+                                        prejoined_columns=prejoined_columns,
+                                        missing_columns=missing_columns)) }}
+
+    {%- endmacro -%}
+
 <table style="border="1" cellpadding="5px">
 <tr>
 <th>Parameter</td>
@@ -120,6 +134,13 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 # DV-Entities
 ***
 ## Hubs
+This macro creates a Hub entity based on one or more stage models. The macro requires an input source model similar to the output of the dbtvault-scalefree stage macro. So by default the stage models would be used as source models for hubs.
+
+Features:
+* Loadable by multiple sources
+* Supports multiple updates per batch and therefor initial loading
+* Using a dynamic high-water-mark to optimize loading performance of multiple loads
+* Allows source mappings for deviations between source column names and hub column names
 ***
 ## Links
 
