@@ -15,19 +15,6 @@ Duis viverra ligula nunc, id finibus diam lacinia nec. Curabitur nec sem non sap
 # Staging
 [This macro](https://github.com/ScalefreeCOM/dbt-public-release/blob/pre-release/macros/staging/stage.sql) creates the staging layer for the Data Vault model. This layer is mainly for hashing, and additionally gives the option to create derived columns, conduct prejoins and add NULL values for missing columns. Always create one stage per source table that you want to add to the Data Vault model. The staging layer is not to harmonize data. That will be done in the later layers.
 
-    {%- macro stage(ldts, rsrc, source_model, include_source_columns=true, hashed_columns=none, derived_columns=none, sequence=none, prejoined_columns=none, missing_columns=none) -%}
-    
-    {{ return(adapter.dispatch('stage', 'dbtvault_scalefree')(include_source_columns=include_source_columns,
-                                        ldts=ldts,
-                                        rsrc=rsrc, 
-                                        source_model=source_model, 
-                                        hashed_columns=hashed_columns, 
-                                        derived_columns=derived_columns,
-                                        sequence=sequence,
-                                        prejoined_columns=prejoined_columns,
-                                        missing_columns=missing_columns)) }}
-
-    {%- endmacro -%}
 
 <table style="border="1" cellpadding="5px">
 <tr>
@@ -142,19 +129,6 @@ Features:
 * Allows source mappings for deviations between source column names and hub column names
 
 
-        {%- macro hub(hashkey, business_keys, source_models, src_ldts=none, src_rsrc=none) -%}
-    
-        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-
-        {{ return(adapter.dispatch('hub', 'dbtvault_scalefree')(hashkey=hashkey,
-                                                            business_keys=business_keys,
-                                                            src_ldts=src_ldts,
-                                                            src_rsrc=src_rsrc,
-                                                            source_models=source_models)) }}
-
-        {%- endmacro -%} 
-
 <table border = "1" cellpadding = "5">
 <tr>
 <th>Parameter</td>
@@ -232,18 +206,6 @@ Features:
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and hub column names
 
-        {%- macro link(link_hashkey, foreign_hashkeys, source_models, src_ldts=none, src_rsrc=none) -%}
-
-            {# Applying the default aliases as stored inside the global variables, if src_ldts and src_rsrc are not set. #}
-            
-            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-
-            {{- adapter.dispatch('link', 'dbtvault_scalefree')(link_hashkey=link_hashkey, foreign_hashkeys=foreign_hashkeys,
-                                                    src_ldts=src_ldts, src_rsrc=src_rsrc,
-                                                    source_models=source_models) -}}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -315,7 +277,7 @@ Features:
 
 
 
-### Non-Historized
+### Non-Historized Links
 
 This macro creates a non-historized (former transactional) link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or
 more source staging tables, if multiple sources share the same buisness definitions. If multiple sources are used, it is requried that they all have the same 
@@ -329,19 +291,6 @@ Features:
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and nh-link column names
 
-        {%- macro nh_link(link_hashkey, foreign_hashkeys, payload, source_models, src_ldts=none, src_rsrc=none) -%}
-        
-        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-
-        {{- adapter.dispatch('nh_link', 'dbtvault_scalefree')(link_hashkey=link_hashkey,
-                                                            payload=payload, 
-                                                            foreign_hashkeys=foreign_hashkeys,
-                                                            src_ldts=src_ldts, 
-                                                            src_rsrc=src_rsrc,
-                                                            source_models=source_models) -}}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -423,26 +372,12 @@ Features:
 
 ## Satellites
 
-#### v0
+#### Standard Satellite v0
 This macro creates a standard satellite version 0, meaning that it should be materialized as an incremental table. It should beapplied 'on top' of the staging layer, and is either connected to a Hub or a Link. On top of each version 0 satellite, a version 1 satellite should be created, using the sat_v1 macro. This extends the v0 satellite by a virtually calculated load end date. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
 
 Features:
 * Can handle multiple updates per batch, without loosing intermediate changes. Therefor initial loading is supported.
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
-
-        {%- macro sat_v0(parent_hashkey, src_hashdiff, src_payload, source_model, src_ldts=none, src_rsrc=none) -%}
-        
-        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-
-        {{ adapter.dispatch('sat_v0', 'dbtvault_scalefree')(parent_hashkey=parent_hashkey, 
-                                            src_hashdiff=src_hashdiff,
-                                            src_payload=src_payload,
-                                            src_ldts=src_ldts,
-                                            src_rsrc=src_rsrc,
-                                            source_model=source_model) }}
-
-         {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -504,27 +439,13 @@ Features:
 </tr>
 </table>
 
-#### v1
+#### Standard Satellite v1
 This macro calculates a virtualized load end date on top of a version 0 satellite. This column is generated for usage in the PIT tables, and only virtualized to follow the insert-only approach. Usually one version 1 sat would be created for each version 0 sat. A version 1 satellite should be materialized as a view by default. 
 
 Features: 
 * Calculating a virtualized load-end-date on top of a version 0 satellite
 * Enforces insert-only approach without loosing time ranges for business vault entities
 
-    {%- macro sat_v1(sat_v0, hashkey, hashdiff, src_ldts=none, src_rsrc=none, ledts_alias=none) -%}
-        
-        {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-        {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-        {%- set src_ledts = dbtvault_scalefree.replace_standard(src_ledts, 'dbtvault_scalefree.ledts_alias', 'ledts') -%}
-
-        {{ adapter.dispatch('sat_v1', 'dbtvault_scalefree')(sat_v0=sat_v0,
-                                            hashkey=hashkey,
-                                            hashdiff=hashdiff,
-                                            src_ldts=src_ldts,
-                                            src_rsrc=src_rsrc,
-                                            ledts_alias=ledts_alias) }}
-
-    {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -580,8 +501,8 @@ Features:
 </table>
 
 
-### Effectivity
-#### v0
+### Effectivity Satellites
+#### Effectivity Satellites v0
 This macro creates an effectivity satellite version 0 for a link entity, based on the stage data. It can handle multiple loads and is therefor ready for both initial loads on persistent staging areas, and incremental loads on transient staging areas. This version is the 0 version, because it does not include virtualized effectivity time ranges. For that you should create one version 1 effectivity satellite for each version 0 effectivity satellite using the eff_sat_link_v1 macro.
     
 Features: 
@@ -591,19 +512,7 @@ Features:
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows the driving key to hold mutliple keys of a relationship
 
-        {%- macro eff_sat_link_v0(link_hashkey, driving_key, secondary_fks, source_model, src_ldts=none, src_rsrc=none) -%}
-            
-            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
 
-            {{ return(adapter.dispatch('eff_sat_link_v0', 'dbtvault_scalefree')(link_hashkey=link_hashkey, 
-                                                                            driving_key=driving_key,
-                                                                            secondary_fks=secondary_fks,
-                                                                            src_ldts=src_ldts,
-                                                                            src_rsrc=src_rsrc,
-                                                                            source_model=source_model)) }}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -664,31 +573,13 @@ Features:
 </tr>
 </table>
 
-#### v1
+#### Effectivity Satellites v1
 This macro calculates the effective_from and effective_to timestamps of relationships based on an effectivity satelliteversion 0. This model is best materialized as a view, because otherwise it would require updates. For each version 0 effectivity satellite for a link, one version 1 effectivity satellite should be created. 
 
 Features:
 * Calculates virtualized effectivity ranges based on a version 0 eff_sat_link
 * Enforces insert-only-approach by view materialization
 * Allows aliasing the effectivity range columns
-
-        {%- macro eff_sat_link_v1(eff_sat_link_v0, link_hashkey, driving_key, secondary_fks, src_ldts=none, src_rsrc=none, eff_from_alias=none, eff_to_alias=none) -%}
-            
-            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-            {%- set eff_from_alias = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.eff_from_alias', 'effective_from') -%}
-            {%- set eff_to_alias = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.eff_to_alias', 'effective_to') -%}
-
-            {{ return(adapter.dispatch('eff_sat_link_v1', 'dbtvault_scalefree')(eff_sat_link_v0=eff_sat_link_v0,
-                                                                                link_hashkey=link_hashkey, 
-                                                                                driving_key=driving_key,
-                                                                                secondary_fks=secondary_fks,
-                                                                                src_ldts=src_ldts,
-                                                                                src_rsrc=src_rsrc,
-                                                                                eff_from_alias=eff_from_alias,
-                                                                                eff_to_alias=eff_to_alias)) }}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -735,9 +626,9 @@ Features:
 </tr>
 </table>
 
-### Multi-active
+### Multi-Active Satellite
 
-#### v1
+#### Mulit-Active Satellite v1
 This macro calulates the load end dates for multi active data, based on a multi active attribute. It must be based on a regular version 0 satellite, that would then hold multiple records per hashkey+ldts combination. You have to identify one or more attributes inside the source, that in combination with the hashkey/business key will uniquely identify a record.
 
 Features: 
@@ -746,20 +637,6 @@ Features:
 * Enforces insert-only approach by view materialization
 * Allows multiple attributes to be used as the multi-active-attribute
 
-        {%- macro ma_sat_v1(sat_v0, hashkey, hashdiff, ma_attribute, src_ldts=none, ledts_alias=none) -%}
-            
-            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-            {%- set src_ledts = dbtvault_scalefree.replace_standard(src_ledts, 'dbtvault_scalefree.ledts_alias', 'ledts') -%}
-
-            {{ adapter.dispatch('ma_sat_v1', 'dbtvault_scalefree')(sat_v0=sat_v0,
-                                                hashkey=hashkey,
-                                                hashdiff=hashdiff,
-                                                ma_attribute=ma_attribute,
-                                                src_ldts=src_ldts,
-                                                ledts_alias=ledts_alias) }}
-
-        {%- endmacro -%} 
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -830,7 +707,7 @@ Features:
 </table>
 
 
-### Record-tracking
+### Record-tracking Satellite
 
 This macro creates a Record Tracking Satellite and is most commonly used to track the appearances of hashkeys (calculated out of business keys) inside one or multiple source systems. This can either be the hashkey of a hub, or the hashkey of a link. Therefor Record Tracking Satellites can be build both for Hubs and Links. Typically if a hub is loaded from three sources, the corresponding Record Tracking Satellite would track the same three sources, since they apparently share the same business definition. For each source a rsrc_static must be defined, and optionally the name of the hashkey column inside that source, if it deviates between sources.
 
@@ -840,19 +717,6 @@ Features:
 * Supports mutliple updates per batch and therefor initial loading
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Can either track link- or hub-hashkeys
-
-        {%- macro rec_track_sat(tracked_hashkey, source_models, src_ldts=none, src_rsrc=none) -%}
-            
-            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-
-
-            {{ return(adapter.dispatch('rec_track_sat', 'dbtvault_scalefree')(tracked_hashkey=tracked_hashkey,
-                                                                            source_models=source_models,
-                                                                            src_ldts=src_ldts,
-                                                                            src_rsrc=src_rsrc)) }}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 <tr>
@@ -913,25 +777,12 @@ Name of the ldts column inside the source models. Is optional, will use the glob
 
 </table>
 
-### Non-Historized
+### Non-Historized Satellite
 
 This macro creates a non-historized satellite that should be materialized as an incremental table. It should be applied 'on top' of the staging layer, and is either connected to a Hub or a Link. Besides the missing hashdiff, a non-historized satellite applies the same loading logic as a regular version 0 satellite. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
 
 Features:
 * High-Perfomance loading of non-historized satellite data
-
-        {%- macro nh_sat(parent_hashkey, src_payload, source_model, src_ldts=none, src_rsrc=none) -%}
-            
-            {%- set src_ldts = dbtvault_scalefree.replace_standard(src_ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set src_rsrc = dbtvault_scalefree.replace_standard(src_rsrc, 'dbtvault_scalefree.rsrc_alias', 'rsrc') -%}
-
-            {{ adapter.dispatch('nh_sat', 'dbtvault_scalefree')(parent_hashkey=parent_hashkey, 
-                                                src_payload=src_payload,
-                                                src_ldts=src_ldts,
-                                                src_rsrc=src_rsrc,
-                                                source_model=source_model) }}
-
-        {%- endmacro -%}    
 
 <table border = "1" cellpadding = "5">
 
@@ -1000,27 +851,6 @@ Features:
 * Creates a unique dimension key to optimize loading performance of incremental loads
 * Allows to insert a static string as record source column, matching business vault definition of a record source
 
-        {%- macro pit(pit_type, tracked_entity, hashkey, sat_names, snapshot_relation, snapshot_trigger_column, dimension_key, ldts=none, custom_rsrc=none, ledts=none) -%}
-            
-            {%- set ldts = dbtvault_scalefree.replace_standard(ldts, 'dbtvault_scalefree.ldts_alias', 'ldts') -%}
-            {%- set ledts = dbtvault_scalefree.replace_standard(ledts, 'dbtvault_scalefree.ledts_alias', 'ledts') -%}
-
-            {%- if custom_rsrc is none -%}
-                {%- set custom_rsrc = 'PIT_' + tracked_entity|string -%}
-            {%- endif -%}
-
-            {{ return(adapter.dispatch('pit','dbtvault_scalefree')(pit_type=pit_type,
-                                                                tracked_entity=tracked_entity,
-                                                                hashkey=hashkey,
-                                                                sat_names=sat_names,
-                                                                ldts=ldts,
-                                                                custom_rsrc=custom_rsrc,
-                                                                ledts=ledts,
-                                                                snapshot_relation=snapshot_relation,
-                                                                snapshot_trigger_column=snapshot_trigger_column,
-                                                                dimension_key=dimension_key)) }}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 
@@ -1086,20 +916,6 @@ Features:
 
 This macro should be used as a post hook for each PIT table, whenever a logarithmic snapshot logic is used. The macro deletes all records in a PIT table, that are no longer active. Deletion is no problem here because no actual data is deleted, only pointers to satellite entries.
 
-        {%- macro clean_up_pit(snapshot_relation) -%}
-
-        {{ return(adapter.dispatch('clean_up_pit', 'dbtvault_scalefree')(snapshot_relation=snapshot_relation)) }}
-
-        {%- endmacro -%}
-
-        {%- macro default__clean_up_pit(snapshot_relation) -%}
-
-        DELETE {{ this }} pit
-        WHERE pit.sdts not in (SELECT sdts FROM {{ ref(snapshot_relation) }} snap WHERE is_active=TRUE)
-
-        {{ log("PIT " ~ this ~ " successfully cleaned!", True) }}
-
-        {%- endmacro -%}
 
 <table border = "1" cellpadding = "5">
 
@@ -1120,17 +936,12 @@ An example usage for applying this macro as a post hook for a PIT table would lo
             "{{ config(post_hook="{{ dbtvault_scalefree.clean_up_pit('control_snap_view') }}") }}"
 
 
-### Snapshot
+### Snapshot Control
 
-#### v0
+#### Snapshot Control v0
 This macro creates a snapshot table to control snapshot-based tables like PITs and Bridges. The snapshot table will hold daily snapshots starting at a specific start_date and has a configurable daytime. Usual application would involve creating one snapshot table per Data Vault environment, and therefor creating one dbt model using this macro. The model needs to be scheduled daily, with a execution time that matches your desired snapshot time, since the macro automatically inserts all snapshots until the current day, no matter which time it is, and a snapshot for 08:00:00 should be calculated at that time. So if the snapshot table is configured to have a 'daily_snapshot_time' of '07:00:00', all snapshots in the table will have the timestamp '07:00:00'. Therefore you need to schedule the building of the snapshot table also to '07:00:00'.
 
-        {%- macro control_snap_v0(start_date, daily_snapshot_time) -%}
 
-            {{ return(adapter.dispatch('control_snap_v0', 'dbtvault_scalefree')(start_date=start_date,
-                                                                                daily_snapshot_time=daily_snapshot_time)) }}
-
-        {%- endmacro -%}
 
 <u>In addition to the actual snapshot-datetimestamp (sdts), the macro generates the following columns:</u>
 
@@ -1212,19 +1023,13 @@ Defines the time that your daily snapshots should have. Usually this is either s
 
 </table>
 
-#### v1
+#### Snapshot Control v1
 
 
 This macro creates a view that extends an existing control_snap_v0 table by dynamically changing information. These information include a logic to implement logarithmic snapshots. That means that the further i look into  the past, the more coarsely the snapshots should be granulated. For example i want to keep daily snapshots for the past 30 days, but i am not interested in daily snapshots for the past 10 years, and therefor i only keep weekly snaphots for the past 6 months, monthly snapshots for the past 3 years, and yearly snapshots for ever. This procedure strongly reduces the number of active snapshots, and therefor also the number of rows, and the required computation inside all PITs and Bridges. This logic is optional and would be captured in a boolean column called 'is_active'.
 
 Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a logic is required that deletes records out of PIT tables, that are no longer active. For this a post_hook called "clean_up_pit" is provided in this package, that should be applied for each PIT table.
 
-        {%- macro control_snap_v1(control_snap_v0, log_logic=none) -%}
-
-        {{ return(adapter.dispatch('control_snap_v1', 'dbtvault_scalefree')(control_snap_v0=control_snap_v0,
-                                                                            log_logic=log_logic)) }}
-
-        {%- endmacro -%}
 
 <u>In addition to that, a few other dynamic columns are generated:</u>
 
