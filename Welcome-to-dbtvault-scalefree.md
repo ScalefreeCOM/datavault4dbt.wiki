@@ -920,7 +920,7 @@ This macro should be used as a post hook for each PIT table, whenever a logarith
 <table border = "1" cellpadding = "5">
 
 <tr>
-<th>Paramters</th>
+<th>Parameters</th>
 <th>Explanation</th>
 </tr>
 <tr>
@@ -949,7 +949,7 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 <table border = "1" cellpadding = "5">
 
 <tr>
-<th>Coloumn</th>
+<th>Column</th>
 <th>Explanation</th>
 </tr>
 <tr>
@@ -1036,7 +1036,7 @@ Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a log
 <table border = "1" cellpadding = "5">
 
 <tr>
-<th>Coloumn</th>
+<th>Column</th>
 <th>Explanation</th>
 </tr>
 <tr>
