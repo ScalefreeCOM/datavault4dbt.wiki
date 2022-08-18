@@ -4,12 +4,12 @@
 ### Hubs
 ### Links
 #### Non-Historized Link
-* ### Satellites
-##### Standard Satellite v0
-##### Standard Satellite v1
+### Satellites
+* ##### Standard Satellite v0
+* ##### Standard Satellite v1
 #### Effectivity Satellite
-##### Effectivity Satellite v0
-##### Effectivity Satellite v1
+* ##### Effectivity Satellite v0
+* ##### Effectivity Satellite v1
 #### Multi-Active Satellite
 ##### Effectivity Satellite v1
 #### Record-Tracking Satellite
