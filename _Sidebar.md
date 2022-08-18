@@ -5,7 +5,7 @@
 ### Links
 #### Non-Historized Link
 ### Satellites
-<h4 style="font-size:30px;">Standard Satellite v0 </h4>
+<h4 style="color:red">Standard Satellite v0 </h4>
 
 * ##### Standard Satellite v1
 #### Effectivity Satellite
