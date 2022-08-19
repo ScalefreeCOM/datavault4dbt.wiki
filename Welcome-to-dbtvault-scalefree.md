@@ -11,7 +11,12 @@ The following documentation sheds some light on the dbt-macros that have been de
 
 <img src="https://user-images.githubusercontent.com/108857158/185056464-508d0dd2-c0d7-46b7-8859-f9d0e679fb22.svg" width=50% align=right>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dictum scelerisque leo nec varius. Curabitur nulla ante, tempus in egestas sed, eleifend in odio. Duis id nibh at felis imperdiet ultricies ac ut nunc. Maecenas in mi vitae eros venenatis bibendum. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Mauris et tincidunt magna. Donec posuere erat vitae purus convallis, in porttitor ex finibus. Proin id libero at turpis porttitor tempus nec eu libero. Quisque vel aliquet sem, condimentum mattis nunc. Ut vitae purus posuere, condimentum mi luctus, posuere mauris.
+### Requirements
+
+To use the macros efficiently, there are a few prerequisites you need to provide:
+- Flat & Wide source data, available within your target database
+- Load Date column that represents the arriving time in the source data storage
+- Record Source column that gives information about where the source data is coming from (e.g. the file location inside a Data Lake)
 
 Donec sed porttitor nibh. Donec rutrum felis sit amet orci sodales faucibus et nec mauris. Etiam ut eros pellentesque, auctor ante id, mattis turpis. Sed dignissim interdum sem at sodales. Morbi a justo leo. Vivamus scelerisque ac elit sed sodales. Pellentesque venenatis aliquet nunc, in cursus elit. Sed sit amet tempor eros. Mauris scelerisque, diam vel egestas aliquam, turpis lorem ultrices massa, id dictum orci magna in neque.
 
@@ -24,23 +29,6 @@ Maecenas in mi vitae eros venenatis bibendum. Class aptent taciti sociosqu ad li
 
 
 
-
-
-
-### Included Macros
-- Staging Area (For Hashing, prejoins and ghost records)
-- Hubs, Links & Satellites (allowing multiple deltas)
-- Virtualized End-Dating (in Satellites)
-- PIT Tables
-- Source Marts
-- Data Vault 2.0 related tests
-
-### Requirements
-
-To use the macros efficiently, there are a few prerequisites you need to provide:
-- Flat & Wide source data, available within your target database
-- Load Date column that represents the arriving time in the source data storage
-- Record Source column that gives information about where the source data is coming from (e.g. the file location inside a Data Lake)
 
 ### Features
 
