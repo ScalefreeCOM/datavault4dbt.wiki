@@ -1,10 +1,10 @@
 <u> **Table of Content** </u>
 ## "Staging":Staging
 ## DV-Entities
-### Hubs
+### "Hubs":Hubs
 ### Links
-#### Standard Link
-#### Non-Historized Link
+#### "Standard Link":"Standard Link"
+#### "Non-Historized Link":"Non-Historized Link"
 ### Satellites
 #### Standard Satellite
 ##### Standard Satellite v0 
