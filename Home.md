@@ -1,3 +1,4 @@
+<h1 align=center>Welcome to dbtvault scalefree </h1>
 The following documentation sheds some light on the dbt-macros that have been developed by Scalefree to make your DataVault-Experience more comfortable!
 The documentation can be found by clicking the links in the sidebar on the right side.
 
