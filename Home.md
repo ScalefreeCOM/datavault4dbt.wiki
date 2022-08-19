@@ -40,7 +40,8 @@ With the Scalefree version of dbtvault you will get a lot of awesome features, i
 - Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
 
 
-
+https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-1/
+https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-2/
 
 
 
