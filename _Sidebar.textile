@@ -3,8 +3,8 @@
 ## DV-Entities
 ### "Hubs":Hubs
 ### Links
-#### "Standard Link":Standard Link
-#### "Non-Historized Link":Non-Historized Link
+#### "Standard Link":Standard-Link
+#### "Non-Historized Link":Non-Historized-Link
 ### Satellites
 #### Standard Satellite
 ##### Standard Satellite v0 
