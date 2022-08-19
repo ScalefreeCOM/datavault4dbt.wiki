@@ -1,7 +1,13 @@
-The following documentation sheds some light on the dbt-macros that have been developed to make your DataVault-Experience more comfortable!
+The following documentation sheds some light on the dbt-macros that have been developed by Scalefree to make your DataVault-Experience more comfortable!
 
+### Included Macros
+- Staging Area (For Hashing, prejoins and ghost records)
+- Hubs, Links & Satellites (allowing multiple deltas)
+- Virtualized End-Dating (in Satellites)
+- PIT Tables
+- Source Marts
+- Data Vault 2.0 related tests????
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dictum scelerisque leo nec varius. Curabitur nulla ante, tempus in egestas sed, eleifend in odio. Duis id nibh at felis imperdiet ultricies ac ut nunc. Maecenas in mi vitae eros venenatis bibendum. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Mauris et tincidunt magna. Donec posuere erat vitae purus convallis, in porttitor ex finibus. Proin id libero at turpis porttitor tempus nec eu libero. Quisque vel aliquet sem, condimentum mattis nunc. Ut vitae purus posuere, condimentum mi luctus, posuere mauris.
 
 <img src="https://user-images.githubusercontent.com/108857158/185056464-508d0dd2-c0d7-46b7-8859-f9d0e679fb22.svg" width=50% align=right>
 
@@ -21,6 +27,35 @@ Maecenas in mi vitae eros venenatis bibendum. Class aptent taciti sociosqu ad li
 
 
 
+### Included Macros
+- Staging Area (For Hashing, prejoins and ghost records)
+- Hubs, Links & Satellites (allowing multiple deltas)
+- Virtualized End-Dating (in Satellites)
+- PIT Tables
+- Source Marts
+- Data Vault 2.0 related tests
+
+### Requirements
+
+To use the macros efficiently, there are a few prerequisites you need to provide:
+- Flat & Wide source data, available within your target database
+- Load Date column that represents the arriving time in the source data storage
+- Record Source column that gives information about where the source data is coming from (e.g. the file location inside a Data Lake)
+
+### Features
+
+With the Scalefree version of dbtvault you will get a lot of awesome features, including:
+- A Data Vault 2.0 implementation congruent to the original Data Vault 2.0 definition by Dan Linstedt and Michael Olschimke
+- A fully auditable solution for a Data Warehouse
+- A modern insert-only approach that avoids updating data
+- A straight-forward, standardized approach to conduct agile datawarehouse development cycles
+
+### Resources:
+- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
+- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
+- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
+- Find [dbt events](https://events.getdbt.com) near you
+- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
 
 
 
