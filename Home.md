@@ -41,6 +41,8 @@ With the Scalefree version of dbtvault you will get a lot of awesome features, i
 
 
 https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-1/
+
+
 https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-2/
 
 
