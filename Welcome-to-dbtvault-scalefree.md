@@ -1,5 +1,7 @@
 The following documentation sheds some light on the dbt-macros that have been developed by Scalefree to make your DataVault-Experience more comfortable!
 The documentation can be found by clicking the links in the sidebar on the right side.
+
+
 <img src="https://user-images.githubusercontent.com/108857158/185056464-508d0dd2-c0d7-46b7-8859-f9d0e679fb22.svg" width=50% align=right>
 
 ### Included Macros
