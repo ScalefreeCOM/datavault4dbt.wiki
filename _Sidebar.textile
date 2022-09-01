@@ -18,7 +18,7 @@
 #### "Non-Historized Satellite":Non-Historized-Satellite
 ### Business Vault
 #### "PIT":PIT
-##### "Hook Cleanup Pits":Hook-Cleanup-Pits
+##### "Hook Cleanup PITs":Hook-Cleanup-Pits
 #### Snapshot Control
 ##### "Snapshot Control v0":Snapshot-Control-v0
 ##### "Snapshot Control v1":Snapshot-Control-v1
