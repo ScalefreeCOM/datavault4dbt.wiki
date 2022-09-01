@@ -5,10 +5,12 @@ This macro should be used as a post hook for each PIT table, whenever a logarith
 
 <tr>
 <th>Parameters</th>
+<th>Data Type</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>snapshot_relation::string</td>
+<td>snapshot_relation</td>
+<td>string</td>
 <td>The name of the dbt model that creates the snapshot table / view, that has the logarithmic snapshot logic applied.
 </tr>
 </table>
