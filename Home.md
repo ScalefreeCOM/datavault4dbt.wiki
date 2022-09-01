@@ -36,14 +36,17 @@ With the Scalefree version of dbtvault you will get a lot of awesome features, i
 - Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
 - Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
 - Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
 - Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
-
-
-https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-1/
-
-
-https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-2/
+- Find [dbt events](https://events.getdbt.com) near you
+- Check out the Scalefree-Blog 
+   - https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-1/
+   - https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-2/
+   - https://www.scalefree.com/scalefree-newsletter/using-multi-active-satellites-the-correct-way-1-2/
+   - https://www.scalefree.com/scalefree-newsletter/using-multi-active-satellites-the-correct-way-2-2/
+   - https://www.scalefree.com/scalefree-newsletter/bridge-tables-101/
+   - https://www.scalefree.com/scalefree-newsletter/point-in-time-tables-insurance/
+   - https://www.scalefree.com/architecture/hash-keys-in-the-data-vault/
+   - https://www.scalefree.com/modeling/the-value-of-non-historized-links/
 
 
 
