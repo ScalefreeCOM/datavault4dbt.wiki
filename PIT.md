@@ -60,7 +60,7 @@ Features:
 <tr>
 <td>ldts</td>
 <td>string</td>
-<td>Name of the ldts column inside all source models. Is optional, will use the global variable 'dbtvault_scalefree.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>Name of the ldts column inside all source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
@@ -72,7 +72,7 @@ Features:
 <tr>
 <td>ledts</td>
 <td>string</td>
-<td>Name of the load-end-date column inside the satellites. Is optional, will use the global variable 'dbtvault_scalefree.ledts_alias' if not set here.  
+<td>Name of the load-end-date column inside the satellites. Is optional, will use the global variable 'datavault4dbt.ledts_alias' if not set here.  
 </td>
 </tr>
 
