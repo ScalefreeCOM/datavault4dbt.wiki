@@ -24,12 +24,12 @@ Features:
 </tr>
 <tr>
 <td>driving_key</td>
-<td>string | list of strings<td>
+<td>string | list of strings</td>
 <td>Name(s) of the driving key column(s) inside the v0 effectivity satellite. </td>
 </tr>
 <tr>
 <td>secondary_fks</td>
-<td>string | list of strings<td>
+<td>string | list of strings</td>
 <td>Name(s) of the secondary foreign key(s) inside the v0 effectivity satellite.</td>
 </tr>
 <tr>
