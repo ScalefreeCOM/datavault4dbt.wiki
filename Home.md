@@ -11,8 +11,8 @@ The documentation can be found by clicking the links in the sidebar on the right
 - Hubs, Links & Satellites (allowing multiple deltas)
 - Virtualized End-Dating (in Satellites)
 - PIT Tables
-- Source Marts
-- Data Vault 2.0 related tests????
+  - Hook for Cleaning up PITs
+- Snapshot Control
 
 ### Requirements
 
