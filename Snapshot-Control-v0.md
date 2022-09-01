@@ -73,7 +73,7 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 <tr>
 <td>start_date</td>
 <td>timestamp</td>
-<td>Defines the earliest timestamp that should be available inside the snapshot_table. The time part of this timestamp needs to be set to '00:00:00'. The format of this timestamp must equal to the timestamp format defined in the global variable 'dbtvault_scalefree..timestamp_format'.       
+<td>Defines the earliest timestamp that should be available inside the snapshot_table. The time part of this timestamp needs to be set to '00:00:00'. The format of this timestamp must equal to the timestamp format defined in the global variable 'datavault4dbt.timestamp_format'.       
 </td>
 </tr>
 <tr>
