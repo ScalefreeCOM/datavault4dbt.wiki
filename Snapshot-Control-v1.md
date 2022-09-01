@@ -9,38 +9,37 @@ Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a log
 
 <tr>
 <th>Column</th>
+<th>Data Type</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>is_latest::boolean</td>
+<td>is_latest</td>
+<td>boolean</td>
 <td> Captures if a sdts is the latest one inside the snapshot table. There is always only one snapshot inside the view, that has TRUE here.
-
-
 </td>
 </tr>
 <tr>
-<td>is_current_year::boolean</td>
+<td>is_current_year</td>
+<td>boolean</td>
 <td>Captures if a sdts is part of the current calender year.
-
 </td>
 </tr>
 <tr>
-<td>is_last_year::boolean  </td>
+<td>is_last_year</td>
+<td>boolean</td>
 <td>Captures if a sdts is part of the last calender year.
-
-
 </td>
 </tr>
 <tr>
-<td>is_rolling_year::boolean </td>
+<td>is_rolling_year</td>
+<td>boolean</td>
 <td>Captures if a sdts is inside the past year, starting from the current date.
-
 </td>
 </tr>
 <tr>
-<td>is_last_rolling_year::boolean</td>
+<td>is_last_rolling_year</td>
+<td>boolean</td>
 <td>Captures if a sdts is inside the range that starts two years ago (from the current date) and ranges until one year ago (from the current date).
-
 </td>
 </tr>
 
@@ -50,36 +49,22 @@ Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a log
 
 <tr>
 <th>Parameters</th>
+<th>Data Type</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>control_snap_v0::string</td>
-<td>The name of the underlying version 0 control snapshot table. Needs to be
-                                            available as a dbt model.
-
+<td>control_snap_v0</td>
+<td>string</td>
+<td>The name of the underlying version 0 control snapshot table. Needs to be available as a dbt model.
 </td>
 </tr>
 <tr>
-<td>log_logic::dictionary</td>
-<td>
-Defining the desired durations of each granularity. Available granularities are 'daily', 'weekly', 'monthly', and 'yearly'. For each granularity the duration can be defined as an integer, and the time unit for that duration.  The units include (in BigQuery): DAY, WEEK, MONTH, QUARTER, YEAR. Besides defining a duration and a unit for each granularity, there is also the option to set a granularity to 'forever'. E.g. reporting requires daily snapshots for 3 months, and after that the monthly snapshots should be kept forever.
+<td>log_logic</td>
+<td>dictionary</td>
+<td>Defining the desired durations of each granularity. Available granularities are 'daily', 'weekly', 'monthly', and 'yearly'. For each granularity the duration can be defined as an integer, and the time unit for that duration.  The units include (in BigQuery): DAY, WEEK, MONTH, QUARTER, YEAR. Besides defining a duration and a unit for each granularity, there is also the option to set a granularity to 'forever'. E.g. reporting requires daily snapshots for 3 months, and after that the monthly snapshots should be kept forever.
 <p>If log_logic is not set, no logic will be applied, and all snapshots will stay active. The other dynamic columns are calculated anyway. </p>
 
-The duration is always counted from the current date. 
-
-    Examples:
-        {'daily': {'duration': 3,               This configuration would keep daily
-                    'unit': 'MONTH',            snapshots for 3 months, weekly snapshots
-                    'forever': 'FALSE'},        for 1 year, monthly snapshots for 5
-        'weekly': {'duration': 1,               years and yearly snapshots forever. 
-                    'unit': 'YEAR'},            If 'forever' is not defined here, it 
-        'monthly': {'duration': 5,              is automatically set to 'FALSE'.
-                    'unit': 'YEAR'},            Therefor it could have been left out
-        'yearly': {'forever': 'TRUE'} }         in the configurtaion for daily snapshots.
-
-        {'daily': {'duration': 90,              This would keep daily snapshots for 90
-                    'unit': 'DAY'},              days, and monthly snapshots forever.
-            'monthly': {'forever': 'TRUE'}}
+The duration is always counted from the current date.
 </td>
 </tr>
 
