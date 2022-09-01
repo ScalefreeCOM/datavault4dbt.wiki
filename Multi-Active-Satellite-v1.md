@@ -33,7 +33,7 @@ Features:
 </tr>
 <tr>
 <td>ma_attribute</td>
-<td>string|list of strings</td>
+<td>string | list of strings</td>
 <td>Name of the multi active attribute inside the v0 satellite. This needs to be identified under the requirement that the combination of hashkey + ldts + ma_attribute is unique over the entire stage / satellite.
 </td>
 </tr>
