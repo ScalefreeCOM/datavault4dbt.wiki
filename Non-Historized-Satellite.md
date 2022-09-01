@@ -18,7 +18,7 @@ Features:
 </tr>
 <tr>
 <td>src_payload</td>
-<td>string | list of strings<td>
+<td>string | list of strings</td>
 <td>A list of all the descriptive attributes that should be included in this satellite.
 </td>
 </tr>
