@@ -136,16 +136,23 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 * <b>rsrc:</b> Uses the column called 'edwRecordSource' as it is from the source model.
 
 * <b>hashed_columns:</b>
+
     * <i>hk_account_h:</i> A hashkey called 'hk_account_h' is defined, that is calculated out of the two business keys 'account_number' and 'account_key'
+   
     * <i>hd_account_s:</i> A hashdiff called 'hd_account_s' is calculated out of the descriptive attributes 'name', 'address', 'phone', and 'email'.
 
 * <b>derived_columns:</b>
+  
     * <i>conversion_duration:</i> The column 'conversion_duration' calculates the amount of days between two columns available inside the source data.
+  
     * <i>country_isocode:</i> The column 'country_isocode' inserts the static string 'EUR' for all rows.
+ 
     * <i>account_name:</i> The column 'account_name' duplicates an already existing column and gives it another name.
 
 * <b>prejoined_columns:</b>
+
     * <i>contractnumber:</i> Creates a column called 'contractnumber' that holds values of the column with the same name (specified in 'bk') from the source table 'contract' in the source 'source_data' by joining on 'this.ContractId = contract.Id'. In this case the prejoined column alias equals the name of the original business key column, which should be the case for most prejoins. But sometimes the same object is prejoined multiple times or a self-prejoin happens, and then you would have to rename the final columns to not have duplicate column names. That behaviour is seen in the next prejoined column.
+
     * <i>master_account_key:</i> The column 'master_account_key' holds values of the column 'account_key' inside the source table 'account'. If this prejoin is done inside account, we would now have a self-prejoin ON 'account.master_account_id = account.Id'. Because the table 'account' already has a column 'account_key', we rename the prejoined column  to 'master_account_key'.
 
 * <b>missing_columns:</b> Two additional columns are added to the source table holding NULL values. The column 'legacy_account_uuid' will have the datatype 'INT64' and the column 'shipping_address' will have the datatype 'STRING'.
