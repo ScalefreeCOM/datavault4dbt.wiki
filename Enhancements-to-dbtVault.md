@@ -70,6 +70,14 @@ In dbtVault, a constant salt is used to "make the hash function more secure."
 
 Hash functions don't have the purpose to make data more secure from external forces. Salt can be left out as internal employees would have access to the salt and therefore it does not increase security in any way. See [here](https://blog.scalefree.com/2018/06/13/still-struggling-with-gdpr/) for better advice.
 
+### Hash Diffs and Multi-Active Satellites
+
+To simplify loading, datavault4dbt uses group-wise hash diffs for multi-active satellites instead of row-wise hash diffs. 
+
+
+
+## Loading Procedures
+
 FIXME multi-active satellite group-wise
 FIXME links and null values and filtering (and hubs)?
 FIXME what else? 
