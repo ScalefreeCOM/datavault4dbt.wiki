@@ -10,10 +10,19 @@ We decided to create our own package as some of the changes are groundbreaking a
 
 ## Enhancements to Staging Area
 
-fixme stage - prejoining
-fixme handle missing columns from source data by adding null values
-fixme ghost records for unknown and errorounous cases
-fixme added zero key
+### Prejoining of Business Keys
+
+datavault4dbt supports the prejoining of business keys in the staging area. This allows the selection of any column (or multiple columns) to be the business key in the target hub even if the source system is "nicely modeled" and uses surrogate keys instead of business keys. By pre-joining the business keys into the source data set (in the staging area), the business key becomes available for the loading processes of the Raw Data Vault.  
+
+### Handling of Missing Colunns
+
+If an expected column is missing from the current load, datavault4dbt adds the column to the staging area with a default value of NULL. This makes the continuous loading much more reliable. 
+
+### Zero Keys and Ghost Records
+
+The staging area adds two zero keys to hubs and links by adding these records to the staging area as the source for the loading process. The zero keys replace NULL values in links. While optional in Data Vault 2.0, they provide great advantages, for example the ability to INNER JOIN from links to hubs. 
+
+datavault4dbt also adds two ghost records in the same manner. This is out of standard to Data Vault 2.0 but not a real problem as only one record is used in the PIT tables and for the unknown dimension member. The second ghost record is only added in order to simplify the design and loading procedures for Data Vault using datavault4dbt and doesn't hurt the overall solution. As a side-effect, the second ghost record will be used for the erroneous dimension member.
 
 ## Enhancements to System Attributes
 
@@ -81,6 +90,11 @@ fixme satellites: added a non-historized satellite template
 fixme replaced pit macro by faster option (fast loading, querying), based on the book, partitioned by type code to support temporal and quality pits, support for logarithmic PIT table including maintenance functions
 
 
-fixme replaced effectivity satellite
+fixme PIT cleanup
 
+fixme record source tracking satellites (dbtvault has that as well these days)
+fixme multi-source mapping (for hubs, links, nhlinks)
+fixme performance ooptimierung bei multi-batch verarbeitung bei unterscheidung von ldts je nach quelle
+
+fixme make comment regarding the fact that this document might reference an outdated version of dbtvault
 
