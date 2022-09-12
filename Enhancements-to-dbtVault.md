@@ -1,5 +1,7 @@
 This document describes the deviations of datavault4dbt to dbtVault, a popular dbt package for creating data warehouse solutions with Data Vault 2.0.
 
+Note that the enhancements discussion in this article refers to dbtVault v0.8.2, which by the time of your reading might be outdated. 
+
 # Introduction
 
 At [Scalefree](http://www.scalefree.com), we are using a wide range of vendor solutions to generate Big Data and Data Vault solutions for our clients in the industry and for our internal team. In all cases so far, we are adjusting the templates provided by the vendor to get closer to the standards we teach in our popular trainings.
@@ -92,30 +94,36 @@ The initial load for new entities is supported by allowing to load multiple batc
 
 The loading procedures for satellites have been completely redesigned for performance and other issues.
 
+### Replaced Loading Procedure for PIT Tables
+
+The dbtVault loading procedures have been replaced by alternatives that consume less resources and are in general more performant. Those templates are based on the standard templates for loading PIT tables with some minor enhancements (such as a type code for having multiple PIT partitions in the same table and to support multi-temporal PIT tables, called TPITs). We also added maintenance functions for logarithmic PITs and deleting old PIT partitions (because they are out of the logarithmic schedule). 
+
+### Multi-Source Mapping
+
+If multiple sources load data into hubs, links or non-historized links, it is possible to map columns which share semantics but not the name to the same target column. 
+
 ## Enhancements to Data Vault Entities
 
 ### AS OF Date vs Snapshot Date
 
 To better align terminology with the LDTS (or Load Date) datavault4dbt uses the term SDTS (or Snapshot Date). This has an impact on the as-of table (in datavault4dbt referred as the control_snap table) and to PIT tables. 
 
+### Performance Tuning when Dealing with Multi-Batches from Multiple Sources
+
+Templates have been optimized for the frequent case of loading multiple batches at once in an initial data load from multiple sources.
+
 ### Virtual Load End Date
 
-datavault4dbt deploys views on top of satellites in the Raw Data Vault to implement a virtual load end date (using a SQL window function). The underlying table is called the "Version 0" table, because the satellite is not complete yet without the virtual load end date. The view implements all columns of the underlying satellite table, including the descriptive fields and the virtual load end date, thus having the same structure as a satellite with load end date. The table is used for loading the satellite, the view for querying. 
- 
-FIXME go through best practice document https://dbtvault.readthedocs.io/en/latest/best_practices/
+datavault4dbt deploys views on top of satellites in the Raw Data Vault to implement a virtual load end date (using a SQL window function). The underlying table is called the "Version 0" table, because the satellite is not complete yet without the virtual load end date. The view implements all columns of the underlying satellite table, including the descriptive fields and the virtual load end date, thus having the same structure as a satellite with load end date. The table is used for loading the satellite, the view for querying.
+
+### Added Non-Historized Link and Satellites Template
+
+A template for non-historized links and satellites has been added. 
+
+### Added Record Tracking Satellites
+
+The package supports Record Tracking Satellites as a basis for effectivity satellites. 
 
 
 
-fixme satellites: added a non-historized satellite template
-
-fixme replaced pit macro by faster option (fast loading, querying), based on the book, partitioned by type code to support temporal and quality pits, support for logarithmic PIT table including maintenance functions
-
-
-fixme PIT cleanup
-
-fixme record source tracking satellites (dbtvault has that as well these days)
-fixme multi-source mapping (for hubs, links, nhlinks)
-fixme performance ooptimierung bei multi-batch verarbeitung bei unterscheidung von ldts je nach quelle
-
-fixme make comment regarding the fact that this document might reference an outdated version of dbtvault
 
