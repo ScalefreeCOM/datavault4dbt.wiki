@@ -34,6 +34,10 @@ Scalefree doesn't recommend this approach, instead use a combination of an abbre
 
 ## Enhancements to Hash Keys and Hash Diffs
 
+### Added Support for SHA-1
+
+datavault4dbt provides support for MD5, SHA-1 and SHA-2.
+
 ### Alphabetical Sorting of Hashdiff columns
 
 dbtVault recommends that all columns contained in a hashdiff should be alphabetically sorted. This sorting mechanism is implemented in the dbtvault.hash macro for hashdiffs by default.
@@ -74,25 +78,34 @@ Hash functions don't have the purpose to make data more secure from external for
 
 To simplify loading, datavault4dbt uses group-wise hash diffs for multi-active satellites instead of row-wise hash diffs. 
 
+## Enhancements to Loading Procedures
 
+### Filtering on NULL Values
 
-## Loading Procedures
+dbtVault filters link entries where one of the hub references is NULL. This however leads to inconsistencies. datavault4dbt replaces NULL values by zero keys, which is the optimal choice.
 
-FIXME multi-active satellite group-wise
-FIXME links and null values and filtering (and hubs)?
-FIXME what else? 
+### Support for Initial Load 
+
+The initial load for new entities is supported by allowing to load multiple batches (identified by load date) at once using SQL Window functions. dbtVault only loads the last batch from the staging area, leading to loss of data.
+
+### Completely Redesigned Loading Procedure for Satellites
+
+The loading procedures for satellites have been completely redesigned for performance and other issues.
+
+## Enhancements to Data Vault Entities
+
+### AS OF Date vs Snapshot Date
+
+To better align terminology with the LDTS (or Load Date) datavault4dbt uses the term SDTS (or Snapshot Date). This has an impact on the as-of table (in datavault4dbt referred as the control_snap table) and to PIT tables. 
+
+### Virtual Load End Date
+
+datavault4dbt deploys views on top of satellites in the Raw Data Vault to implement a virtual load end date (using a SQL window function). The underlying table is called the "Version 0" table, because the satellite is not complete yet without the virtual load end date. The view implements all columns of the underlying satellite table, including the descriptive fields and the virtual load end date, thus having the same structure as a satellite with load end date. The table is used for loading the satellite, the view for querying. 
+ 
 FIXME go through best practice document https://dbtvault.readthedocs.io/en/latest/best_practices/
-FIXME as-of date -> PIT, sdts introduced
-FIXME virtual end -date
-
-fixme added support sha-1
 
 
-fixme satellites: initial load grabs multiple batches at once
-fixme satellites: fixed multiple issues by replacing the whole code
-fixme satellites: added ghost records
-fixme satellites: added a virtual load end date
-fixme satellites: version 0 and version 1 satellite template(virtual LEDTS)
+
 fixme satellites: added a non-historized satellite template
 
 fixme replaced pit macro by faster option (fast loading, querying), based on the book, partitioned by type code to support temporal and quality pits, support for logarithmic PIT table including maintenance functions
