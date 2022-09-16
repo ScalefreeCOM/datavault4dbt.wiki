@@ -47,4 +47,40 @@ Features:
 <td>Desired alias for the load end date column. Is optional, will use the global variable 'datavault4dbt.ledts_alias' if set here.
 </td>
 </tr>
+<tr>
+<td>add_is_current_flag</td>
+<td>boolean</td>
+<td>Optional parameter to add a new column to the v1 sat based on the load end date timestamp (ledts). Default is false. If set to true it will add this is_current flag to the v1 sat. For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times. If its not, then the record is not current therefore it will be set to false.
+</td>
+</tr>
 </table>
+
+<h1>Example 1</h1>
+
+        {{ config(materialized='view') }}
+
+        {%- set yaml_metadata -%}
+        sat_v0: 'account_v0_s'
+        hashkey: 'hk_account_h'
+        hashdiff: 'hd_account_s'   
+        ledts_alias: 'loadenddate'
+        add_is_current_flag: true
+        {%- endset -%}    
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set sat_v0 = metadata_dict['sat_v0'] -%}
+        {%- set hashkey = metadata_dict['hashkey'] -%}
+        {%- set hashdiff = metadata_dict['hashdiff'] -%}
+        {%- set ledts_alias = metadata_dict['ledts_alias'] -%}
+        {%- set add_is_current_flag = metadata_dict['add_is_current_flag'] -%}
+
+        {{ datavault4dbt.sat_v1(sat_v0=sat_v0,
+                                hashkey=hashkey,
+                                hashdiff=hashdiff,
+                                ledts_alias=ledts_alias,
+                                add_is_current_flag=add_is_current_flag) }}
+ 
+
+<h2>Description</h2>
+With this example, a regular standard Satellite in version 1 is created. Due to the fact, that a version 1 Satellite always calculates the LoadEndDate, the two parameters ledts_alias and add_is_current_flag are set in in this macro. For detailed information on the attributes, look at the table above.
