@@ -47,3 +47,33 @@ Features:
 </td>
 </tr>
 </table>
+
+<h1>Example 1</h1>
+
+        {{ config(materialized='incremental',
+                unique_key=['hk_account_h', 'hd_account_s', 'ldts']) }}
+
+        {%- set yaml_metadata -%}
+        parent_hashkey: 'hk_account_h'
+        src_hashdiff: 'hd_account_s'
+        src_payload:
+            - name
+            - address
+            - phone
+            - email    
+        source_model: 'stage_account'
+        {%- endset -%}    
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set parent_hashkey = metadata_dict['parent_hashkey'] -%}
+        {%- set src_hashdiff = metadata_dict['src_hashdiff'] -%}
+        {%- set source_model = metadata_dict['source_model'] -%}
+
+
+        {{ datavault4dbt.sat_v0(parent_hashkey=parent_hashkey,
+                                src_hashdiff=src_hashdiff,
+                                source_model=source_model) }}
+
+<h2>Description</h2>
+With this example, a regular standard Satellite in version 0 is created. Important is that the payload needs to contain the exact same attributes as the corresponding hashdiff column, which was created in the staging area.
