@@ -71,3 +71,10 @@ Features:
 
 <h2>Description</h2>
 With this example, a non-historized Satellite is created. Under normal circumstances, all descriptive attributes of a transaction are integrated into a non-historized link. In this example, there are some attributes that contain personal identifiable information (PII), which has to be treated differently than the other attributes. For that split, the non-historized satellite comes into play: all PII-attributes are integrated into a non-historized satellite, which is attached to the corresponding non-historized link.                       
+
+* <b>parent_hashkey:</b> 
+    * <i>hk_creditcard_transactions_nl:</i>  The satellite would be attached to the non-historized link creditcard_transaction, which has the column 'hk_creditcard_transactions_nl' as a hashkey column.
+* <b>src_payload:</b>
+    * <i>['invoice_address','vendor_name']:</i> This satellite would hold the columns 'invoice_address' and 'vendor_name' out of the underlying staging area.
+* <b>source_model:</b>
+    * <i>stage_creditcard_transactions:</i> This satellite is loaded out of the stage for creditcard_transactions
