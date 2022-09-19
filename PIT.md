@@ -17,8 +17,7 @@ Features:
 <tr>
 <td>pit_type</td>
 <td>string</td>
-<td>String to insert into the 'pit_type' column. Allows for future implementations of other
-                                        PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
+<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
 </td>
 </tr>
 <tr>
@@ -77,3 +76,50 @@ Features:
 </tr>
 
 </table>
+
+<h1>Example 1</h1>
+
+        {{ config(materialized='incremental',
+                unique_key='hk_account_d',
+                post_hook="{{ datavault4dbt.clean_up_pit('control_snap_v0') }}") }}
+
+        {%- set yaml_metadata -%}
+        pit_type: 'Regular PIT'
+        tracked_entity: 'account_h'
+        hashkey: 'hk_account_h'
+        sat_names:
+            - account_lroc_p_s
+            - account_lroc_n_s
+            - account_hroc_p_s
+            - account_hroc_n_s
+        snapshot_relation: 'control_snap_v1'
+        snapshot_trigger_column: 'is_active'
+        dimension_key: 'hk_account_d'
+        custom_rsrc: 'PIT table for SAP/Accounts. For more information see our Wiki!'
+        {%- endset -%}    
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set pit_type = metadata_dict['pit_type'] -%}
+        {%- set tracked_entity = metadata_dict['tracked_entity'] -%}
+        {%- set hashkey = metadata_dict['hashkey'] -%}
+        {%- set sat_names = metadata_dict['sat_names'] -%}
+        {%- set snapshot_relation = metadata_dict['snapshot_relation'] -%}
+        {%- set snapshot_trigger_column = metadata_dict['snapshot_trigger_column'] -%}
+        {%- set dimension_key = metadata_dict['dimension_key'] -%}
+        {%- set custom_rsrc = metadata_dict['custom_rsrc'] -%}
+
+        {{ datavault4dbt.control_snap_v0(pit_type=pit_type,
+                                        tracked_entity=tracked_entity,
+                                        hashkey=hashkey,
+                                        sat_names=sat_names,
+                                        snapshot_relation=snapshot_relation,
+                                        snapshot_trigger_column=snapshot_trigger_column,
+                                        dimension_key=dimension_key,
+                                        custom_rsrc=custom_rsrc) }}
+
+
+<h2>Description</h2>                                 
+With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. for further information about the hook, click on the following link : [Hook Clean Up PITs](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits)
+
+<h1>Point out the optional parameters and what the dimension_key attribute affects here.
