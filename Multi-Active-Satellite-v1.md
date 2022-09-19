@@ -101,6 +101,6 @@ It is important that for the underlying sat v0, the regular sat_v0 macro is used
 * <b>ma_attribute:</b>
     * <i>['phone_type', 'iid']:</i> If a contact could have multiple mobile phonenumbers, the phone_type alone would not be enough to uniquely identify a record inside a hashkey+ldts combination. Additionally the attribute iid, which is an increasing identifier within a phone_type, is added as a ma_attribute.
 * <b>ledts_alias:</b>
-    * <i>loadenddate:</i> The 'ledts' column will be called 'valid_to'
+    * <i>valid_to:</i> The 'ledts' column will be called 'valid_to'
 * <b>add_is_current_flag:</b>
     * <i>true:</i> This will add a new column to the v1 sat based on the load end date timestamp (ledts). For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times
