@@ -43,3 +43,98 @@ Features:
 </td>
     </tr>
 </table>
+
+<h1>Example 1</h1>
+
+        {%- set yaml_metadata -%}
+        hashkey: 'hk_account_h'
+        business_keys: 
+            - account_key
+            - account_number
+        source_models:
+            stage_account:
+                rsrc_static: '*/SAP/Accounts/*'
+        {%- endset -%}
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set hashkey = metadata_dict['hashkey'] -%}
+        {%- set business_keys = metadata_dict['business_keys'] -%}
+        {%- set source_models = metadata_dict['source_models'] -%}
+
+        {{ datavault4dbt.hub(hashkey=hashkey,
+                            business_keys=business_keys,
+                            source_models=source_models) }}
+
+<h2>Description</h2>
+
+* <b>hashkey:</b>
+    This hashkey column was created before inside the corresponding staging area, using the stage macro.
+
+* <b>business_keys:</b>
+    This hub has two business keys which are both defined here. Need to equal the input columns for the hashkey column.
+
+* <b>source_models:</b>
+    This would create a hub loaded from only one source, which is not uncommon.
+    It uses the model 'stage_account' and since no 'bk_columns' are specified, the same
+    columns as defined in 'business_keys' will be selected from the source.
+
+    * The <i>'rsrc_static'</i> attribute defines a STRING that will be always the same over all
+    loads of one source. Something like this needs to be identified for each source system,
+    and strongly depends on the actual content of the rsrc column inside the stage.
+    Sometimes the rsrc column includes the ldts of each load and could look something
+    like this: 'SAP/Accounts/2022-01-01T07:00:00'. Obviously the timestamp part
+    inside that rsrc would change from load to load, and we now need to identify parts of
+    it that will be static over all loads. Here it would be 'SAP/Accounts'. This static
+    part is now enriched by wildcard expressions (in BigQuery that would be '*') to catch
+    the variable part of the rsrc values.
+
+<h1>Example 2</h1>
+
+        {%- set yaml_metadata -%}
+        hashkey: 'hk_account_h'
+        business_keys: 
+            - account_key
+            - account_number
+        source_models:
+            stage_account:
+                rsrc_static: '*/SAP/Accounts/*'
+            stage_partner:
+                hk_column: 'hk_partner_h'
+                bk_columns:
+                    - partner_key
+                    - partner_number
+                rsrc_static: '*/SALESFORCE/Partners/*'
+        {%- endset -%}
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set hashkey = metadata_dict['hashkey'] -%}
+        {%- set business_keys = metadata_dict['business_keys'] -%}
+        {%- set source_models = metadata_dict['source_models'] -%}
+
+        {{ datavault4dbt.hub(hashkey=hashkey,
+                            business_keys=business_keys,
+                            source_models=source_models) }}
+
+<h2>Description</h2>
+
+* <b>hashkey:</b>
+    This hashkey column was created before inside the corresponding staging area, using the stage macro.
+
+* <b>business_keys:</b>
+    This hub has two business keys which are both defined here. Need to equal the input columns for the hashkey column.
+
+* <b>source_models:</b>
+    This would create a hub loaded from two sources, which also is not uncommon.
+    It uses the stage model 'stage_account' and since the parameter 'bk_columns'
+    is not set, it will use the value defined in the upper level parameter 'business_keys'.
+    Additionally the model 'stage_partner' is used, with the assumption that both sources
+    share the same definition of an account, just under different names. Therefor
+    a different business key column is defined as 'bk_columns', but the number of
+    business key columns must be the same over all sources, which is the case here. 
+    The hashkey column inside this stage is called 'hk_partner_h' and is therefor defined
+    under 'hk_column'. If it would not be defined, the macro would always search for
+    a column called similar to the 'hashkey' parameter defined one level above.
+
+    * The static part of the record source column inside 'stage_partner' is '*/SALESFORCE/Partners/*'.
