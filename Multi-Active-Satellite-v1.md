@@ -90,7 +90,7 @@ Features:
 
 <h2>Description</h2>
 
-It is important that for the underlying sat v0, the regular sat_v0 macro is used. The descriptions for the parameter of that macro are explained at the top of the page.
+It is important that for the underlying sat v0, the regular sat_v0 macro is used.
 
 * <b>sat_v0:</b>
     * <i>contact_phonenumer_v0_mas:</i> This satellite would be the version 1 satellite of the underlying version 0 data satellite for contact phonenumber.
