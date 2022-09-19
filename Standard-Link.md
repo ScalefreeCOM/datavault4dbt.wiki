@@ -29,6 +29,8 @@ Features:
 <td>source_models</td>
 <td>dictionary</td>
 <td>Dictionary with information about the source models. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the keys 'hk_column'and 'fk_columns'.
+
+For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
 </tr>
 <tr>
@@ -80,7 +82,7 @@ With this example, a regular standard link is created. The created link represen
 * <b>foreign_hashkeys:</b>
     * <i>['hk_opportunity_h', 'hk_account_h']</i> The link between opportunity and account needs to containt both the hashkey of account and contact to enable joins the the corresponding hub entities.
 * <b>source_models:</b>
-    * This would create a link loaded from only one source, which is not uncommon. It uses the model 'stage_account'.
+    * This would create a link loaded from only one source, which is not uncommon. It uses the model 'stage_account'. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 
 
 <h1>Example 2</h1>
@@ -125,7 +127,7 @@ With this example, a regular standard link is created. The created link represen
 * <b>foreign_hashkeys:</b>
     * <i>['hk_opportunity_h', 'hk_account_h']</i> The link between opportunity and account needs to containt both the hashkey of account and contact to enable joins the the corresponding hub entities.
 * <b>source_models:</b>
-    * This would create a link loaded from two sources, which is also not uncommon.
+    * This would create a link loaded from two sources, which is also not uncommon. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 
 
 <h1>Therefor "link_hk" and "fk_columns" is defined for that source. -> Source mapping
