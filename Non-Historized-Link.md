@@ -54,7 +54,7 @@ Features:
 </td>
 </table>
 
-<h1>Example 1</h2>
+<h1>Example 1</h1>
 
         {{ config(materialized='incremental',
                 unique_key='hk_creditcard_transactions_nl') }}
