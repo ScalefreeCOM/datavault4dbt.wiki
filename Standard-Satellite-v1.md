@@ -90,8 +90,8 @@ With this example, a regular standard Satellite in version 1 is created. Due to 
 * <b>hashkey:</b> 
     * <i>hk_account_h:</i>  The satellite would be attached to the hub account, which has the column 'hk_account_h' as a hashkey column.
 * <b>hashdiff:</b>
-    * <i>hd_account_s</i> Since we recommend naming the hashdiff column similar to the name of the satellite entity, just with a prefix, this would be the hashdiff column of the data satellite for account.
+    * <i>hd_account_s:</i> Since we recommend naming the hashdiff column similar to the name of the satellite entity, just with a prefix, this would be the hashdiff column of the data satellite for account.
 * <b>ledts_alias:</b>
-    * <i>loadenddate</i> The 'ledts' column will be called 'loadenddate'
+    * <i>loadenddate:</i> The 'ledts' column will be called 'loadenddate'
 * <b>add_is_current_flag:</b>
-    * <i>true</i> This will add a new column to the v1 sat based on the load end date timestamp (ledts). For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times
+    * <i>true:</i> This will add a new column to the v1 sat based on the load end date timestamp (ledts). For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times
