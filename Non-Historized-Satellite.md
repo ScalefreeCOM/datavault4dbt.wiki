@@ -42,3 +42,32 @@ Features:
 </tr>
 
 </table>
+
+<h1>Example 1</h1>
+
+        {{ config(materialized='incremental',
+                unique_key='hk_creditcard_transactions_nl') }}
+
+        {%- set yaml_metadata -%}
+        parent_hashkey: 'hk_creditcard_transactions_nl'
+        src_payload:
+            - invoice_address
+            - vendor_name
+        source_model: 'stage_creditcard_transactions'
+        {%- endset -%}    
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set parent_hashkey = metadata_dict['parent_hashkey'] -%}
+        {%- set src_payload = metadata_dict['src_payload'] -%}
+        {%- set source_model = metadata_dict['source_model'] -%}
+
+
+        {{ datavault4dbt.nh_link(link_hashkey=link_hashkey,
+                                foreign_hashkeys=foreign_hashkeys,
+                                payload=payload,
+                                source_model=source_model) }}          
+
+
+<h2>Description</h2>
+With this example, a non-historized Satellite is created. Under normal circumstances, all descriptive attributes of a transaction are integrated into a non-historized link. In this example, there are some attributes that contain personal identifiable information (PII), which has to be treated differently than the other attributes. For that split, the non-historized satellite comes into play: all PII-attributes are integrated into a non-historized satellite, which is attached to the corresponding non-historized link.                       
