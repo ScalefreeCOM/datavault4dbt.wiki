@@ -84,3 +84,25 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 </tr>
 
 </table>
+
+<h1>Example 1</h1>
+
+        {{ config(materialized='incremental',
+                unique_key='sdts') }}
+
+        {%- set yaml_metadata -%}
+        start_date: '2015-01-01T00-00-00'
+        daily_snapshot_time: '07:30:00'
+        {%- endset -%}    
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set start_date = metadata_dict['start_date'] -%}
+        {%- set daily_snapshot_time = metadata_dict['daily_snapshot_time'] -%}
+
+        {{ datavault4dbt.control_snap_v0(start_date=start_date,
+                                        daily_snapshot_time=daily_snapshot_time) }}     
+
+<h2>Description</h2>
+* <b>start_date:</b> The parameter start_date has to be in the format of the global variable 'timestamp_format'. With the start_date set to '2015-01-01T00-00-00', the snapshot table would hold daily snapshots beginning at 2015. 
+* <b>daily_snapshot_time:</b> '07:30:00' The snapshots inside this table would all have the time '07:30:00'.                                     
