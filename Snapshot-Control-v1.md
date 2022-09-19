@@ -100,6 +100,9 @@ The duration is always counted from the current date.
 
 <h2>Description</h2>
 
+* <b>control_snap_v0:</b>
+    * <i>control_snap_v0:</i> The name of the underlying version 0 control snapshot table.
+
 * <b>log_logic:</b> For the selectable options of the granularity of the snapshots and the units of maintaining the snapshots, please look at the table above.
     * <b>daily:</b> Daily snapshots are kept 3 months.
     * <b>weekly:</b> Weekly snapshots are kept 1 years.
