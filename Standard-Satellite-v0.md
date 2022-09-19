@@ -82,6 +82,6 @@ With this example, a regular standard Satellite in version 0 is created. Importa
     * <i>hk_account_h:</i> The satellite would be attached to the hub account, which has the column 'hk_account_h' as a hashkey column.
 * <b>src_hashdiff:</b>
     * <i>hd_account_s</i> Since we recommend naming the hashdiff column similar to the name of the satellite entity, just with a prefix, this would be the hashdiff column of the data satellite for account.
-* <b>src_payload:</b> This satellite would hold the columns 'name','address', 'phone' and 'email', coming out of the underlying staging area.
+* <b>src_payload:</b> This satellite would hold the columns 'name', 'address', 'phone' and 'email', coming out of the underlying staging area.
 * <b>source_models:</b>
     * <i>stage_account</i>: This satellite is loaded out of the stage for account.
