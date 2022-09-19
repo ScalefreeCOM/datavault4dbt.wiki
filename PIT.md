@@ -120,6 +120,26 @@ Features:
 
 
 <h2>Description</h2>                                 
-With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. for further information about the hook, click on the following link : [Hook Clean Up PITs](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits)
+With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. for further information about the hook, click on the following link: [Hook Clean Up PITs](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits)
+
+* <b>pit_type:</b>
+    * <i>Regular PIT:</i> PIT type is set to 'Regular PIT'.
+* <b>tracked_entity:</b>
+    * <i>account_h:</i> This PIT table tracks the Hub Account.
+* <b>hashkey:</b> 
+    * <i>hk_account_h:</i> The name of the hashkey column ('hk_account_h') inside the previously refered Hub entity ('account_h'). 
+* <b>sat_names:</b>
+    * <i>['account_lroc_p_s','account_lroc_n_s','account_hroc_p_s','account_hroc_n_s']:</i> This four satellites are inclueded in the PIT table.
+* <b>snapshot_relation:</b>
+    * <i>control_snap_v1:</i> The name of the snapshot relation.
+* <b>snapshot_trigger_column:</b>
+    * <i>is_active:</i> The name of the column inside the previously mentioned snapshot relation that is boolean and identifies the snapshots that should be included in the PIT table.
+* <b>dimension_key:</b>
+    * <i>hk_account_d:</i> The desired name of the dimension key inside the PIT table.
+* <b>custom_rsrc:</b>
+    * <i>PIT table for SAP/Accounts.:</i> A custom string that should be inserted into the 'rsrc' column inside the PIT table.
+
+
+
 
 <h1>Point out the optional parameters and what the dimension_key attribute affects here.
