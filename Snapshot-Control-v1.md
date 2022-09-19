@@ -69,3 +69,40 @@ The duration is always counted from the current date.
 </tr>
 
 </table>
+
+<h1>Example 1</h1>
+
+        {{ config(materialized='view') }}
+
+        {%- set yaml_metadata -%}
+        control_snap_v0: 'control_snap_v0'
+        log_logic: 
+            daily:
+                duration: 3
+                unit: 'MONTH'
+            weekly:
+                duration: 1
+                unit: 'YEAR'
+            monthly:
+                duration: 5
+                unit: 'YEAR'
+            yearly:
+                forever: true
+        {%- endset -%}    
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set control_snap_v0 = metadata_dict['control_snap_v0'] -%}
+        {%- set log_logic = metadata_dict['log_logic'] -%}
+
+        {{ datavault4dbt.control_snap_v1(control_snap_v0=control_snap_v0,
+                                        log_logic=log_logic) }}
+
+<h2>Description</h2>
+
+* <b>log_logic:</b> For the selectable options of the granularity of the snapshots and the units of maintaining the snapshots, please look at the table above.
+    * <b>daily:</b> Daily snapshots are kept 3 months.
+    * <b>weekly:</b> Weekly snapshots are kept 1 years.
+    * <b>monthly:</b> Monthly snapshots are kept 5 years.
+    * <b>yearly:</b> Yearly snapshots are kept forever.
+                              
