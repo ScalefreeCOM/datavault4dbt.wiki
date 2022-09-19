@@ -74,6 +74,15 @@ Features:
 
 <h2>Description</h2>
 With this example, a regular standard link is created. The created link represents a single source link because there is only one underlying source model defined in the metadata.
+
+* <b>link_hashkey:</b> 
+    * <i>hk_opportunity_account_l:</i> This hashkey column belongs to the link between opportunity and account, and was created at the staging layer by the stage macro.
+* <b>foreign_hashkeys:</b>
+    * <i>['hk_opportunity_h', 'hk_account_h']</i> The link between opportunity and account needs to containt both the hashkey of account and contact to enable joins the the corresponding hub entities.
+* <b>source_models:</b>
+    * This would create a link loaded from only one source, which is not uncommon. It uses the model 'stage_account'.
+
+
 <h1>Example 2</h1>
 
         {{ config(materialized='incremental',
@@ -109,6 +118,14 @@ With this example, a regular standard link is created. The created link represen
 
 
 <h2>Description</h2>
-For Description please transfer everything from the original macro file. The created link represents a multi source link because there are multiple underlying source models defined.
+With this example, a regular standard link is created. The created link represents a multi source link because there are multiple underlying source models defined.
+
+* <b>link_hashkey:</b> 
+    * <i>hk_opportunity_account_l:</i> This hashkey column belongs to the link between opportunity and account, and was created at the staging layer by the stage macro.
+* <b>foreign_hashkeys:</b>
+    * <i>['hk_opportunity_h', 'hk_account_h']</i> The link between opportunity and account needs to containt both the hashkey of account and contact to enable joins the the corresponding hub entities.
+* <b>source_models:</b>
+    * This would create a link loaded from two sources, which is also not uncommon.
+
 
 <h1>Therefor "link_hk" and "fk_columns" is defined for that source. -> Source mapping
