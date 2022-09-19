@@ -91,3 +91,16 @@ Features:
 <h2>Description</h2>
 
 It is important that for the underlying sat v0, the regular sat_v0 macro is used. The descriptions for the parameter of that macro are explained at the top of the page.
+
+* <b>sat_v0:</b>
+    * <i>contact_phonenumer_v0_mas:</i> This satellite would be the version 1 satellite of the underlying version 0 data satellite for contact phonenumber.
+* <b>hashkey:</b> 
+    * <i>hk_contact_h:</i> The satellite would be attached to the hub contact, which has the column 'hk_contact_h' as a hashkey column.
+* <b>hashdiff:</b>
+    * <i>hd_contact_phonenumber_mas:</i> Since we recommend naming the hashdiff column similar to the name of the satellite entity, just with a prefix, this would be the hashdiff column of the data satellite for contacts.
+* <b>ma_attribute:</b>
+    * <i>['phone_type', 'iid']:</i> If a contact could have multiple mobile phonenumbers, the phone_type alone would not be enough to uniquely identify a record inside a hashkey+ldts combination. Additionally the attribute iid, which is an increasing identifier within a phone_type, is added as a ma_attribute.
+* <b>ledts_alias:</b>
+    * <i>loadenddate:</i> The 'ledts' column will be called 'valid_to'
+* <b>add_is_current_flag:</b>
+    * <i>true:</i> This will add a new column to the v1 sat based on the load end date timestamp (ledts). For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times
