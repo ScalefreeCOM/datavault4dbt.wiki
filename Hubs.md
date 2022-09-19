@@ -81,14 +81,7 @@ Features:
 
     * The <i>'rsrc_static'</i> attribute defines a STRING that will be always the same over all
     loads of one source. Something like this needs to be identified for each source system,
-    and strongly depends on the actual content of the rsrc column inside the stage.
-    Sometimes the rsrc column includes the ldts of each load and could look something
-    like this: 'SAP/Accounts/2022-01-01T07:00:00'. Obviously the timestamp part
-    inside that rsrc would change from load to load, and we now need to identify parts of
-    it that will be static over all loads. Here it would be 'SAP/Accounts'. This static
-    part is now enriched by wildcard expressions (in BigQuery that would be '*') to catch
-    the variable part of the rsrc values.
-
+    and strongly depends on the actual content of the rsrc column inside the stage. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 <h1>Example 2</h1>
 
         {%- set yaml_metadata -%}
@@ -137,4 +130,4 @@ Features:
     under 'hk_column'. If it would not be defined, the macro would always search for
     a column called similar to the 'hashkey' parameter defined one level above.
 
-    * The static part of the record source column inside 'stage_partner' is '*/SALESFORCE/Partners/*'.
+    * The static part of the record source column inside 'stage_partner' is '*/SALESFORCE/Partners/*'. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
