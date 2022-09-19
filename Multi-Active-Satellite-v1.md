@@ -55,6 +55,11 @@ Features:
 <td>Desired alias for the load end date column. Is optional, will use the global variable 'datavault4dbt.ledts_alias' if set here.  
 </td>
 </tr>
+<tr>
+<td>add_is_current_flag</td>
+<td>boolean</td>
+<td>Optional parameter to add a new column to the v1 sat based on the load end date timestamp (ledts). Default is false. If set to true it will add this is_current flag to the v1 sat. For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times. If its not, then the record is not current and therefore it will be set to false.</td>
+</tr>
 </table>
 
 <h1>Example 1</h1>
