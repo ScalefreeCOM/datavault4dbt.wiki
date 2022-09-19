@@ -38,7 +38,9 @@ Features:
 <tr>
 <td>source_models</td>
 <td>dictionary</td>
-<td>Dictionary with information about the source models. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the keys 'hk_column', 'fk_columns' and 'payload'.
+<td>Dictionary with information about the source models. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the keys 'hk_column', 'fk_columns' and 'payload'. 
+
+For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
 </tr>
 <tr>
@@ -100,6 +102,13 @@ Features:
 
 <h2>Description</h2>
 With this example, a non-historized link is created. 
+
+* <b>link_hashkey:</b> 
+    * <i>hk_creditcard_transactions_nl:</i> This hashkey column belongs to the non-historized link between creditcard and transaction, and was created at the staging layer by the stage macro.
+* <b>foreign_hashkeys:</b>
+    * <i>['hk_creditcard_h']</i> List of all hashkey columns inside the non-historized link, that refer to other hub entities. All hashkey columns must be available inside the stage area.
+* <b>source_models:</b>
+    * This would create a link loaded from two sources, which is not uncommon. It uses the models 'stage_creditcard_transactions' and 'stage_purchases'. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 
 <h1> point out, that foreign hashkeys can also only contain one hk. Multi Source NHLink.</h1>
 Warum nur 1 forgeign_hk? Dann wäre ja link nur an Hub und keine Verbindung? Warum darf foreign_hk nur 1 hk enthalten?
