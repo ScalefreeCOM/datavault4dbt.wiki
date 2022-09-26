@@ -63,9 +63,8 @@ Features:
         {%- set source_model = metadata_dict['source_model'] -%}
 
 
-        {{ datavault4dbt.nh_link(link_hashkey=link_hashkey,
-                                foreign_hashkeys=foreign_hashkeys,
-                                payload=payload,
+        {{ datavault4dbt.nh_sat(parent_hashkey=parent_hashkey,
+                                src_payload=src_payload,
                                 source_model=source_model) }}          
 
 
