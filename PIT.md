@@ -17,7 +17,7 @@ Features:
 <tr>
 <td>pit_type</td>
 <td>string</td>
-<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
+<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default. Optional.
 </td>
 </tr>
 <tr>
@@ -53,7 +53,7 @@ Features:
 <tr>
 <td>dimension_key</td>
 <td>string</td>
-<td>The desired name of the dimension key inside the PIT table. Should follow some naming conventions. Recommended is the name of the hashkey with a '_d' suffix.
+<td>The desired name of the dimension key inside the PIT table. Should follow some naming conventions. Recommended is the name of the hashkey with a '_d' suffix. Optional.
 </td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@ Features:
 <tr>
 <td>custom_rsrc</td>
 <td>string</td>
-<td>A custom string that should be inserted into the 'rsrc' column inside the PIT table. Since a PIT table is a business vault entity, the technical record source is no longer used here.
+<td>A custom string that should be inserted into the 'rsrc' column inside the PIT table. Since a PIT table is a business vault entity, the technical record source is no longer used here. Optional.
 </td>
 </tr>
 <tr>
@@ -123,7 +123,7 @@ Features:
 With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. for further information about the hook, click on the following link: [Hook Clean Up PITs](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits)
 
 * <b>pit_type:</b>
-    * <i>Regular PIT:</i> PIT type is set to 'Regular PIT'.
+    * <i>Regular PIT:</i> PIT type is set to 'Regular PIT'. Optional.
 * <b>tracked_entity:</b>
     * <i>account_h:</i> This PIT table tracks the Hub Account.
 * <b>hashkey:</b> 
@@ -135,9 +135,9 @@ With this example, a PIT Table is created. In line three of this example, the po
 * <b>snapshot_trigger_column:</b>
     * <i>is_active:</i> The name of the column inside the previously mentioned snapshot relation that is boolean and identifies the snapshots that should be included in the PIT table.
 * <b>dimension_key:</b>
-    * <i>hk_account_d:</i> The desired name of the dimension key inside the PIT table.
+    * <i>hk_account_d:</i> The desired name of the dimension key inside the PIT table. Optional.
 * <b>custom_rsrc:</b>
-    * <i>PIT table for SAP/Accounts.:</i> A custom string that should be inserted into the 'rsrc' column inside the PIT table.
+    * <i>PIT table for SAP/Accounts.:</i> A custom string that should be inserted into the 'rsrc' column inside the PIT table. Optional.
 
 
 
