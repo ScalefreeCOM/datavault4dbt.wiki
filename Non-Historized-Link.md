@@ -26,7 +26,7 @@ Features:
 <tr>
 <td>foreign_hashkeys</td>
 <td>list of strings</td>
-<td>List of all hashkey columns inside the non-historized link, that refer to other hub entities. All hashkey columns must be available inside the stage area.
+<td>List of all hashkey columns inside the non-historized link, that refer to other hub entities. All hashkey columns must be available inside the stage area. May contain one or multiple foreign hashkeys. 
 </td>
 </tr>
 <tr>
@@ -106,11 +106,8 @@ With this example, a non-historized link is created.
 * <b>link_hashkey:</b> 
     * <i>hk_creditcard_transactions_nl:</i> This hashkey column belongs to the non-historized link between creditcard and transaction, and was created at the staging layer by the stage macro.
 * <b>foreign_hashkeys:</b>
-    * <i>['hk_creditcard_h']</i> List of all hashkey columns inside the non-historized link, that refer to other hub entities. All hashkey columns must be available inside the stage area.
+    * <i>['hk_creditcard_h']</i> List of all hashkey columns inside the non-historized link, that refer to other hub entities. All hashkey columns must be available inside the stage area. This example contains only one foreign hashkey. As a result, there is only one hub connected to the non-historized link.
 * <b>source_models:</b>
     * This would create a link loaded from two sources, which is not uncommon. It uses the models 'stage_creditcard_transactions' and 'stage_purchases'. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
-
-<h1> point out, that foreign hashkeys can also only contain one hk. Multi Source NHLink.</h1>
-Warum nur 1 forgeign_hk? Dann wäre ja link nur an Hub und keine Verbindung? Warum darf foreign_hk nur 1 hk enthalten?
 
      
