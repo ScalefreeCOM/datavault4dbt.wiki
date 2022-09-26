@@ -109,7 +109,7 @@ Features:
         {%- set dimension_key = metadata_dict['dimension_key'] -%}
         {%- set custom_rsrc = metadata_dict['custom_rsrc'] -%}
 
-        {{ datavault4dbt.control_snap_v0(pit_type=pit_type,
+        {{ datavault4dbt.pit(pit_type=pit_type,
                                         tracked_entity=tracked_entity,
                                         hashkey=hashkey,
                                         sat_names=sat_names,
