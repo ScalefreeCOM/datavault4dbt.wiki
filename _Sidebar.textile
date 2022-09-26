@@ -19,4 +19,4 @@
 #### Snapshot Control
 ##### "Snapshot Control v0":Snapshot-Control-v0
 ##### "Snapshot Control v1":Snapshot-Control-v1
-## "Enhancements to dbtVault UK":Enhancements-to-dbtVault
+## "Enhancements to dbtVault":Enhancements-to-dbtVault
