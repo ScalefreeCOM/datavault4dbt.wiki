@@ -127,7 +127,7 @@ With this example, a regular standard link is created. The created link represen
 * <b>foreign_hashkeys:</b>
     * <i>['hk_opportunity_h', 'hk_account_h']</i> The link between opportunity and account needs to containt both the hashkey of account and contact to enable joins the the corresponding hub entities.
 * <b>source_models:</b>
-    * This would create a link loaded from two sources, which is also not uncommon. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
+    * This would create a link loaded from two sources, which is also not uncommon. With "link_hk" and "fk_columns" defined differently for stage_account, a source mapping is enabled, that allows users to use different input columns for different source models. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 
 
 <h1>Therefor "link_hk" and "fk_columns" is defined for that source. -> Source mapping
