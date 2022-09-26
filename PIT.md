@@ -138,8 +138,3 @@ With this example, a PIT Table is created. In line three of this example, the po
     * <i>hk_account_d:</i> The desired name of the dimension key inside the PIT table. Optional.
 * <b>custom_rsrc:</b>
     * <i>PIT table for SAP/Accounts.:</i> A custom string that should be inserted into the 'rsrc' column inside the PIT table. Optional.
-
-
-
-
-<h1>Point out the optional parameters and what the dimension_key attribute affects here.
