@@ -15,7 +15,7 @@ Features:
 <tr>
 <td>sat_v0</td>
 <td>string</td>
-<td>Name of the underlying version 0 satellite. 
+<tdName of the underlying version 0 multi-active satellite. 
 </td>
 </tr>
 <tr>
