@@ -10,7 +10,7 @@
 ##### "Standard Satellite v0":Standard-Satellite-v0
 ##### "Standard Satellite v1":Standard-Satellite-v1
 #### Multi-Active Satellite
-##### "Multi-Active Satellite v0!:Multi-Active-Satellite-v0
+##### "Multi-Active Satellite v0":Multi-Active-Satellite-v0
 ##### "Multi-Active Satellite v1":Multi-Active-Satellite-v1
 #### "Record-Tracking Satellite":Record-Tracking-Satellite
 #### "Non-Historized Satellite":Non-Historized-Satellite
