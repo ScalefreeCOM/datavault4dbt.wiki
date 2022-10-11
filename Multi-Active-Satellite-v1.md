@@ -1,7 +1,6 @@
-This macro calulates the load end dates for multi active data, based on a multi active attribute. It must be based on a regular version 0 satellite, that would then hold multiple records per hashkey+ldts combination. You have to identify one or more attributes inside the source, that in combination with the hashkey/business key will uniquely identify a record.
+This macro calulates the load end dates for multi active data, based on a multi active attribute. It must be based on a version 0 multi-active satellite, that would then hold multiple records per hashkey+ldts combination.
 
 Features: 
-* Applies a multi-active logic on top of a regular version 0 satellite
 * Calculates virtualized load-end-dates to correctly identify multiple active records per batch
 * Enforces insert-only approach by view materialization
 * Allows multiple attributes to be used as the multi-active-attribute
