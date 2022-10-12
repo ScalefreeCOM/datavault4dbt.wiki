@@ -21,3 +21,4 @@
 ##### "Snapshot Control v0":Snapshot-Control-v0
 ##### "Snapshot Control v1":Snapshot-Control-v1
 ## "Enhancements to dbtVault":Enhancements-to-dbtVault
+## "Global Variables":Global-variables

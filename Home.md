@@ -9,6 +9,8 @@ The documentation can be found by clicking the links in the sidebar on the right
 ### Included Macros
 - Staging Area (For Hashing, prejoins and ghost records)
 - Hubs, Links & Satellites (allowing multiple deltas)
+- Non-Historized Links and Satellites
+- Multi-Active Satellites
 - Virtualized End-Dating (in Satellites)
 - PIT Tables
   - Hook for Cleaning up PITs
@@ -17,7 +19,7 @@ The documentation can be found by clicking the links in the sidebar on the right
 ### Features
 With the Scalefree version of dbtvault you will get a lot of awesome features, including:
 - A Data Vault 2.0 implementation congruent to the original Data Vault 2.0 definition by Dan Linstedt and Michael Olschimke
-- Ready for both Persistent Staging Areas and Transient Staging Areas, due to the allowance of multiple deltas in all macros, without loosing any intermediate changes- Enforcing standards in naming conventions by implementing global variables for technical columns    
+- Ready for both Persistent Staging Areas and Transient Staging Areas, due to the allowance of multiple deltas in all macros, without loosing any intermediate changes- Enforcing standards in naming conventions by implementing [global variables](Global-variables.md) for technical columns    
 - A fully auditable solution for a Data Warehouse
 - Creating a centralized, snapshot-based Business interface by using a centralized snapshot table supporting logarithmic logic
 - A modern insert-only approach that avoids updating data

@@ -90,21 +90,51 @@ All the following variables are __prefixed with *datavault4dbt.*__
 <tr>
 <td>beginning_of_ all_times</td>
 <td>Stage</td>
-<td>What hash algorithm should be used for generating hash values. MD5, SHA1 or SHA2. </td>
+<td>The timestamp that represents your earliest technical timestamp. </td>
 </tr>
 <tr>
 <td>end_of_all_times</td>
-<td>Stage</td>
-<td>The datatype that hash columns should have. Needs to fit the output of the used hash algorithm. </td>
+<td>Stage, Version 1 Satellites, PIT</td>
+<td>The timestamp that represents your latest technical timestamp. We recommend to not use the maximum possible timestamp of your database. </td>
 </tr>
 <tr>
 <td>timestamp_format</td>
-<td>Stage</td>
-<td>Whether the input business keys for hashkey calculation should be case sensitive or not. </td>
+<td>Stage, Version 1 Satellites, PIT</td>
+<td>The timestamp format of the two previous variables. </td>
 </tr>
 <tr>
-<td>hashdiff_input_ case_sensititve</td>
+<td>default_unknown_rsrc</td>
 <td>Stage</td>
-<td>Whether the input descriptive attributes for hashdiff calculation should be case sensitive or not. </td>
+<td>The default unknown value for the record source column you want to use. </td>
+</tr>
+<tr>
+<td>default_error_rsrc</td>
+<td>Stage</td>
+<td>The default error value for the record source column you want to use. </td>
+</tr>
+<tr>
+<td>rsrc_default_dtype</td>
+<td>Stage</td>
+<td>The default datatype that should be used for the two variables above. </td>
 </tr>
 </table>
+
+### Datatype specific default values
+For each datatype there is a default unknown and error value defined. Additionally, an alternative, usually much shorter value is defined. See the applied default values in the table below.
+<table border="1" cellpadding = "5">
+
+<tr>
+<th>Datatype</th>
+<th>Error Value</th>
+<th>Error Value alt.</th>
+<th>Unknown Value</th>
+<th>Unknown Value alt.</th>
+</tr>
+<tr>
+<td>VARCHAR</td>
+<td>(error)</td>
+<td>e</td>
+<td>(unknown)</td>
+<td>u</td>
+</table>
+Those values are best changed by adding a global variable inside your dbt project, that is called following this pattern: `datavault4dbt.<error|unknown>_value_<(alt)>__<datatype>`. If you want to change the default alternative error value for datatype varchar, you would need to set the global variable `datavault4dbt.error_value_alt__VARCHAR` to your desrired value.
