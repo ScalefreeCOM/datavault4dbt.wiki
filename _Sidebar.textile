@@ -22,3 +22,4 @@
 ##### "Snapshot Control v1":Snapshot-Control-v1
 ## "Global Variables":Global-variables
 ## "How To Track Effectivity":Effectivity
+## "The rsrc_static Attribute":rsrc_static-Attribute
