@@ -21,8 +21,8 @@ What we also recommend, is to split all those effectivity attributes into a sepa
 Any business logic that uses those effectivity ranges would be applied on top of these satellites and is out of datavault4dbt's scope. 
 
 For further information regarding this topic, also called multi-temporality, see these Scalefree Blog Articles: 
-- [Multi-Temporality in Data Vault 2.0 - Part 1]("https://www.scalefree.com/scalefree-newsletter/multi-temporality-in-data-vault-2-0-part-1/")
-- [Multi-Temporality in Data Vault 2.0 - Part 2]("https://www.scalefree.com/scalefree-newsletter/multi-temporality-in-data-vault-2-0-part-2-a-practical-example/")
+- [Multi-Temporality in Data Vault 2.0 - Part 1](https://www.scalefree.com/scalefree-newsletter/multi-temporality-in-data-vault-2-0-part-1/)
+- [Multi-Temporality in Data Vault 2.0 - Part 2](https://www.scalefree.com/scalefree-newsletter/multi-temporality-in-data-vault-2-0-part-2-a-practical-example/)
 
 
 <h2>Using Record Tracking Satellites</h2>
