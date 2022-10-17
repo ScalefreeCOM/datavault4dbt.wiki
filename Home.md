@@ -1,11 +1,11 @@
 <h1 align=center>Welcome to datavault4dbt</h1>
 <img src="https://user-images.githubusercontent.com/81677440/195860893-435b5faa-71f1-4e01-969d-3593a808daa8.png" width=100% align=center>
 
+***
+
 The following documentation sheds some light on the dbt-macros that have been developed by Scalefree to make your DataVault-Experience more comfortable!
 The documentation can be found by clicking the links in the sidebar on the right side. In the documentation, the macros and their parameters are explained and further exemplified.
 
-
-<img src="https://user-images.githubusercontent.com/108857158/185056464-508d0dd2-c0d7-46b7-8859-f9d0e679fb22.svg" width=50% align=right>
 
 ### Included Macros
 - Staging Area (For Hashing, prejoins and ghost records)
@@ -51,6 +51,11 @@ To use the macros efficiently, there are a few prerequisites you need to provide
    - [Bridge Tables](https://www.scalefree.com/scalefree-newsletter/bridge-tables-101/)
    - [PIT Tables](https://www.scalefree.com/scalefree-newsletter/point-in-time-tables-insurance/)
    - [Hash Keys in Data-Vault](https://www.scalefree.com/architecture/hash-keys-in-the-data-vault/)
+
+
+[<img src="https://user-images.githubusercontent.com/81677440/195876189-7bb21215-26f1-428a-9a0f-5fb333a2747f.jpg" width=50% align=right>](https://www.scalefree.com)
+
+
 
 
 
