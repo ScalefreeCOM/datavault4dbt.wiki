@@ -7,7 +7,7 @@ datavault4dbt covers two ways on how to track effectivity of business keys and r
 
 The basic decision influencer is the fact, if your source data includes any information about effectivity or not. 
 
-##Using regular satellites
+<h2>Using regular satellites</h2>
 
 Source data about effectivity can come in many shapes. Some examples are listed below: 
 - Start- & End-Dates
@@ -25,7 +25,7 @@ For further information regarding this topic, also called multi-temporality, see
 - [Multi-Temporality in Data Vault 2.0 - Part 2]("https://www.scalefree.com/scalefree-newsletter/multi-temporality-in-data-vault-2-0-part-2-a-practical-example/")
 
 
-##Using Record Tracking Satellites
+<h2>Using Record Tracking Satellites</h2>
 
 In case there is no effectivity data coming from the source, or even when you do not trust your source system and want to track the appearence of business keys or relations, record tracking satellites are here to help!
 
