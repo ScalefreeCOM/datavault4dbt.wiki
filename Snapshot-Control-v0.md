@@ -104,5 +104,5 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 
 <h2>Description</h2>
 
-* <b>start_date:</b> The parameter start_date has to be in the format of the global variable 'timestamp_format'. With the start_date set to '2015-01-01T00-00-00', the snapshot table would hold daily snapshots beginning at 2015. 
-* <b>daily_snapshot_time:</b> '07:30:00' The snapshots inside this table would all have the time '07:30:00'.                                     
+* <b>start_date:</b> The parameter start_date has to be in the format 'YYYY-MM-DD'. With the start_date set to '2015-01-01', the snapshot table would hold daily snapshots beginning at 2015. 
+* <b>daily_snapshot_time:</b> '07:30:00' The snapshots inside this table would all have the time '07:30:00'. Must be set in the format 'hh:mm:ss'.                                    
