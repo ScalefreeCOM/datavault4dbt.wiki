@@ -72,14 +72,14 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 </tr>
 <tr>
 <td>start_date</td>
-<td>timestamp</td>
-<td>Defines the earliest timestamp that should be available inside the snapshot_table. The time part of this timestamp needs to be set to '00:00:00'. The format of this timestamp must equal to the timestamp format defined in the global variable 'datavault4dbt.timestamp_format'.       
+<td>date</td>
+<td>Defines the earliest date that should be available inside the snapshot_table. The format of this date must be 'YYYY-MM-DD'.       
 </td>
 </tr>
 <tr>
 <td>daily_snapshot_time</td>
 <td>time</td>
-<td>Defines the time that your daily snapshots should have. Usually this is either something right before daily business starts, or after daily business is over.
+<td>Defines the time that your daily snapshots should have. Usually this is either something right before daily business starts, or after daily business is over. Needs to be in the format 'hh:mm:ss'. 
 </td>
 </tr>
 
