@@ -87,8 +87,7 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='incremental',
-                unique_key='sdts') }}
+        {{ config(materialized='incremental') }}
 
         {%- set yaml_metadata -%}
         start_date: '2015-01-01'
