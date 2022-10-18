@@ -80,7 +80,7 @@ Features:
 <h1>Example 1</h1>
 
     {{ config(materialized='incremental',
-            post_hook="{{ datavault4dbt.clean_up_pit('control_snap_v0') }}") }}
+            post_hook="{{ datavault4dbt.clean_up_pit('control_snap_v1') }}") }}
 
     {%- set yaml_metadata -%}
     pit_type: 'Regular PIT'
