@@ -1,4 +1,4 @@
-This macro creates a Hub entity based on one or more stage models. The macro requires an input source model similar to the output of the stage macro. So by default the stage models would be used as source models for hubs.
+This macro creates a Hub entity based on one or more stage models. The macro requires an input source model similar to the output of the stage macro. So by default the stage models would be used as source models for hubs. If a Hub is loaded by multiple sources, each source needs to have the same number of Business Key columns. Additionally, a multi-source hub needs a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined for each source. 
 
 Features:
 * Loadable by multiple sources
@@ -27,8 +27,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>dictionary</td>
-<td> Dictionary with information about the source models. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the keys 'hk_column' and 'bk_columns'. 
+<td>string | dictionary</td>
+<td> If single source, just a string holding the name of the stage model is required. For multi soure Hubs, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary optionally has the keys 'rsrc_static', 'hk_column' and 'bk_columns'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -48,25 +48,25 @@ For further information about the rsrc_static attribute, please visit the follow
 
 <h1>Example 1</h1>
 
-        {%- set yaml_metadata -%}
-        hashkey: 'hk_account_h'
-        business_keys: 
-            - account_key
-            - account_number
-        source_models:
-            stage_account:
-                rsrc_static: '*/SAP/Accounts/*'
-        {%- endset -%}
+    {{ config(materialized='incremental') }}
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+    {%- set yaml_metadata -%}
+    hashkey: 'hk_account_h'
+    business_keys: 
+        - account_key
+        - account_number
+    source_models: stage_account
+    {%- endset -%}
 
-        {%- set hashkey = metadata_dict['hashkey'] -%}
-        {%- set business_keys = metadata_dict['business_keys'] -%}
-        {%- set source_models = metadata_dict['source_models'] -%}
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {{ datavault4dbt.hub(hashkey=hashkey,
-                            business_keys=business_keys,
-                            source_models=source_models) }}
+    {%- set hashkey = metadata_dict['hashkey'] -%}
+    {%- set business_keys = metadata_dict['business_keys'] -%}
+    {%- set source_models = metadata_dict['source_models'] -%}
+
+    {{ datavault4dbt.hub(hashkey=hashkey,
+                        business_keys=business_keys,
+                        source_models=source_models) }}
 
 <h2>Description</h2>
 
@@ -81,36 +81,36 @@ For further information about the rsrc_static attribute, please visit the follow
     It uses the model 'stage_account' and since no 'bk_columns' are specified, the same
     columns as defined in 'business_keys' will be selected from the source.
 
-    * The <i>'rsrc_static'</i> attribute defines a STRING that will be always the same over all
-    loads of one source. Something like this needs to be identified for each source system,
-    and strongly depends on the actual content of the rsrc column inside the stage. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
+    * The <i>'rsrc_static'</i> attribute is not set, because it is not required for single source entities. For more information see [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute).
 <h1>Example 2</h1>
 
-        {%- set yaml_metadata -%}
-        hashkey: 'hk_account_h'
-        business_keys: 
-            - account_key
-            - account_number
-        source_models:
-            stage_account:
-                rsrc_static: '*/SAP/Accounts/*'
-            stage_partner:
-                hk_column: 'hk_partner_h'
-                bk_columns:
-                    - partner_key
-                    - partner_number
-                rsrc_static: '*/SALESFORCE/Partners/*'
-        {%- endset -%}
+    {{ config(materialized='incremental') }}
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+    {%- set yaml_metadata -%}
+    hashkey: 'hk_account_h'
+    business_keys: 
+        - account_key
+        - account_number
+    source_models:
+        stage_account:
+            rsrc_static: '*/SAP/Accounts/*'
+        stage_partner:
+            hk_column: 'hk_partner_h'
+            bk_columns:
+                - partner_key
+                - partner_number
+            rsrc_static: '*/SALESFORCE/Partners/*'
+    {%- endset -%}
 
-        {%- set hashkey = metadata_dict['hashkey'] -%}
-        {%- set business_keys = metadata_dict['business_keys'] -%}
-        {%- set source_models = metadata_dict['source_models'] -%}
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {{ datavault4dbt.hub(hashkey=hashkey,
-                            business_keys=business_keys,
-                            source_models=source_models) }}
+    {%- set hashkey = metadata_dict['hashkey'] -%}
+    {%- set business_keys = metadata_dict['business_keys'] -%}
+    {%- set source_models = metadata_dict['source_models'] -%}
+
+    {{ datavault4dbt.hub(hashkey=hashkey,
+                        business_keys=business_keys,
+                        source_models=source_models) }}
 
 <h2>Description</h2>
 

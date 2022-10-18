@@ -72,6 +72,8 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 ***
 <h1>Example 1</h1>
 
+        {{ config(materialized='view') }}
+
         {%- set yaml_metadata -%}
         source_model: 'source_account'
         ldts: 'edwLoadDate'
@@ -202,6 +204,9 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
                 bk: 'contractnumber'
                 this_column_name: 'ContractId'
                 ref_column_name: 'Id'
+        multi_active_config:
+            multi_active_key: 'ma_attribute'
+            main_hashkey_column: 'hk_test'
         {%- endset -%}
 
         {%- set metadata_dict = fromyaml(yaml_metadata) -%}
@@ -212,6 +217,7 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
         {%- set hashed_columns = metadata_dict['hashed_columns'] -%}
         {%- set derived_columns = metadata_dict['derived_columns'] -%}
         {%- set prejoined_columns = metadata_dict['prejoined_columns'] -%}
+        {%- set multi_active_config = metadata_dict['multi_active_config'] -%}
 
         {{ datavault4dbt.stage(source_model=source_model,
                             ldts=ldts,
@@ -219,7 +225,8 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
                             hashed_columns=hashed_columns,
                             derived_columns=derived_columns,
                             prejoined_columns=prejoined_columns,
-                            missing_columns=none) }}
+                            missing_columns=none,
+                            multi_active_config=multi_active_config) }}
 
 <h2>Description</h2>
 
@@ -249,3 +256,6 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 
     * <i>contractnumber:</i> Creates a column called 'contractnumber' that holds values of the column with the same name (specified in 'bk') from the source table 'contract' in the source 'source_data' by joining on 'this.ContractId = contract.Id'. In this case the prejoined column alias equals the name of the original business key column, which should be the case for most prejoins. But sometimes the same object is prejoined multiple times or a self-prejoin happens, and then you would have to rename the final columns to not have duplicate column names. That behaviour is seen in the next prejoined column.
   
+* <b>multi_active_config:</b>
+  * <i>multi_active_key</i>: The multi active key(s) inside the source data. The combination of all Business Keys and multi active keys needs to be unique per load date inside the source data.
+  * <i>main_hashkey_column:</i> The one hashkey column, that would be unique over the stage when combined with the multi active key(s). Needs to be one of the columns that is generated inside <i>hashed_columns</i> and should be the hashkey of the Hub generated out of the source data.

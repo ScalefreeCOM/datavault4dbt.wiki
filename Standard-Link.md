@@ -1,4 +1,4 @@
-This macro creates a link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or more source staging tables, if multiple sources share the same buisness definitions. Typically a link would only be loaded by multiple sources, if those multiple sources also share the business defintions of the hubs, and therefor load the connected hubs together aswell. If multiple sources are used, it is requried that they all have the same number of foreign keys inside, otherwise they would not share the same business definition of that link.
+This macro creates a link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or more source staging tables, if multiple sources share the same buisness definitions. Typically a link would only be loaded by multiple sources, if those multiple sources also share the business defintions of the hubs, and therefor load the connected hubs together aswell. If multiple sources are used, it is requried that they all have the same number of foreign keys inside, otherwise they would not share the same business definition of that link. Additionally, a multi-source link needs a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined for each source. 
 
 Features:
 * Loadable by multiple sources
@@ -27,8 +27,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>dictionary</td>
-<td>Dictionary with information about the source models. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the keys 'hk_column'and 'fk_columns'.
+<td>string | dictionary</td>
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary optionally has the keys 'rsrc_static', 'hk_column' and 'fk_columns'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -49,29 +49,26 @@ For further information about the rsrc_static attribute, please visit the follow
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='incremental',
-                unique_key='hk_opportunity_account_l') }}
+    {{ config(materialized='incremental') }}
 
-        {%- set yaml_metadata -%}
-        link_hashkey: 'hk_opportunity_account_l'
-        foreign_hashkeys: 
-            - 'hk_opportunity_h'
-            - 'hk_account_h'
-        source_models:
-            stage_opportunity:
-                rsrc_static: '*/SALESFORCE/Opportunity/*'
-        {%- endset -%}    
+    {%- set yaml_metadata -%}
+    link_hashkey: 'hk_opportunity_account_l'
+    foreign_hashkeys: 
+        - 'hk_opportunity_h'
+        - 'hk_account_h'
+    source_models: stage_opportunity
+    {%- endset -%}    
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-        {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-        {%- set source_models = metadata_dict['source_models'] -%}
+    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
+    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
+    {%- set source_models = metadata_dict['source_models'] -%}
 
 
-        {{ datavault4dbt.link(link_hashkey=link_hashkey,
-                foreign_hashkeys=foreign_hashkeys,
-                source_models=source_models) }}
+    {{ datavault4dbt.link(link_hashkey=link_hashkey,
+            foreign_hashkeys=foreign_hashkeys,
+            source_models=source_models) }}
 
 
 <h2>Description</h2>
@@ -82,40 +79,39 @@ With this example, a regular standard link is created. The created link represen
 * <b>foreign_hashkeys:</b>
     * <i>['hk_opportunity_h', 'hk_account_h']</i> The link between opportunity and account needs to containt both the hashkey of account and contact to enable joins the the corresponding hub entities.
 * <b>source_models:</b>
-    * This would create a link loaded from only one source, which is not uncommon. It uses the model 'stage_account'. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
+    * This would create a link loaded from only one source, which is not uncommon. It uses the model 'stage_account'. The rsrc_static attribute is not set, because it is not required for single source entities. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute).
 
 
 <h1>Example 2</h1>
 
-        {{ config(materialized='incremental',
-                unique_key='hk_opportunity_account_l') }}
+    {{ config(materialized='incremental') }}
 
-        {%- set yaml_metadata -%}
-        link_hashkey: 'hk_opportunity_account_l'
-        foreign_hashkeys: 
-            - 'hk_opportunity_h'
-            - 'hk_account_h'
-        source_models:
-            stage_opportunity:
-                rsrc_static: '*/SALESFORCE/Opportunity/*'
-            stage_account:
-                rsrc_static: '*/SAP/Account/*'
-                link_hk: 'hashkey_account_opportunity'
-                fk_columns: 
-                    - hashkey_opportunity
-                    - hashkey_account
-        {%- endset -%}    
+    {%- set yaml_metadata -%}
+    link_hashkey: 'hk_opportunity_account_l'
+    foreign_hashkeys: 
+        - 'hk_opportunity_h'
+        - 'hk_account_h'
+    source_models:
+        stage_opportunity:
+            rsrc_static: '*/SALESFORCE/Opportunity/*'
+        stage_account:
+            rsrc_static: '*/SAP/Account/*'
+            link_hk: 'hashkey_account_opportunity'
+            fk_columns: 
+                - hashkey_opportunity
+                - hashkey_account
+    {%- endset -%}    
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-        {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-        {%- set source_models = metadata_dict['source_models'] -%}
+    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
+    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
+    {%- set source_models = metadata_dict['source_models'] -%}
 
 
-        {{ datavault4dbt.link(link_hashkey=link_hashkey,
-                foreign_hashkeys=foreign_hashkeys,
-                source_models=source_models) }}
+    {{ datavault4dbt.link(link_hashkey=link_hashkey,
+            foreign_hashkeys=foreign_hashkeys,
+            source_models=source_models) }}
 
 
 

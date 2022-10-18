@@ -1,4 +1,4 @@
-This macro creates a Record Tracking Satellite and is most commonly used to track the appearances of hashkeys (calculated out of business keys) inside one or multiple source systems. This can either be the hashkey of a hub, or the hashkey of a link. Therefor Record Tracking Satellites can be build both for Hubs and Links. Typically if a hub is loaded from three sources, the corresponding Record Tracking Satellite would track the same three sources, since they apparently share the same business definition. For each source a rsrc_static must be defined, and optionally the name of the hashkey column inside that source, if it deviates between sources.
+This macro creates a Record Tracking Satellite and is most commonly used to track the appearances of hashkeys (calculated out of business keys) inside one or multiple source systems. This can either be the hashkey of a hub, or the hashkey of a link. Therefor Record Tracking Satellites can be build both for Hubs and Links. Typically if a hub is loaded from three sources, the corresponding Record Tracking Satellite would track the same three sources, since they apparently share the same business definition. If the record tracking satellite is loaded by multiple sources, for each source a rsrc_static must be defined, and optionally the name of the hashkey column inside that source, if it deviates between sources.
 
 Features:
 * Tracks the appearance of a specific hashkey in one or more staging areas
@@ -21,8 +21,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>dictionary</td>
-<td>Dictionary with information about the source model. The key of the dict is the name of the source model, and the value is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the key 'hk_column'.
+<td>string | dictionary</td>
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a dictionary with information about the source models is required. The key of the dict is the name of the source model, and the value is another dictionary. This inner dictionary optionally has the keys 'rsrc_static' and 'hk_column'.
 </td>
 </tr>
 <tr>
@@ -39,3 +39,52 @@ Features:
 </tr>
 
 </table>
+
+<h1>Example 1</h1>
+
+    {{ config(materialized='incremental') }}
+
+    {%- set yaml_metadata -%}
+    tracked_hashkey: hk_customer_h
+    source_models: stg_customers
+    {%- endset -%}    
+
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+    {{ datavault4dbt.rec_track_sat(tracked_hashkey=metadata_dict['tracked_hashkey'],
+                                    source_models=metadata_dict['source_models']) }}
+
+<h2>Description</h2>
+With this example, a record tracking satellite for the hashkey <i>hk_customer_h</i> inside the stage <i>stg_customers</i> is created. 
+
+* <b>tracked_hashkey:</b>
+  * <i>hk_customer_h: </i>This hashkey column belongs to the customer hub and is available inside the defined staging model.
+* <b>source_models:</b>
+  * <i>stg_customers:</i> Since the customer_h is only loaded from one source, the corresponding record tracking satellite is also only loaded from one source. rsrc_static is not defined, because it is not required for single source entities.
+
+<h1>Example 2</h1>
+
+    {{ config(materialized='incremental') }}
+
+    {%- set yaml_metadata -%}
+    tracked_hashkey: hk_customer_h
+    source_models:
+        stg_customers:
+            rsrc_static: 'TPC_H_SF1.Customer'
+        stg_suppliers:
+            hk_column: hk_supplier_h
+            rsrc_static: 'TPC_H_SF1.Supplier'
+    {%- endset -%}    
+
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+    {{ datavault4dbt.rec_track_sat(tracked_hashkey=metadata_dict['tracked_hashkey'],
+                                    source_models=metadata_dict['source_models']) }}
+
+<h2>Description</h2>
+With this example, a record tracking satellite for the customer hub, which is loaded by two stages. The customer hashkey inside the hub is appearently named differently across both source stage models. 
+
+* <b>tracked_hashkey:</b>
+  * <i>hk_customer_h: </i>This hashkey column belongs to the customer hub and is used as a column name inside the record tracking satellite.
+* <b>source_models:</b>
+  * Since the customer_h is loaded from two source models, the record tracking satellite should track exactly the same sources. Inside <i>stg_supplier</i> the column used for the customer hashkey is called unlike inside <i>stg_customer</i>. Therefore the actual name inside the stage is defined as <i>hk_column</i> for <i>stg_suppliers</i>.

@@ -1,6 +1,6 @@
 This macro creates a non-historized (former transactional) link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or
 more source staging tables, if multiple sources share the same buisness definitions. If multiple sources are used, it is requried that they all have the same 
-number of foreign keys inside, otherwise they would not share the same business definition of that non-historized link.
+number of foreign keys inside, otherwise they would not share the same business definition of that non-historized link. Additionally, a multi-source nh-link needs a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined for each source. 
 
 In the background a non-historized link uses exactly the same loading logic as a regular link, but adds the descriptive attributes as additional payload.
 
@@ -37,8 +37,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>dictionary</td>
-<td>Dictionary with information about the source models. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary requires to have the keys 'rsrc_static', and optionally the keys 'hk_column', 'fk_columns' and 'payload'. 
+<td>string | dictionary</td>
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary.This inner dictionary optionally has the keys 'rsrc_static', 'hk_column', 'fk_columns' and 'payload'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -58,46 +58,45 @@ For further information about the rsrc_static attribute, please visit the follow
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='incremental',
-                unique_key='hk_creditcard_transactions_nl') }}
+    {{ config(materialized='incremental') }}
 
-        {%- set yaml_metadata -%}
-        link_hashkey: 'hk_creditcard_transactions_nl'
-        foreign_hashkeys: 
-            - 'hk_creditcard_h'
-        payload:
-            - transactionid
-            - amount
-            - currency_code
-            - is_canceled
-            - transaction_date
-        source_models:
-            stage_creditcard_transactions:
-                rsrc_static: '*/VISA/Transactions/*'
-            stage_purchases:
-                link_hk: 'transaction_hashkey'
-                fk_columns: ['creditcard_hkey']
-                payload: 
-                    - id
-                    - amount_CUR
-                    - currency
-                    - status_flag
-                    - date
-                rsrc_static: '*/SHOP/Creditcard_Purchases/*'
-        {%- endset -%}    
+    {%- set yaml_metadata -%}
+    link_hashkey: 'hk_creditcard_transactions_nl'
+    foreign_hashkeys: 
+        - 'hk_creditcard_h'
+    payload:
+        - transactionid
+        - amount
+        - currency_code
+        - is_canceled
+        - transaction_date
+    source_models:
+        stage_creditcard_transactions:
+            rsrc_static: '*/VISA/Transactions/*'
+        stage_purchases:
+            link_hk: 'transaction_hashkey'
+            fk_columns: ['creditcard_hkey']
+            payload: 
+                - id
+                - amount_CUR
+                - currency
+                - status_flag
+                - date
+            rsrc_static: '*/SHOP/Creditcard_Purchases/*'
+    {%- endset -%}    
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-        {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-        {%- set payload = metadata_dict['payload'] -%}
-        {%- set source_models = metadata_dict['source_models'] -%}
+    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
+    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
+    {%- set payload = metadata_dict['payload'] -%}
+    {%- set source_models = metadata_dict['source_models'] -%}
 
 
-        {{ datavault4dbt.nh_link(link_hashkey=link_hashkey,
-                                foreign_hashkeys=foreign_hashkeys,
-                                payload=payload,
-                                source_models=source_models) }}
+    {{ datavault4dbt.nh_link(link_hashkey=link_hashkey,
+                            foreign_hashkeys=foreign_hashkeys,
+                            payload=payload,
+                            source_models=source_models) }}
 
 
 <h2>Description</h2>
