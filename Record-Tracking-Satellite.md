@@ -37,7 +37,11 @@ Features:
 <td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
-
+<tr>
+<td>src_stg</td>
+<td>string</td>
+<td> Name of the source stage model. Is optional, will use the global variable  'datavault4dbt.stg_alias'. </td>
+</tr>
 </table>
 
 <h1>Example 1</h1>
