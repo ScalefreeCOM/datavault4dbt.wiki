@@ -85,7 +85,7 @@ Features:
         {%- set ma_attribute = metadata_dict['ma_attribute'] -%}
         {%- set add_is_current_flag = metadata_dict['add_is_current_flag'] -%}
 
-        {{ datavault4dbt.sat_v1(sat_v0=sat_v0,
+        {{ datavault4dbt.ma_sat_v1(sat_v0=sat_v0,
                                 hashkey=hashkey,
                                 hashdiff=hashdiff,
                                 ma_attribute=ma_attribute,
