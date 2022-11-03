@@ -40,7 +40,7 @@ Features:
 <tr>
 <td>src_stg</td>
 <td>string</td>
-<td> Name of the source stage model. Is optional, will use the global variable  'datavault4dbt.stg_alias'. </td>
+<td> Name of the column containing information about the source stage model. Is optional, will use the global variable  'datavault4dbt.stg_alias'. </td>
 </tr>
 </table>
 
