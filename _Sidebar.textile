@@ -5,7 +5,7 @@
 ### Links
 #### "Standard Link":Standard-Link
 #### "Non-Historized Link":Non-Historized-Link
-#### "Dependent Child Keys":dependent_child_keys
+#### "Dependent Child Keys":Dependent-Child-Keys
 ### Satellites
 #### Standard Satellite
 ##### "Standard Satellite v0":Standard-Satellite-v0
