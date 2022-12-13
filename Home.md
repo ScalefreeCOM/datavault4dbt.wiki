@@ -53,9 +53,7 @@ To use the macros efficiently, there are a few prerequisites you need to provide
    - [Hash Keys in Data-Vault](https://www.scalefree.com/architecture/hash-keys-in-the-data-vault/)
 
 
-[<img src="https://user-images.githubusercontent.com/81677440/195876189-7bb21215-26f1-428a-9a0f-5fb333a2747f.jpg" width=50% align=right>](https://www.scalefree.com)
-
-
+[<img src="https://user-images.githubusercontent.com/81677440/196627704-e230a88f-270a-44b2-a07d-dcd06694bd48.jpg" width = 65% align = right>](https://www.scalefree.com)
 
 
 
