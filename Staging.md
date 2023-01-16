@@ -153,7 +153,7 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
   
     * <i>conversion_duration:</i> The column 'conversion_duration' calculates the amount of days between two columns available inside the source data.
   
-    * <i>country_isocode:</i> The column 'country_isocode' inserts the static string 'EUR' for all rows.
+    * <i>country_isocode:</i> The column 'country_isocode' inserts the static string 'GER' for all rows.
  
     * <i>account_name:</i> The column 'account_name' duplicates an already existing column and gives it another name.
 
@@ -248,7 +248,7 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 
     * <i>conversion_duration:</i> The column 'conversion_duration' calculates the amount of days between two columns available inside the source data.
 
-    * <i>country_isocode:</i> The column 'country_isocode' inserts the static string 'EUR' for all rows.
+    * <i>country_isocode:</i> The column 'country_isocode' inserts the static string 'GER' for all rows.
 
     * <i>account_name:</i> The column 'account_name' duplicates an already existing column and gives it another name.
 
