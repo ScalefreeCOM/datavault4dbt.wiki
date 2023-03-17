@@ -53,8 +53,7 @@ Features:
 <tr>
 <td>dimension_key</td>
 <td>string</td>
-<td>The desired name of the dimension key inside the PIT table. Should follow some naming conventions. Recommended is the name of the hashkey with a '_d' suffix. Optional.
-</td>
+<td>The desired name of the dimension key inside the PIT table. Should follow some naming conventions. Recommended is the name of the hashkey with a '_d' suffix.</td>
 </tr>
 <tr>
 <td>ldts</td>
@@ -134,6 +133,6 @@ With this example, a PIT Table is created. In line three of this example, the po
 * <b>snapshot_trigger_column:</b>
     * <i>is_active:</i> The name of the column inside the previously mentioned snapshot relation that is boolean and identifies the snapshots that should be included in the PIT table.
 * <b>dimension_key:</b>
-    * <i>hk_account_d:</i> The desired name of the dimension key inside the PIT table. Optional.
+    * <i>hk_account_d:</i> The desired name of the dimension key inside the PIT table.
 * <b>custom_rsrc:</b>
     * <i>PIT table for SAP/Accounts.:</i> A custom string that should be inserted into the 'rsrc' column inside the PIT table. Optional.
