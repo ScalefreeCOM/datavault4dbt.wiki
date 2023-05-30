@@ -40,7 +40,7 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <td>derived_columns</td>
 <td>dictionary</td>
-<td>Defines values and datatypes for derived ('added' or 'calculated') columns. The values of this dictionary are the desired column names, the value is another dictionary with the keys 'value' (holding a column name, a SQL expression, or a static string beginning with '!') and 'datatype' (holding a valid SQL datatype for the target database).                                        
+<td>Learn more about Derived Columns [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Derived-Columns)                                        
 </td>
 </tr>
 <tr>
