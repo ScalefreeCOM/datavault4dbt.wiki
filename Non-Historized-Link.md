@@ -37,8 +37,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>string | dictionary</td>
-<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary.This inner dictionary optionally has the keys 'rsrc_static', 'hk_column', 'fk_columns' and 'payload'.
+<td>string | list of dictionaries | dictionary</td>
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a list of dictionaries with information fo reach source is required. These dictionaries need to have the key 'name', and optionally the keys 'rsrc_static', 'hk_column', 'fk_columns' and 'payload'. Especially regarding multi-source metadate, please see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page!
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -71,18 +71,18 @@ For further information about the rsrc_static attribute, please visit the follow
         - is_canceled
         - transaction_date
     source_models:
-        stage_creditcard_transactions:
-            rsrc_static: '*/VISA/Transactions/*'
-        stage_purchases:
-            link_hk: 'transaction_hashkey'
-            fk_columns: ['creditcard_hkey']
-            payload: 
-                - id
-                - amount_CUR
-                - currency
-                - status_flag
-                - date
-            rsrc_static: '*/SHOP/Creditcard_Purchases/*'
+        - name: stage_creditcard_transactions:
+          rsrc_static: '*/VISA/Transactions/*'
+        - name: stage_purchases:
+          link_hk: 'transaction_hashkey'
+          fk_columns: ['creditcard_hkey']
+          payload: 
+            - id
+            - amount_CUR
+            - currency
+            - status_flag
+            - date
+          rsrc_static: '*/SHOP/Creditcard_Purchases/*'
     {%- endset -%}    
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
@@ -109,4 +109,53 @@ With this example, a non-historized link is created.
 * <b>source_models:</b>
     * This would create a link loaded from two sources, which is not uncommon. It uses the models 'stage_creditcard_transactions' and 'stage_purchases'. For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 
-     
+<h2>Performance Boosting</h2>
+
+Especially Non-Historized Links tend to have a high volume of data. In such cases, you  might want to boost the loading performance of your Non-Historized Links. With the datavault4dbt macro you have two options for this, but be aware that they **should be used with caution and only when your data meets specific requirements** (more an that later): 
+
+- Disabling the High-Water Mark for the Loading Process
+- Disabling the Deduplication of the source data
+
+Both steps would strongly reduce complexity of the SQL used for the loading process and therefore increase the performance. 
+
+**But to ensure your NH Link data is still valid, the stage used for the NH Link must meet specific requirements!**:
+
+<h3>Disabling Deduplication of the source data</h3>
+ 
+ To safely disable the deduplication, you have to verify that the underlying staging model of the NH Link only holds one row per Link Hashkey. 
+ 
+ We highly recommend setting up a uniqueness test within a yml file, covering the hashkey column of the staging model. 
+
+ Once this is guaranteed, you just add the following parameter to your macro call: 
+
+    source_is_single_batch=true
+
+If this is set to true, this *QUALIFY* statement:
+
+    earliest_hk_over_all_sources AS (
+    {# Deduplicate the unionized records again to only insert the earliest one. #}
+
+        SELECT
+            lcte.*
+        FROM {{ ns.last_cte }} AS lcte
+
+        QUALIFY ROW_NUMBER() OVER (PARTITION BY {{ link_hashkey }} ORDER BY {{ src_ldts }}) = 1
+
+        {%- set ns.last_cte = 'earliest_hk_over_all_sources' -%}
+
+    ),
+
+will not be activated! 
+
+To contiously ensure data validity within your NH Link, we also recommend setting up a uniquess test across the Link Hashkey on your NH Links. 
+
+<h3>Disabling High-Water Mark</h3>
+
+The High-Water Mark can be disabled safely, but typically would decreasee the performance again. 
+
+We recommend to **try a bit what works best in your environment**. You basically have three options: 
+- **Keep HWM activated**, for multi-source NH Links this would require the [rsrc_static](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) to be defined for each source. For single source NH Links, nothing needs to be done, the HWM is activated automatically. 
+- **Disable the HWM entirely**. For multi-source NH Links you just need to not specify the rsrc_static attribute. For single-source NH Links you need to add the parameter *disable_hwm=true* to your NH Link macro call.
+- **Move the HWM to a previous layer**: First, you apply the previous step to disable the HWM in the NH Link. Then you implement some kind of mechanism in previous dbt layers to ensure that only records newer than what you already processed are available there. This could be especially effective when combining with different materializations of these previous layers.
+
+

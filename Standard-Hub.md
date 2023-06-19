@@ -27,8 +27,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>string | dictionary</td>
-<td> If single source, just a string holding the name of the stage model is required. For multi soure Hubs, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary optionally has the keys 'rsrc_static', 'hk_column' and 'bk_columns'.
+<td>string | list of dictionaries | dictionary</td>
+<td> If single source, just a string holding the name of the stage model is required. For multi soure Hubs, a list of dictionaries with information about each source is required. For more information see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page! The inner dictionaries need to have 'name' as a key, and optionally the keys 'rsrc_static', 'hk_column' and 'bk_columns'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -92,14 +92,14 @@ For further information about the rsrc_static attribute, please visit the follow
         - account_key
         - account_number
     source_models:
-        stage_account:
-            rsrc_static: '*/SAP/Accounts/*'
-        stage_partner:
-            hk_column: 'hk_partner_h'
-            bk_columns:
-                - partner_key
-                - partner_number
-            rsrc_static: '*/SALESFORCE/Partners/*'
+        - name: stage_account
+          rsrc_static: '*/SAP/Accounts/*'
+        - name: stage_partner
+          hk_column: 'hk_partner_h'
+          bk_columns:
+              - partner_key
+              - partner_number
+          rsrc_static: '*/SALESFORCE/Partners/*'
     {%- endset -%}
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}

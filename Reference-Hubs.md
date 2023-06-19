@@ -25,7 +25,7 @@ In general, a reference Hub shares the same features as a general standard Hub, 
 <tr>
 <td>source_models</td>
 <td>string | dictionary</td>
-<td> If single source, just a string holding the name of the stage model is required. For multi soure reference Hubs, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary optionally has the keys 'rsrc_static' & 'ref_keys'.
+<td> If single source, just a string holding the name of the stage model is required. For multi soure reference Hubs, a list of dictionaries with information of each source is required. Please see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page for more details. The inner dictionaries must have 'name' as a key, and optionally the keys 'rsrc_static' & 'ref_keys'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -114,11 +114,11 @@ For further information about the rsrc_static attribute, please visit the follow
 
     {%- set yaml_metadata -%}
     source_models: 
-        stg_nation: 
-            rsrc_static: 'TPC_H_SF1.Nation'
-        stg_customers:
-            ref_keys: C_NATIONKEY
-            rsrc_static: 'TPC_H_SF1.Customer'
+        - name: stg_nation
+          rsrc_static: 'TPC_H_SF1.Nation'
+        - name: stg_customers
+          ref_keys: C_NATIONKEY
+          rsrc_static: 'TPC_H_SF1.Customer'
     ref_keys: N_NATIONKEY
     {%- endset -%}      
 

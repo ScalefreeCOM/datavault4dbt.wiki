@@ -12,6 +12,7 @@ The documentation can be found by clicking the links in the sidebar on the right
 - Hubs, Links & Satellites (allowing multiple deltas)
 - Non-Historized Links and Satellites
 - Multi-Active Satellites
+- Reference Data Entities
 - Virtualized End-Dating (in Satellites)
 - PIT Tables
   - Hook for Cleaning up PITs

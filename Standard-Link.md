@@ -27,8 +27,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>string | dictionary</td>
-<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a dictionary with information about the source models is required. The keys of the dict are the names of the source models, and the value of each source model is another dictionary. This inner dictionary optionally has the keys 'rsrc_static', 'hk_column' and 'fk_columns'.
+<td>string | list of dictionaries | dictionary</td>
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a list of dictionaries with information about the source models is required. For more information see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page! The dictionaries need to have the keys 'name' and optionally the keys 'rsrc_static', 'hk_column' and 'fk_columns'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -92,14 +92,14 @@ With this example, a regular standard link is created. The created link represen
         - 'hk_opportunity_h'
         - 'hk_account_h'
     source_models:
-        stage_opportunity:
-            rsrc_static: '*/SALESFORCE/Opportunity/*'
-        stage_account:
-            rsrc_static: '*/SAP/Account/*'
-            link_hk: 'hashkey_account_opportunity'
-            fk_columns: 
-                - hashkey_opportunity
-                - hashkey_account
+        - name: stage_opportunity
+          rsrc_static: '*/SALESFORCE/Opportunity/*'
+        - name: stage_account
+          rsrc_static: '*/SAP/Account/*'
+          link_hk: 'hashkey_account_opportunity'
+          fk_columns: 
+              - hashkey_opportunity
+              - hashkey_account
     {%- endset -%}    
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}

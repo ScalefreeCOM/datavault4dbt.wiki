@@ -21,8 +21,8 @@ Features:
 </tr>
 <tr>
 <td>source_models</td>
-<td>string | dictionary</td>
-<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a dictionary with information about the source models is required. The key of the dict is the name of the source model, and the value is another dictionary. This inner dictionary optionally has the keys 'rsrc_static' and 'hk_column'.
+<td>string | list of dictionaries | dictionary</td>
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, please see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page! The inner dictionaries need to have 'name' as a key, and optionally the keys 'rsrc_static' and 'hk_column'.
 </td>
 </tr>
 <tr>
@@ -73,11 +73,11 @@ With this example, a record tracking satellite for the hashkey <i>hk_customer_h<
     {%- set yaml_metadata -%}
     tracked_hashkey: hk_customer_h
     source_models:
-        stg_customers:
-            rsrc_static: 'TPC_H_SF1.Customer'
-        stg_suppliers:
-            hk_column: hk_supplier_h
-            rsrc_static: 'TPC_H_SF1.Supplier'
+        - name: stg_customers
+          rsrc_static: 'TPC_H_SF1.Customer'
+        - name: stg_suppliers
+          hk_column: hk_supplier_h
+          rsrc_static: 'TPC_H_SF1.Supplier'
     {%- endset -%}    
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
