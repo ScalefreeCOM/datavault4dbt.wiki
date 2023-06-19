@@ -13,5 +13,5 @@
 - The hash method (based on the [global variable](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Global-variables) *hash*) is now based on a new macro, similar to the macros of *beginning_of_all_times* and *end_of_all_times*.
 
 ### Contributors
-- @bschlottfeldt
-- @tkirschke
+- [bschlottfeldt](https://github.com/bschlottfeldt)
+- [tkirschke](https://github.com/tkirschke)
