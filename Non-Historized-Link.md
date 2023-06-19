@@ -38,7 +38,7 @@ Features:
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
-<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a list of dictionaries with information fo reach source is required. These dictionaries need to have the key 'name', and optionally the keys 'rsrc_static', 'hk_column', 'fk_columns' and 'payload'. Especially regarding multi-source metadate, please see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page!
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a list of dictionaries with information fo reach source is required. These dictionaries need to have the key 'name', and optionally the keys 'rsrc_static', 'hk_column', 'fk_columns' and 'payload'. Especially regarding multi-source metadate, please see <a href="https://https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> this </a> wiki page!
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
