@@ -3,7 +3,7 @@
 ### "Prejoining":Prejoining
 ### "Derived Columns":Derived-Columns
 ## DV-Entities
-### "Hubs"
+### Hubs
 #### "Standard Hub":Standard-Hub
 #### "Reference Hub":Reference-Hubs
 ### Links
