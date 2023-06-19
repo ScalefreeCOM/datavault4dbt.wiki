@@ -5,7 +5,7 @@
 ## DV-Entities
 ### "Hubs"
 #### "Standard Hub":Standard-Hub
-#### "Reference Hub": Reference-Hub
+#### "Reference Hub": Reference-Hubs
 ### Links
 #### "Standard Link":Standard-Link
 #### "Non-Historized Link":Non-Historized-Link
@@ -34,5 +34,5 @@
 ### "Multi-Source Entites":Multi-Source-Models
 ### "How To Track Effectivity":Effectivity
 ### "The rsrc_static Attribute":rsrc_static-Attribute
-## Releases:Releases
+## "Releases":Releases
 
