@@ -12,6 +12,9 @@
 ### Changes
 - The hash method (based on the [global variable](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Global-variables) *hash*) is now based on a new macro, similar to the macros of *beginning_of_all_times* and *end_of_all_times*.
 
+### Disclaimer
+- **All Changes and new Features are untested on Exasol! Due to licensing problems we were not able to test the Exasol Adapter macros, but this does not affect the other adapters!**
+
 ### Contributors
 - [bschlottfeldt](https://github.com/bschlottfeldt)
 - [tkirschke](https://github.com/tkirschke)
