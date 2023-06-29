@@ -44,6 +44,18 @@ For further information about the rsrc_static attribute, please visit the follow
 </td>
 </tr>
 <tr>
+<td>disable_hwm</td>
+<td>boolean</td>
+<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not. By default this is set to false, so the HWM is enabled.
+</td>
+</tr>
+<tr>
+<td>source_is_single_batch</td>
+<td>boolean</td>
+<td>Default is set to false. See below for explanation.
+</td>
+</tr>
+<tr>
 <td>src_ldts</td>
 <td>string</td>
 <td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.

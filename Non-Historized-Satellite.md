@@ -29,6 +29,12 @@ Features:
 </td>
 </tr>
 <tr>
+<td>source_is_single_batch</td>
+<td>boolean</td>
+<td>Default is set to false. See below for explanation.
+</td>
+</tr>
+<tr>
 <td>src_ldts</td>
 <td>string</td>
 <td>Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
@@ -76,3 +82,33 @@ With this example, a non-historized Satellite is created. Under normal circumsta
     * <i>['invoice_address','vendor_name']:</i> This satellite would hold the columns 'invoice_address' and 'vendor_name' out of the underlying staging area.
 * <b>source_model:</b>
     * <i>stage_creditcard_transactions:</i> This satellite is loaded out of the stage for creditcard_transactions
+
+
+<h2>Disabling Deduplication of the source data</h2>
+ 
+ To safely disable the deduplication, you have to verify that the underlying staging model of the NH Sat only holds one row per Link Hashkey. 
+ 
+ We highly recommend setting up a uniqueness test within a yml file, covering the hashkey column of the staging model. 
+
+ Once this is guaranteed, you just add the following parameter to your macro call: 
+
+    source_is_single_batch=true
+
+If this is set to true, this *QUALIFY* statement:
+
+    earliest_hk_over_all_sources AS (
+    {# Deduplicate the unionized records again to only insert the earliest one. #}
+
+        SELECT
+            lcte.*
+        FROM {{ ns.last_cte }} AS lcte
+
+        QUALIFY ROW_NUMBER() OVER (PARTITION BY {{ link_hashkey }} ORDER BY {{ src_ldts }}) = 1
+
+        {%- set ns.last_cte = 'earliest_hk_over_all_sources' -%}
+
+    ),
+
+will not be activated! 
+
+To contiously ensure data validity within your NH Sat, we also recommend setting up a uniquess test across the Link Hashkey on your NH Sat. 

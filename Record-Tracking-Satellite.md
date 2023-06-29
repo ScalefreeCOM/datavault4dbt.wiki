@@ -26,6 +26,12 @@ Features:
 </td>
 </tr>
 <tr>
+<td>disable_hwm</td>
+<td>boolean</td>
+<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not. By default this is set to false, so the HWM is enabled.
+</td>
+</tr>
+<tr>
 <td>src_ldts</td>
 <td>string</td>
 <td>Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
@@ -92,3 +98,13 @@ With this example, a record tracking satellite for the customer hub, which is lo
   * <i>hk_customer_h: </i>This hashkey column belongs to the customer hub and is used as a column name inside the record tracking satellite.
 * <b>source_models:</b>
   * Since the customer_h is loaded from two source models, the record tracking satellite should track exactly the same sources. Inside <i>stg_supplier</i> the column used for the customer hashkey is called unlike inside <i>stg_customer</i>. Therefore the actual name inside the stage is defined as <i>hk_column</i> for <i>stg_suppliers</i>.
+
+
+<h2>Disabling High-Water Mark</h2>
+
+The High-Water Mark can be disabled safely, but typically would decreasee the performance again. 
+
+We recommend to **try a bit what works best in your environment**. You basically have three options: 
+- **Keep HWM activated**, for multi-source Record-Tracking-Satellites this would require the [rsrc_static](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) to be defined for each source. For single source Record-Tracking-Satellites, nothing needs to be done, the HWM is activated automatically. 
+- **Disable the HWM entirely**. For multi-source Record-Tracking-Satellites you just need to not specify the rsrc_static attribute. For single-source Record-Tracking-Satellites you need to add the parameter *disable_hwm=true* to your Record-Tracking-Satellite macro call.
+- **Move the HWM to a previous layer**: First, you apply the previous step to disable the HWM in the Record-Tracking-Satellites. Then you implement some kind of mechanism in previous dbt layers to ensure that only records newer than what you already processed are available there. This could be especially effective when combining with different materializations of these previous layers.
