@@ -83,9 +83,9 @@ For further information about the rsrc_static attribute, please visit the follow
         - is_canceled
         - transaction_date
     source_models:
-        - name: stage_creditcard_transactions:
+        - name: stage_creditcard_transactions
           rsrc_static: '*/VISA/Transactions/*'
-        - name: stage_purchases:
+        - name: stage_purchases
           link_hk: 'transaction_hashkey'
           fk_columns: ['creditcard_hkey']
           payload: 
