@@ -36,6 +36,21 @@ This configuration will roughly translate to the following SQL part:
         ON src.<name_of_col_1_in_this_object> = pj_2.<name_of_col_1_in_ref_object>
         AND src.<name_of_col_2_in_this_object> = pj_2.<name_of_col_2_in_ref_object>
 
+Example of a definition of prejoined_columns parameter in an example stage:
+    prejoined_columns:
+        contractnumber:
+            src_name: 'source_data'
+            src_table: 'contract'
+            bk: 'contractnumber'
+            this_column_name: 'ContractId'
+            ref_column_name: 'Id'
+        master_account_key:
+            src_name: 'source_data'
+            src_table: 'account'
+            bk: 'account_key'
+            this_column_name: 'master_account_id'
+            ref_column_name: 'Id'
+
 The configuration includes the following parameters per prejoined column: 
 
 <table border = "1" cellpadding = "5">
