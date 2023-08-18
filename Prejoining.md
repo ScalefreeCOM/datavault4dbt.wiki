@@ -10,16 +10,16 @@ Within one Stage model, users can setup extraction of one to many columns from o
         <col_alias_1>:
             ref_model: <name_of_other_dbt_model>
             bk: <name_of_column_to_be_selected>
-            this_col_name: <name_of_col_in_this_object>
-            ref_col_name: <name_of_col_in_ref_object>
+            this_column_name: <name_of_col_in_this_object>
+            ref_column_name: <name_of_col_in_ref_object>
         <col_alias_2>:
             src_name: <name_of_dbt_source>
             src_table: <name_of_table_within_dbt_source>
             bk: <name_of_column_to_be_selected>
-            this_col_name: 
+            this_column_name: 
                 - <name_of_col_1_in_this_object>
                 - <name_of_col_2_in_this_object>
-            ref_col_name: 
+            ref_column_name: 
                 - <name_of_col_1_in_ref_object>
                 - <name_of_col_2_in_ref_object>
 
@@ -68,15 +68,15 @@ The configuration includes the following parameters per prejoined column:
 <td>Name of the column inside the refered object that should be extracted.
 </td>
 </tr>
-<td>this_col_name</td>
+<td>this_column_name</td>
 <td>string / list</td>
-<td>Specifies one or more columns within the source model of this stage, that should be used as the JOIN condition of the Prejoin. Can be multiple columns, but must match the number of columns defined in 'ref_col_name'. 
+<td>Specifies one or more columns within the source model of this stage, that should be used as the JOIN condition of the Prejoin. Can be multiple columns, but must match the number of columns defined in 'ref_column_name'. 
 </td>
 </tr>
 <tr>
-<td>ref_col_name</td>
+<td>ref_column_name</td>
 <td>string / list</td>
-<td> Specifies one or more columns within the referenced object of this prejoin, that should be used as the JOIN condition of the Prejoin. Can be multiple columns, but must match the number of columns defined in 'this_col_name'. 
+<td> Specifies one or more columns within the referenced object of this prejoin, that should be used as the JOIN condition of the Prejoin. Can be multiple columns, but must match the number of columns defined in 'this_column_name'. 
 </td>
 </tr>
 <tr>
