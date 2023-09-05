@@ -43,7 +43,7 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 </td>
 </tr>
 <tr>
-<td>is_monothly</td>
+<td>is_monthly</td>
 <td>boolean</td>
 <td>Captures if a sdts is the first day of a month.
 </td>
