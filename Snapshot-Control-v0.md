@@ -49,13 +49,11 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 </td>
 </tr>
 <tr>
-<tr>
 <td>is_end_of_month</td>
 <td>boolean</td>
 <td>Captures if a sdts is the last day of a month.
 </td>
 </tr>
-<tr>
 <tr>
 <td>is_quarterly</td>
 <td>boolean</td>
