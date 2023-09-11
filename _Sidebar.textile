@@ -2,6 +2,7 @@
 ## "Staging":Staging
 ### "Prejoining":Prejoining
 ### "Derived Columns":Derived-Columns
+### "Hashdiff: use_rtrim": 
 ## DV-Entities
 ### Hubs
 #### "Standard Hub":Standard-Hub
