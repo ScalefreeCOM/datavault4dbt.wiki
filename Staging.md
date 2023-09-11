@@ -34,7 +34,7 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <td>hashed_columns</td>
 <td>dictionary</td>
-<td> Defines the names and input for all hashkeys and hashdiffs to create. The key of each hash column is the name of the hash column. The value for Hashkeys is a list of input Business Keys, for Hashdiffs another dictionary with the pairs 'is_hashdiff:true' and 'columns: <list of columns>'.    
+<td> Defines the names and input for all hashkeys and hashdiffs to create. The key of each hash column is the name of the hash column. The value for Hashkeys is a list of input Business Keys, for Hashdiffs another dictionary with the keys 'is_hashdiff:true', 'columns: <list of columns>' and optionally you can set a key 'use_rtrim:true' if you want the Hashdiff to be trimmed on the right side (for now option only available in Snowflake adapter)
 </td>
 </tr>
 <tr>
