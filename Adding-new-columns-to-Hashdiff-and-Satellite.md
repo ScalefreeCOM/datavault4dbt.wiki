@@ -5,7 +5,8 @@ When a new column(s) is(are) added in a Satellite and also added to the Hashdiff
 We have developed a solution for the Snowflake datavault4dbt adapter, where you can set in the Stage model inside the Satellite Hashdiff definition the key value pair: `use_rtrim:true`.
 
 By adding this optional key to your stage you can now use the dbt config variables to avoid inserting a new row when all the new columns you have added to the satellite still hold NULL values.
-Note that if your Satellite already has the last columns (the ones first inserted in the satellite) holding NULL values, and you add new columns that also hold NULL values, and you were not previously using the key value `use_rtrim:true` in the hashdiff but starts using now, it will still calculate a different Hashdiff then the ones loaded previously in the Satellite. This is because we use delimiters that replace NULL value in the hash calculation, and they will only get removed from the value to be hashed if you use `use_rtrim:true`.
+
+Note that if your Satellite already has the last columns (the ones first inserted in the satellite) holding NULL values, and you add new columns that also hold NULL values, and you were **not** previously using the key value `use_rtrim:true` in the hashdiff but started using now, it will still calculate a different Hashdiff then the ones loaded previously in the Satellite. This is because we use delimiters that replace NULL value in the hash calculation, and they will only get removed from the value to be hashed if you use `use_rtrim:true`, and your Satellite was previously loaded with the hashdiff calculation that does not remove these delimiters before hashing.
 
 # Example 1 - Stage definition
     {{ config(materialized='view') }}
