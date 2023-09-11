@@ -2,9 +2,10 @@ Did your source add new columns and you want to add them to the same satellite y
 By using `append_new_column` as value for the `on_schema_change` config variable in dbt it is possible to append new columns to a Satellite. For that you would also have to add these new columns to the `src_payload` key in the Satellite v0 model and to the list in the `columns` key inside the definition of your satellite's hashdiff in the stage model.
 
 When a new column(s) is(are) added in a Satellite and also added to the Hashdiff list of columns, the calculated Hashdiff in the Stage normally would be different to those already present in the Satellite even if the new column(s) is(are) NULL. This could result in many unnecessary new rows being added into the satellite. 
-We have developed a solution for the Snowflake datavault4dbt adapter, where you can set in the Stage model inside the Satellite Hashdiff definition the key value pair: "use_rtrim:true".
+We have developed a solution for the Snowflake datavault4dbt adapter, where you can set in the Stage model inside the Satellite Hashdiff definition the key value pair: `use_rtrim:true`.
 
 By adding this optional key to your stage you can now use the dbt config variables to avoid inserting a new row when all the new columns you have added to the satellite still hold NULL values.
+Note that if your Satellite already has the last columns (the ones first inserted in the satellite) holding NULL values, and you add new columns that also hold NULL values, and you were not previously using the key value `use_rtrim:true` in the hashdiff but starts using now, it will still calculate a different Hashdiff then the ones loaded previously in the Satellite. This is because we use delimiters that replace NULL value in the hash calculation, and they will only get removed from the value to be hashed if you use `use_rtrim:true`.
 
 # Example 1 - Stage definition
     {{ config(materialized='view') }}
