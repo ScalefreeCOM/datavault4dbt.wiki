@@ -16,12 +16,12 @@ The metadata structure within a stage model looks like this:
 
 Depending on how 'col_alias' and 'src_col' are called, two different behaviours can be achieved:
 
-### Adding new columns
+### Overwriting existing columns 
 
 When 'col_alias' equals 'src_col', the original input column will be overwritten with the transformation configured in 'expression'. 
 **Use with caution!**
 
-### Overwriting existing columns
+### Adding new columns
 
 When 'col_alias' deviates from the'src_col', the transformation will be added as a new column. 
 
