@@ -36,5 +36,8 @@
 ### "Multi-Source Entites":Multi-Source-Models
 ### "How To Track Effectivity":Effectivity
 ### "The rsrc_static Attribute":rsrc_static-Attribute
+### Adaper Specific Settings
+#### "RedShift":RedShift-Specific-Settings
+#### "PostgeSQL":PostgreSQL-Specific-Settings
 ## "Releases":Releases
 
