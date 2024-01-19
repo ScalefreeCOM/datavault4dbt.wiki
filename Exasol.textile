@@ -1,0 +1,3 @@
+For configuring your dbt project with Exasol adapter you are going to need dbt-core installed in a Docker container with dbt-exasol. I would recommend setting up a Docker Compose container, with one container holding the connection to Exasol database and the other with your development environment setup.
+In your dbt project profiles.yml follow the instructions on this dbt page to set up your connection to Exasol database:
+"Exasol setup":https://docs.getdbt.com/docs/core/connect-data-platform/exasol-setup
