@@ -39,5 +39,6 @@
 ### Adaper Specific Settings
 #### "RedShift":RedShift-Specific-Settings
 #### "PostgeSQL":PostgreSQL-Specific-Settings
+#### "Exasol": Exasol-Specific-Settings
 ## "Releases":Releases
 
