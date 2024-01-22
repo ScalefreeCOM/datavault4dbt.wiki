@@ -17,7 +17,7 @@ In general, a reference Hub shares the same features as a general standard Hub, 
 <th>Explanation</td>
 </tr>
 <tr>
-<td>reference_keys</td>
+<td>ref_keys</td>
 <td>string</td>
 <td>Name of the reference key(s) inside the source system. 
 </td>
