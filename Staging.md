@@ -119,13 +119,13 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 
         {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set source_model = metadata_dict['source_model'] -%}
-        {%- set ldts = metadata_dict['ldts'] -%}
-        {%- set rsrc = metadata_dict['rsrc'] -%}
-        {%- set hashed_columns = metadata_dict['hashed_columns'] -%}
-        {%- set derived_columns = metadata_dict['derived_columns'] -%}
-        {%- set prejoined_columns = metadata_dict['prejoined_columns'] -%}
-        {%- set missing_columns = metadata_dict['missing_columns'] -%}
+        {%- set source_model = metadata_dict.get('source_model') -%}
+        {%- set ldts = metadata_dict.get('ldts') -%}
+        {%- set rsrc = metadata_dict.get('rsrc') -%}
+        {%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
+        {%- set derived_columns = metadata_dict.get('derived_columns') -%}
+        {%- set prejoined_columns = metadata_dict.get('prejoined_columns') -%}
+        {%- set missing_columns = metadata_dict.get('missing_columns') -%}
 
         {{ datavault4dbt.stage(source_model=source_model,
                             ldts=ldts,
@@ -211,13 +211,13 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 
         {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set source_model = metadata_dict['source_model'] -%}
-        {%- set ldts = metadata_dict['ldts'] -%}
-        {%- set rsrc = metadata_dict['rsrc'] -%}
-        {%- set hashed_columns = metadata_dict['hashed_columns'] -%}
-        {%- set derived_columns = metadata_dict['derived_columns'] -%}
-        {%- set prejoined_columns = metadata_dict['prejoined_columns'] -%}
-        {%- set multi_active_config = metadata_dict['multi_active_config'] -%}
+        {%- set source_model = metadata_dict.get('source_model') -%}
+        {%- set ldts = metadata_dict.get('ldts') -%}
+        {%- set rsrc = metadata_dict.get('rsrc') -%}
+        {%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
+        {%- set derived_columns = metadata_dict.get('derived_columns') -%}
+        {%- set prejoined_columns = metadata_dict.get('prejoined_columns') -%}
+        {%- set multi_active_config = metadata_dict.get('multi_active_config') -%}
 
         {{ datavault4dbt.stage(source_model=source_model,
                             ldts=ldts,
