@@ -16,6 +16,6 @@ When using the datavault4dbt package with Synapse, you must adjust the data type
 * **Default Configuration:** Typically, hash keys are set as string or VARCHAR in the package.
 * **Synapse Compatibility:** These data types are not supported for hash keys in Synapse within our package.
 ### Recommended Configuration:
-* **Switch to binary(16):** For successful deployment on Synapse, change the hash key data type in your dbt project yaml configuration to binary(16). This ensures compatibility with the Synapse environment.
+* **Switch to binary(16):** For successful deployment on Synapse, change the hash key data type (datavault4dbt.hash_datatype) in your dbt project yaml configuration to binary(16). This ensures compatibility with the Synapse environment.
 
 
