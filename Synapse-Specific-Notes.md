@@ -18,4 +18,12 @@ When using the datavault4dbt package with Synapse, you must adjust the data type
 ### Recommended Configuration:
 * **Switch to binary(16):** For successful deployment on Synapse, change the hash key data type (datavault4dbt.hash_datatype) in your dbt project yaml configuration to binary(16). This ensures compatibility with the Synapse environment.
 
+# Indexing
+Synapse wants to index your keys by default. To make it work out of the box with our package you need to configure that in the project yml file.
+### Recommended Configuration:
+* **Set Index to HEAP:** In your project.yml under your schemas, set the index to heap. This is tested and working. For that add the Index key right under datavault4dbt in the hierarchy. Like this:
+`models:
+  datavault4dbt:
+    index: HEAP `
+Make sure that the indent is correct. Other index options might be available, use them as needed and check the synapse documentation for further information.
 
