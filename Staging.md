@@ -40,7 +40,10 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <td>derived_columns</td>
 <td>dictionary</td>
-<td>Learn more about Derived Columns [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Derived-Columns)                                        
+<td>
+
+  Learn more about Derived Columns [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Derived-Columns).
+
 </td>
 </tr>
 <tr>
@@ -52,7 +55,10 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <td>prejoined_columns</td>
 <td>dictionary</td>
-<td>Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Prejoining).
+<td>
+
+Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Prejoining).
+
 </td>
 </tr>
 <tr>
