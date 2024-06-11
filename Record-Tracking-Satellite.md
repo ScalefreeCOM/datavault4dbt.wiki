@@ -22,7 +22,12 @@ Features:
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
-<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, please see [this](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models) wiki page! The inner dictionaries need to have 'name' as a key, and optionally the keys 'rsrc_static' and 'hk_column'.
+<td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, please see:
+
+[Multi-Source-Models](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models)
+
+The inner dictionaries need to have 'name' as a key, and 
+optionally the keys 'rsrc_static' and 'hk_column'.
 </td>
 </tr>
 <tr>
