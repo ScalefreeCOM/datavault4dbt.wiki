@@ -2,7 +2,7 @@ This macro calculates a virtualized load end date on top of a version 0 satellit
 
 Features: 
 * Calculating a virtualized load-end-date on top of a version 0 satellite
-* Enforces insert-only approach without loosing time ranges for business vault entities
+* Enforces insert-only approach without losing time ranges for business vault entities
 
 
 <table border = "1" cellpadding = "5">
