@@ -1,4 +1,4 @@
-Defines information about information that needs to be prejoined. Most commonly used to create links, when the source data does not  hold the Business Key, but the technical key of the refered object. The values of the dict are the aliases you want to give the prejoined columns. Typically, but not always, this should be the same as the name of the prejoined column inside the prejoined entity. For each prejoined column a few things need to be defined inside another dictionary now. 'src_name' holding the name of the source of the prejoined entity, as defined in the .yml file. 'src_table' holds the name of the prejoined table, as defined inside the .yml file. 'bk' Holds the name of the business key column inside the prejoined table. 'this_column_name' holds the name of the column inside the original source data, that refers to the prejoined table. 'ref_column_name' holds the name of the column, that is refered by 'this_column_name' inside the prejoined table.
+Defines information about information that needs to be prejoined. Most commonly used to create links, when the source data does not  hold the Business Key, but the technical key of the referred object. The values of the dict are the aliases you want to give the prejoined columns. Typically, but not always, this should be the same as the name of the prejoined column inside the prejoined entity. For each prejoined column a few things need to be defined inside another dictionary now. 'src_name' holding the name of the source of the prejoined entity, as defined in the .yml file. 'src_table' holds the name of the prejoined table, as defined inside the .yml file. 'bk' Holds the name of the business key column inside the prejoined table. 'this_column_name' holds the name of the column inside the original source data, that refers to the prejoined table. 'ref_column_name' holds the name of the column, that is refered by 'this_column_name' inside the prejoined table.
 
 Prejoining is used to enrich source data by attributes from other database objects. In general, it should only be used when the source data does not hold the Business Key, but the technical Key of an object. 
 
@@ -67,7 +67,7 @@ The configuration includes the following parameters per prejoined column:
 <tr>
 <td>ref_model</td>
 <td>string</td>
-<td>Name of the other dbt model that should be refered. Either this, or the parameters 'src_name' and 'src_table' must be defined. 
+<td>Name of the other dbt model that should be referred. Either this, or the parameters 'src_name' and 'src_table' must be defined. 
 </td>
 </tr>
 <tr>
@@ -85,7 +85,7 @@ The configuration includes the following parameters per prejoined column:
 <tr>
 <td>bk</td>
 <td>string</td>
-<td>Name of the column inside the refered object that should be extracted.
+<td>Name of the column inside the referred object that should be extracted.
 </td>
 </tr>
 <td>this_column_name</td>
