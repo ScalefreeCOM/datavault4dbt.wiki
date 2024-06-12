@@ -1,11 +1,11 @@
-Compared to a Standard Hub, a Reference Hub is created to store [reference  Data](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Reference-Data). The source model of a reference Hub would be a [stage model](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Staging), but compared to a standard Hub, there is no Hub Hashkey required. Instead, a reference Hub only contains the unhashed one or multiple reference keys. 
+Compared to a Standard Hub, a Reference Hub is created to store [reference Data](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Reference-Data). The source model of a reference Hub would be a [stage model](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Staging), but compared to a standard Hub, there is no Hub Hashkey required. Instead, a reference Hub only contains the unhashed one or multiple reference keys. 
 
-If a reference Hub is loaded from multiple sources, each source is requried to have the same number of reference keys. Additionally each source needs to have a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined. 
+If a reference Hub is loaded from multiple sources, each source is required to have the same number of reference keys. Additionally each source needs to have a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined. 
 
 In general, a reference Hub shares the same features as a general standard Hub, which are: 
 
 * Loadable by multiple sources
-* Supports multiple updates per batch and therefor initial loading
+* Supports multiple updates per batch and therefore initial loading
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and hub column names
 
@@ -18,14 +18,14 @@ In general, a reference Hub shares the same features as a general standard Hub, 
 </tr>
 <tr>
 <td>ref_keys</td>
-<td>string</td>
-<td>Name of the reference key(s) inside the source system. 
+<td>string | list of strings</td>
+<td>Name of the reference key(s) inside the source system. If multiple keys are used, then the ref_keys need to be given as a list of strings.
 </td>
 </tr>
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
-<td> If single source, just a string holding the name of the stage model is required. For multi soure reference Hubs, a list of dictionaries with information of each source is required. Please see <a href="https://https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> this </a> wiki page for more details. The inner dictionaries must have 'name' as a key, and optionally the keys 'rsrc_static' & 'ref_keys'.
+<td> If single source, just a string holding the name of the stage model is required. For multi soure reference Hubs, a list of dictionaries with information of each source is required. Please see <a href="https://https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> this</a>  wiki page for more details. The inner dictionaries must have 'name' as a key, and optionally the keys 'rsrc_static' & 'ref_keys'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
 </td>
@@ -62,7 +62,7 @@ For further information about the rsrc_static attribute, please visit the follow
 
 
 * <b>ref_keys:</b>
-    This source model only has one reference key, the column "N_NATIONKEY".
+    This source model has one reference key, the column "N_NATIONKEY".
 
 * <b>source_models:</b>
     This would create a reference Hub loaded from only one source.
