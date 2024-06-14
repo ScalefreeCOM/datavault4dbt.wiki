@@ -25,7 +25,7 @@ Sometimes the rsrc column includes the ldts of each load and could look somethin
 Obviously the timestamp part inside that rsrc would change from load to load, and we now need to identify parts of
 it that will be static over all loads. In the shown example it would be 'SALESFORCE/Partners'. That expression now needs
 to be enriched with wildcard expressions to catch all occurances of the static part of the record source. In BigQuery the
-wildcard would be '*' and therefor the rsrc_static would be '*/SALESFORCE/Partners/*'.
+wildcard would be '\*' and therefor the rsrc_static would be '\*/SALESFORCE/Partners/*'.
 
 ## Special Cases
 
