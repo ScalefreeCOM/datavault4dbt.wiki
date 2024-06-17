@@ -63,34 +63,29 @@ Features:
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='view') }}
+    {{ config(materialized='view') }}
 
-        {%- set yaml_metadata -%}
-        sat_v0: 'contact_phonenumer_v0_mas'
-        hashkey: 'hk_contact_h'
-        hashdiff: 'hd_contact_phonenumber_mas' 
-        ma_attribute:
-            - phone_type
-            - iid
-        ledts_alias: 'valid_to'
-        add_is_current_flag: true
-        {%- endset -%}    
+    {%- set yaml_metadata -%}
+    sat_v0: 'contact_phonenumer_v0_mas'
+    hashkey: 'hk_contact_h'
+    hashdiff: 'hd_contact_phonenumber_mas' 
+    ma_attribute:
+        - phone_type
+        - iid
+    ledts_alias: 'valid_to'
+    add_is_current_flag: true
+    {%- endset -%}    
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set sat_v0 = metadata_dict['sat_v0'] -%}
-        {%- set hashkey = metadata_dict['hashkey'] -%}
-        {%- set hashdiff = metadata_dict['hashdiff'] -%}
-        {%- set ledts_alias = metadata_dict['ledts_alias'] -%}
-        {%- set ma_attribute = metadata_dict['ma_attribute'] -%}
-        {%- set add_is_current_flag = metadata_dict['add_is_current_flag'] -%}
-
-        {{ datavault4dbt.ma_sat_v1(sat_v0=sat_v0,
-                                hashkey=hashkey,
-                                hashdiff=hashdiff,
-                                ma_attribute=ma_attribute,
-                                ledts_alias=ledts_alias,
-                                add_is_current_flag=add_is_current_flag) }}
+    {{ datavault4dbt.ma_sat_v1(sat_v0=metadata_dict.get('sat_v0'),
+                            hashkey=metadata_dict.get('hashkey'),
+                            hashdiff=metadata_dict.get('hashdiff'),
+                            ma_attribute=metadata_dict.get('ma_attribute'),
+                            src_ldts=metadata_dict.get('src_ldts'),
+                            src_rsrc=metadata_dict.get('src_rsrc'),
+                            ledts_alias=metadata_dict.get('ledts_alias'),
+                            add_is_current_flag=metadata_dict.get('add_is_current_flag')) }}
 
 <h2>Description</h2>
 
