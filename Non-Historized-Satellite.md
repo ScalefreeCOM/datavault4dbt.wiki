@@ -63,14 +63,11 @@ Features:
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set parent_hashkey = metadata_dict['parent_hashkey'] -%}
-    {%- set src_payload = metadata_dict['src_payload'] -%}
-    {%- set source_model = metadata_dict['source_model'] -%}
-
-
-    {{ datavault4dbt.nh_sat(parent_hashkey=parent_hashkey,
-                            src_payload=src_payload,
-                            source_model=source_model) }}          
+    {{ datavault4dbt.nh_sat(parent_hashkey=metadata_dict.get('parent_hashkey'),
+                            src_payload=metadata_dict.get('src_payload'),
+                            source_model=metadata_dict.get('source_model'),
+                            src_ldts=metadata_dict.get('src_ldts'),
+                            src_rsrc=metadata_dict.get('src_rsrc')) }}               
 
 
 <h2>Description</h2>
