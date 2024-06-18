@@ -63,8 +63,12 @@ optionally the keys 'rsrc_static' and 'hk_column'.
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {{ datavault4dbt.rec_track_sat(tracked_hashkey=metadata_dict['tracked_hashkey'],
-                                    source_models=metadata_dict['source_models']) }}
+    {{ datavault4dbt.rec_track_sat(tracked_hashkey=metadata_dict.get('tracked_hashkey'),
+                                    source_models=metadata_dict.get('source_models'),
+                                    src_ldts=metadata_dict.get('src_ldts'),
+                                    src_rsrc=metadata_dict.get('src_rsrc'),
+                                    src_stg=metadata_dict.get('src_stg'),
+                                    disable_hwm=metadata_dict.get('disable_hwm')) }}
 
 <h2>Description</h2>
 With this example, a record tracking satellite for the hashkey <i>hk_customer_h</i> inside the stage <i>stg_customers</i> is created. 
