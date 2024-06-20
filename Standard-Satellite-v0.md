@@ -65,10 +65,10 @@ Features:
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {{ datavault4dbt.sat_v0(parent_hashkey=metadata_dict['parent_hashkey'],
-                            src_hashdiff=metadata_dict['src_hashdiff'],
-                            source_model=metadata_dict['source_model'],
-                            src_payload=metadata_dict['src_payload']) }}
+    {{ datavault4dbt.sat_v0(parent_hashkey=metadata_dict.get('parent_hashkey'),
+                            src_hashdiff=metadata_dict.get('src_hashdiff'),
+                            source_model=metadata_dict.get('source_model'),
+                            src_payload=metadata_dict.get('src_payload')) }}
 
 <h2>Description</h2>
 With this example, a regular standard Satellite in version 0 is created. Important is that the payload needs to contain the exact same attributes as the corresponding hashdiff column, which was created in the staging area.
