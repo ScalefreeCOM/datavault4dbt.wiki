@@ -40,15 +40,10 @@ To extend the link hashkey with the dependent child key, the staging model for i
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set source_model = metadata_dict['source_model'] -%}
-    {%- set ldts = metadata_dict['ldts'] -%}
-    {%- set rsrc = metadata_dict['rsrc'] -%}
-    {%- set hashed_columns = metadata_dict['hashed_columns'] -%}
-
-    {{ datavault4dbt.stage(source_model=source_model,
-                        ldts=ldts,
-                        rsrc=rsrc,
-                        hashed_columns=hashed_columns,
+    {{ datavault4dbt.stage(source_model=metadata_dict.get(source_model),
+                        ldts=metadata_dict.get(ldts),
+                        rsrc=metadata_dict.get(rsrc),
+                        hashed_columns=metadata_dict.get(hashed_columns),
                         derived_columns=none,
                         prejoined_columns=none,
                         missing_columns=none) }}
@@ -72,14 +67,10 @@ In this example, the hashkey for an invoices_products_l would be calculated out 
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-    {%- set source_models = metadata_dict['source_models'] -%}
-
-
-    {{ datavault4dbt.link(link_hashkey=link_hashkey,
-            foreign_hashkeys=foreign_hashkeys,
-            source_models=source_models) }}
+    {{ datavault4dbt.link(link_hashkey=metadata_dict.get(link_hashkey),
+            foreign_hashkeys=metadata_dict.get(foreign_hashkeys),
+            source_models=metadata_dict.get(source_models)
+            ) }}
 
 On top of the previously created stage model, a link between invoices and products is created, as shown in the example model above. Compared to a regular link without a dependent child key, we have hijacked the 'foreign_hashkeys' parameter to additionally include the dependent child key in the link table structure. 
 
