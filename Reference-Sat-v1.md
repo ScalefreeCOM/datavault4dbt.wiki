@@ -71,10 +71,10 @@ Compared to a regular version 1 Satellite, a version 1 reference Satellite inclu
 
     {% set metadata_dict = fromyaml(yaml_metadata) %}
 
-    {{ datavault4dbt.ref_sat_v1(ref_sat_v0=metadata_dict['ref_sat_v0'],
-                        ref_keys=metadata_dict['ref_keys'],
-                        hashdiff=metadata_dict['hashdiff'],
-                        add_is_current_flag=metadata_dict['add_is_current_flag']) }}
+    {{ datavault4dbt.ref_sat_v1(ref_sat_v0=metadata_dict.get('ref_sat_v0'),
+                        ref_keys=metadata_dict.get('ref_keys'),
+                        hashdiff=metadata_dict.get('hashdiff'),
+                        add_is_current_flag=mmetadata_dict.get('add_is_current_flag')) }}
  
 
 <h2>Description</h2>
