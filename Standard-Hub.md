@@ -2,7 +2,7 @@ This macro creates a standard Hub entity based on one or more stage models. The 
 
 Features:
 * Loadable by multiple sources
-* Supports multiple updates per batch and therefor initial loading
+* Supports multiple updates per batch and therefore initial loading
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and hub column names
 
@@ -66,13 +66,10 @@ For further information about the rsrc_static attribute, please visit the follow
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set hashkey = metadata_dict['hashkey'] -%}
-    {%- set business_keys = metadata_dict['business_keys'] -%}
-    {%- set source_models = metadata_dict['source_models'] -%}
-
-    {{ datavault4dbt.hub(hashkey=hashkey,
-                        business_keys=business_keys,
-                        source_models=source_models) }}
+    {{ datavault4dbt.hub(hashkey=metadata_dict.get(hashkey),
+                        business_keys=metadata_dict.get(business_keys),
+                        source_models=metadata_dict.get(source_models)
+                        ) }}
 
 <h2>Description</h2>
 
@@ -110,13 +107,10 @@ For further information about the rsrc_static attribute, please visit the follow
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set hashkey = metadata_dict['hashkey'] -%}
-    {%- set business_keys = metadata_dict['business_keys'] -%}
-    {%- set source_models = metadata_dict['source_models'] -%}
-
-    {{ datavault4dbt.hub(hashkey=hashkey,
-                        business_keys=business_keys,
-                        source_models=source_models) }}
+    {{ datavault4dbt.hub(hashkey=metadata_dict.get(hashkey),
+                        business_keys=metadata_dict.get(business_keys),
+                        source_models=metadata_dict.get(source_models)
+                        ) }}
 
 <h2>Description</h2>
 
@@ -131,10 +125,10 @@ For further information about the rsrc_static attribute, please visit the follow
     It uses the stage model 'stage_account' and since the parameter 'bk_columns'
     is not set, it will use the value defined in the upper level parameter 'business_keys'.
     Additionally the model 'stage_partner' is used, with the assumption that both sources
-    share the same definition of an account, just under different names. Therefor
+    share the same definition of an account, just under different names. Therefore
     a different business key column is defined as 'bk_columns', but the number of
     business key columns must be the same over all sources, which is the case here. 
-    The hashkey column inside this stage is called 'hk_partner_h' and is therefor defined
+    The hashkey column inside this stage is called 'hk_partner_h' and is therefore defined
     under 'hk_column'. If it would not be defined, the macro would always search for
     a column called similar to the 'hashkey' parameter defined one level above.
 
@@ -142,7 +136,7 @@ For further information about the rsrc_static attribute, please visit the follow
 
 <h2>Disabling High-Water Mark</h2>
 
-The High-Water Mark can be disabled safely, but typically would decreasee the performance again. 
+The High-Water Mark can be disabled safely, but typically would decrease the performance again. 
 
 We recommend to **try a bit what works best in your environment**. You basically have three options: 
 - **Keep HWM activated**, for multi-source Hubs this would require the [rsrc_static](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) to be defined for each source. For single source Hubs, nothing needs to be done, the HWM is activated automatically. 
