@@ -98,27 +98,18 @@ Features:
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set pit_type = metadata_dict.get('pit_type') -%}
-    {%- set tracked_entity = metadata_dict.get('tracked_entity') -%}
-    {%- set hashkey = metadata_dict.get('hashkey') -%}
-    {%- set sat_names = metadata_dict.get('sat_names') -%}
-    {%- set snapshot_relation = metadata_dict.get('snapshot_relation') -%}
-    {%- set snapshot_trigger_column = metadata_dict.get('snapshot_trigger_column') -%}
-    {%- set dimension_key = metadata_dict.get('dimension_key') -%}
-    {%- set custom_rsrc = metadata_dict.get('custom_rsrc') -%}
-
-    {{ datavault4dbt.pit(pit_type=pit_type,
-                                    tracked_entity=tracked_entity,
-                                    hashkey=hashkey,
-                                    sat_names=sat_names,
-                                    snapshot_relation=snapshot_relation,
-                                    snapshot_trigger_column=snapshot_trigger_column,
-                                    dimension_key=dimension_key,
-                                    custom_rsrc=custom_rsrc) }}
+    {{ datavault4dbt.pit(pit_type=metadata_dict.get('pit_type'),
+                                    tracked_entity=metadata_dict.get('tracked_entity'),
+                                    hashkey=metadata_dict.get('hashkey'),
+                                    sat_names=metadata_dict.get('sat_names'),
+                                    snapshot_relation=metadata_dict.get('snapshot_relation'),
+                                    snapshot_trigger_column=metadata_dict.get('snapshot_trigger_column'),
+                                    dimension_key=metadata_dict.get('dimension_key'),
+                                    custom_rsrc=metadata_dict.get('custom_rsrc')) }}
 
 
 <h2>Description</h2>                                 
-With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. for further information about the hook, click on the following link: [Hook Clean Up PITs](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits)
+With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. For further information about the hook, click on the following link: <a href='https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits'> Hook Clean Up PITs </a>
 
 * <b>pit_type:</b>
     * <i>Regular PIT:</i> PIT type is set to 'Regular PIT'. Optional.
