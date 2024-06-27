@@ -1,8 +1,8 @@
-This macro creates a link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or more source staging tables, if multiple sources share the same buisness definitions. Typically a link would only be loaded by multiple sources, if those multiple sources also share the business defintions of the hubs, and therefor load the connected hubs together aswell. If multiple sources are used, it is requried that they all have the same number of foreign keys inside, otherwise they would not share the same business definition of that link. Additionally, a multi-source link needs a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined for each source. 
+This macro creates a link entity, connecting two or more entities, or an entity with itself. It can be loaded by one or more source staging tables, if multiple sources share the same business definitions. Typically a link would only be loaded by multiple sources, if those multiple sources also share the business definitions of the hubs, and therefore load the connected hubs together as well. If multiple sources are used, it is required that they all have the same number of foreign keys inside, otherwise they would not share the same business definition of that link. Additionally, a multi-source link needs a [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) defined for each source. 
 
 Features:
 * Loadable by multiple sources
-* Supports multiple updates per batch and therefor initial loading
+* Supports multiple updates per batch and therefore initial loading
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and hub column names
 
@@ -67,14 +67,10 @@ For further information about the rsrc_static attribute, please visit the follow
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-    {%- set source_models = metadata_dict['source_models'] -%}
-
-
-    {{ datavault4dbt.link(link_hashkey=link_hashkey,
-            foreign_hashkeys=foreign_hashkeys,
-            source_models=source_models) }}
+    {{ datavault4dbt.link(link_hashkey=metadata_dict.get(link_hashkey),
+            foreign_hashkeys=metadata_dict.get(foreign_hashkeys),
+            source_models=metadata_dict.get(source_models)
+            ) }}
 
 
 <h2>Description</h2>
@@ -110,14 +106,10 @@ With this example, a regular standard link is created. The created link represen
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-    {%- set source_models = metadata_dict['source_models'] -%}
-
-
-    {{ datavault4dbt.link(link_hashkey=link_hashkey,
-            foreign_hashkeys=foreign_hashkeys,
-            source_models=source_models) }}
+    {{ datavault4dbt.link(link_hashkey=metadata_dict.get(link_hashkey),
+            foreign_hashkeys=metadata_dict.get(foreign_hashkeys),
+            source_models=metadata_dict.get(source_models)
+            ) }}
 
 
 
@@ -135,7 +127,7 @@ With this example, a regular standard link is created. The created link represen
 
 <h2>Disabling High-Water Mark</h2>
 
-The High-Water Mark can be disabled safely, but typically would decreasee the performance again. 
+The High-Water Mark can be disabled safely, but typically would decrease the performance again. 
 
 We recommend to **try a bit what works best in your environment**. You basically have three options: 
 - **Keep HWM activated**, for multi-source Links this would require the [rsrc_static](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute) to be defined for each source. For single source Links, nothing needs to be done, the HWM is activated automatically. 
