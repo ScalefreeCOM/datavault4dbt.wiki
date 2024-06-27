@@ -10,7 +10,7 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <td>ldts</td>
 <td>string</td>
-<td>Name of the column inside the source data, that holds information about the Load Date Timestamp. Can also be a SQL expression.
+<td>Name of the column inside the source data, that holds information about the Load Date Timestamp. Can also be a SQL expression. If no ldts is passed, the current timestamp will be used as value in the resulting staging table.
 </td>
 </tr>
 <tr>
