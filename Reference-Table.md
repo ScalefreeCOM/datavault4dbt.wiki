@@ -70,10 +70,10 @@ Data-history related, this can be done in three different ways, all supported by
 
     {% set metadata_dict = fromyaml(yaml_metadata) %}
 
-    {{ datavault4dbt.ref_table(ref_hub=metadata_dict['ref_hub'],
-                        ref_satellites=metadata_dict['ref_satellites'],
-                        historized=metadata_dict['historized'],
-                        snapshot_relation=metadata_dict['snapshot_relation']) }}
+    {{ datavault4dbt.ref_table(ref_hub=metadata_dict.get('ref_hub'),
+                        ref_satellites=metadata_dict.get('ref_satellites'),
+                        historized=metadata_dict.get('historized'),
+                        snapshot_relation=metadata_dict.get('snapshot_relation')) }}
 
 <h2>Description</h2>
 With this example, a reference table for the reference Hub 'nation_rh' is created. It will only hold the latest set of descriptive data per refernce key(s). 
