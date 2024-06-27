@@ -6,7 +6,7 @@ In the background a non-historized link uses exactly the same loading logic as a
 
 Features:
 * Loadable by multiple sources
-* Supports multiple updates per batch and therefor initial loading
+* Supports multiple updates per batch and therefore initial loading
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 * Allows source mappings for deviations between source column names and nh-link column names
 
@@ -99,16 +99,11 @@ For further information about the rsrc_static attribute, please visit the follow
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set link_hashkey = metadata_dict['link_hashkey'] -%}
-    {%- set foreign_hashkeys = metadata_dict['foreign_hashkeys'] -%}
-    {%- set payload = metadata_dict['payload'] -%}
-    {%- set source_models = metadata_dict['source_models'] -%}
-
-
-    {{ datavault4dbt.nh_link(link_hashkey=link_hashkey,
-                            foreign_hashkeys=foreign_hashkeys,
-                            payload=payload,
-                            source_models=source_models) }}
+    {{ datavault4dbt.nh_link(link_hashkey=metadata_dict.get(link_hashkey),
+                            foreign_hashkeys=metadata_dict.get(foreign_hashkeys),
+                            payload=metadata_dict.get(payload),
+                            source_models=metadata_dict.get(source_models)
+                            ) }}
 
 
 <h2>Description</h2>
