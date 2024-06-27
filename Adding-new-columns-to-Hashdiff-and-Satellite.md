@@ -33,15 +33,11 @@ Note that if your Satellite already has the last columns (the ones first inserte
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set source_model = metadata_dict['source_model'] -%}
-    {%- set ldts = metadata_dict['ldts'] -%}
-    {%- set rsrc = metadata_dict['rsrc'] -%}
-    {%- set hashed_columns = metadata_dict['hashed_columns'] -%}
-
-    {{ datavault4dbt.stage(source_model=source_model,
-                        ldts=ldts,
-                        rsrc=rsrc,
-                        hashed_columns=hashed_columns) }}
+    {{ datavault4dbt.stage(source_model=metadata_dict.get(source_model),
+                        ldts=metadata_dict.get(ldts),
+                        rsrc=metadata_dict.get(rsrc),
+                        hashed_columns=metadata_dict.get(hashed_columns)
+                        ) }}
 
 # Example 1 - Satellite v0 definition
 Note that you have to add the `on_schema_change` key with the value `append_new_columns` to your config clause in the Satellite v0 model.
@@ -65,15 +61,10 @@ In this example below, the columns `name`, `address`, `phone`, `email` were alre
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {%- set parent_hashkey = metadata_dict['parent_hashkey'] -%}
-    {%- set src_hashdiff = metadata_dict['src_hashdiff'] -%}
-    {%- set source_model = metadata_dict['source_model'] -%}
-    {%- set src_payload = metadata_dict['src_payload'] -%}
-
-
-    {{ datavault4dbt.sat_v0(parent_hashkey=parent_hashkey,
-                            src_hashdiff=src_hashdiff,
-                            source_model=source_model,
-                            src_payload=src_payload) }}
+    {{ datavault4dbt.sat_v0(parent_hashkey=metadata_dict.get(parent_hashkey),
+                            src_hashdiff=metadata_dict.get(src_hashdiff),
+                            source_model=metadata_dict.get(source_model),
+                            src_payload=metadata_dict.get(src_payload)
+                            ) }}
 
 
