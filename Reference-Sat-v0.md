@@ -70,10 +70,10 @@ Besides that, a reference Satellite v0 shares the same features as a regular Sat
 
     {% set metadata_dict = fromyaml(yaml_metadata) %}
 
-    {{ datavault4dbt.ref_sat_v0(source_model=metadata_dict['source_model'],
-                        parent_ref_keys=metadata_dict['parent_ref_keys'],
-                        src_hashdiff=metadata_dict['src_hashdiff'],
-                        src_payload=metadata_dict['src_payload']) }}
+    {{ datavault4dbt.ref_sat_v0(source_model=metadata_dict.get(source_model'),
+                        parent_ref_keys=metadata_dict.get('parent_ref_keys'),
+                        src_hashdiff=metadata_dict.get('src_hashdiff'),
+                        src_payload=metadata_dict.get('src_payload')) }}
 
 <h2>Description</h2>
 
