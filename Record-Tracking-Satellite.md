@@ -94,8 +94,8 @@ With this example, a record tracking satellite for the hashkey <i>hk_customer_h<
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {{ datavault4dbt.rec_track_sat(tracked_hashkey=metadata_dict['tracked_hashkey'],
-                                    source_models=metadata_dict['source_models']) }}
+    {{ datavault4dbt.rec_track_sat(tracked_hashkey=metadata_dict.get('tracked_hashkey'),
+                                    source_models=metadata_dict.get('source_models')) }}
 
 <h2>Description</h2>
 With this example, a record tracking satellite for the customer hub, which is loaded by two stages. The customer hashkey inside the hub is appearently named differently across both source stage models. 
