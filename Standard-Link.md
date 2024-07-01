@@ -67,9 +67,9 @@ For further information about the rsrc_static attribute, please visit the follow
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {{ datavault4dbt.link(link_hashkey=metadata_dict.get(link_hashkey),
-            foreign_hashkeys=metadata_dict.get(foreign_hashkeys),
-            source_models=metadata_dict.get(source_models)
+    {{ datavault4dbt.link(link_hashkey=metadata_dict.get('link_hashkey'),
+            foreign_hashkeys=metadata_dict.get('foreign_hashkeys'),
+            source_models=metadata_dict.get('source_models')
             ) }}
 
 
@@ -106,9 +106,9 @@ With this example, a regular standard link is created. The created link represen
 
     {%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-    {{ datavault4dbt.link(link_hashkey=metadata_dict.get(link_hashkey),
-            foreign_hashkeys=metadata_dict.get(foreign_hashkeys),
-            source_models=metadata_dict.get(source_models)
+    {{ datavault4dbt.link(link_hashkey=metadata_dict.get('link_hashkey'),
+            foreign_hashkeys=metadata_dict.get('foreign_hashkeys'),
+            source_models=metadata_dict.get('source_models')
             ) }}
 
 
