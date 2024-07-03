@@ -6,12 +6,30 @@ This macro should be used as a post hook for each PIT table, whenever a logarith
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>snapshot_relation</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>The name of the dbt model that creates the snapshot table / view, that has the logarithmic snapshot logic applied.
+</tr>
+<tr>
+<td>snapshot_trigger_column</td>
+<td>string</td>
+<td>optional</td>
+<td>datavault4dbt.snapshot_trigger_column</td>
+<td>The name of the boolean column inside the snapshot tables, that activate/deactivate single snapshots.
+</tr>
+<tr>
+<td>sdts</td>
+<td>string</td>
+<td>optional</td>
+<td>datavault4dbt.sdts_alias</td>
+<td> The name of the snapshot date timestamp column inside the snapshot table.
 </tr>
 </table>
 
