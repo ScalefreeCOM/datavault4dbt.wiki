@@ -11,23 +11,31 @@ Features:
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>link_hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the link hashkey column inside the stage. Should got calculated out of all business keys inside the link. 
 </td>
 </tr>
 <tr>
 <td>foreign_hashkeys</td>
 <td>list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>List of all hashkey columns inside the link, that refer to other hub entities. All hashkey columns must be available inside the stage area.
 </td>
 </tr>
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
+<td>mandatory</td>
+<th>-</th>
 <td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, a list of dictionaries with information about the source models is required. For more information see <a href="https://https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> this </a> wiki page! The dictionaries need to have the keys 'name' and optionally the keys 'rsrc_static', 'hk_column' and 'fk_columns'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
@@ -36,19 +44,25 @@ For further information about the rsrc_static attribute, please visit the follow
 <tr>
 <td>disable_hwm</td>
 <td>boolean</td>
-<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not. By default this is set to false, so the HWM is enabled.
+<td>optional</td>
+<td>False</td>
+<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not.
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td> Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
+<td>Name of the rsrc column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 </table>
