@@ -86,25 +86,34 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>start_date</td>
 <td>date</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Defines the earliest date that should be available inside the snapshot_table. The format of this date must be 'YYYY-MM-DD'.       
 </td>
 </tr>
 <tr>
 <td>daily_snapshot_time</td>
 <td>time</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Defines the time that your daily snapshots should have. Usually this is either something right before daily business starts, or after daily business is over. Needs to be in the format 'hh:mm:ss'. 
 </td>
 </tr>
 <td>sdts_alias</td>
 <td>string</td>
-<td>Defines the name of the snapshot date timestamp column inside the snapshot_table. It is optional, if not set will use the global variable datavault4dbt.sdts_alias` set inside dbt_project.yml
+<td>optional</td>
+<td>datavault4dbt.sdts_alias</td>
+<td>Defines the name of the snapshot date timestamp column inside the snapshot_table. 
 </td>
 </tr>
+
 
 </table>
 
