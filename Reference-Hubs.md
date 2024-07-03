@@ -14,17 +14,23 @@ In general, a reference Hub shares the same features as a general standard Hub, 
 <tr>
 <th>Parameter</td>
 <th>Data type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</td>
 </tr>
 <tr>
 <td>ref_keys</td>
 <td>string | list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the reference key(s) inside the source system. If multiple keys are used, then the ref_keys need to be given as a list of strings.
 </td>
 </tr>
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
+<td>mandatory</td>
+<th>-</th>
 <td> If single source, just a string holding the name of the stage model is required. For multi soure reference Hubs, a list of dictionaries with information of each source is required. Please see <a href="https://https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> this</a>  wiki page for more details. The inner dictionaries must have 'name' as a key, and optionally the keys 'rsrc_static' & 'ref_keys'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
@@ -33,12 +39,16 @@ For further information about the rsrc_static attribute, please visit the follow
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model</td>
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td> Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model</td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
+<td>Name of the rsrc column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
     </tr>
 </table>
