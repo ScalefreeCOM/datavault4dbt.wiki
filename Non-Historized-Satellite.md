@@ -8,42 +8,55 @@ Features:
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>parent_hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
 </td>
 </tr>
 <tr>
 <td>src_payload</td>
 <td>string | list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>A list of all the descriptive attributes that should be included in this satellite.
 </td>
 </tr>
 <tr>
 <td>source_model</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the underlying staging model, must be available inside dbt as a model. 
 </td>
 </tr>
 <tr>
 <td>source_is_single_batch</td>
 <td>boolean</td>
-<td>Default is set to false. See below for explanation.
-</td>
+<td>optional</td>
+<td>False</td>
+<td> See below for explanation. </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td>Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td>Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
+<td>Name of the rsrc column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 
