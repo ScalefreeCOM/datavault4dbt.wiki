@@ -10,47 +10,63 @@ Data-history related, this can be done in three different ways, all supported by
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>ref_hub</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the underlying reference Hub.
 </td>
 </tr>
 <tr>
 <td>ref_satellites</td>
-<td>list / dictionary</td>
+<td>list | dictionary</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name(s) of all reference Satellites that are connected to the reference Hub and should be used for this reference Table. Either define as a list of satellites, or define as a dictionary. When defining asa  dictionary, the parameters 'include' or 'exclude' can be used to select only a subset of columns for each satellite. When using 'include' only the specified columns will be selected from that satellite. When using 'exclude' all columns except the ones specified will be selected from the satellite. Both parameters can not be combined for a single satellite.
 </td>
 </tr>
 <tr>
 <td>historized</td>
-<td>string</td>
+<td>['full', 'latest','snapshot']</td>
+<td>optional</td>
+<td>'latest'</td>
 <td>Controls how the data in the reference table should be historized. The three allowed values are 'full', 'latest' and 'snapshot'. For details what each means see above. When selecting 'snapshot', the additional parameter 'snapshot_relation' (see next table line) must be defined.  
 </td>
 </tr>
 <tr>
 <td>snapshot_relation (when choosing 'snapshot')</td>
 <td>string</td>
+<td>optional</td>
+<td>None</td>
 <td>Name of the dbt model for the snapshot v1 view. Must already be available in the dbt project
 </td>
 </tr>
 <td>snapshot_trigger_column (when choosing 'snapshot')</td>
 <td>string</td>
-<td>OPTIONAL: Name of the trigger column inside the snapshot_relation. If not defined, the global variable 'datavault4dbt.snapshot_trigger_column' will be used. 
+<td>optional</td>
+<td>datavault4dbt.snapshot_trigger_column</td>
+<td>Name of the trigger column inside the snapshot_relation.
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td> Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
+<td>Name of the rsrc column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 </table>
