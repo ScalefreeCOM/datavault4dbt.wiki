@@ -11,17 +11,23 @@ Features:
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>tracked_hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>The name of the hashkey column you want to track. Needs to be available in the underlying staging layer. If you want to track multiple hashkeys out of one stage, you need to create one record tracking satellite for each hashkey. 
 </td>
 </tr>
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
+<td>mandatory</td>
+<th>-</th>
 <td>For a single source entity, a String with the name of the source staging model is required. For multi source entities, please see:
 <a href="https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> Multi-Source-Models</a>. The inner dictionaries need to have 'name' as a key, and 
 optionally the keys 'rsrc_static' and 'hk_column'.
@@ -30,25 +36,33 @@ optionally the keys 'rsrc_static' and 'hk_column'.
 <tr>
 <td>disable_hwm</td>
 <td>boolean</td>
+<td>optional</td>
+<td>False</td>
 <td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not. By default this is set to false, so the HWM is enabled.
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td>Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td>Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
 <td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_stg</td>
 <td>string</td>
-<td> Name of the column containing information about the source stage model. Is optional, will use the global variable  'datavault4dbt.stg_alias'. </td>
+<td>optional</td>
+<td>datavault4dbt.stg_alias</td>
+<td> Name of the column containing information about the source stage model. </td>
 </tr>
 </table>
 
