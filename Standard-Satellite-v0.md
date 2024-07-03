@@ -8,42 +8,72 @@ Features:
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>parent_hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
 </td>
 </tr>
 <tr>
 <td>src_hashdiff</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashdiff column of this satellite, that was created inside the staging area and is calculated out of the entire payload of this satellite. The stage must hold one hashdiff per satellite entity.
 </td>
 </tr>
 <tr>
 <td>src_payload</td>
 <td>list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>A list of all the descriptive attributes that should be included in this satellite. Needs to be the columns that are feeded into the hashdiff calculation of this satellite.
 </td>
 </tr>
 <tr>
 <td>source_model</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the underlying staging model, must be available inside dbt as a model. 
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
 <td>Name of the ldts column inside the source model. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
 <td>Name of the rsrc column inside the source model. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+</td>
+</tr>
+<tr>
+<td>disable_hwm</td>
+<td>boolean</td>
+<td>optional</td>
+<td>False</td>
+<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not.
+</td>
+</tr>
+<tr>
+<td>source_is_single_batch</td>
+<td>boolean</td>
+<td>optional</td>
+<td>False</td>
+<td>Boosts performance by disabling QUALIFY statement. Only activate this if you make sure that underlying staging model only holds one row per entry. See non-historized link for more details.
 </td>
 </tr>
 </table>
