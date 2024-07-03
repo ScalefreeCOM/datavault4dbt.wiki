@@ -52,21 +52,35 @@ Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a log
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>control_snap_v0</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>The name of the underlying version 0 control snapshot table. Needs to be available as a dbt model.
 </td>
 </tr>
 <tr>
 <td>log_logic</td>
 <td>dictionary</td>
+<td>optional</td>
+<td>None</td>
 <td>Defining the desired durations of each granularity. Available granularities are 'daily', 'weekly', 'monthly', 'end_of_month', 'quarterly','yearly' and 'end_of_year'. For each granularity the duration can be defined as an integer, and the time unit for that duration.  The units include (in BigQuery): DAY, WEEK, MONTH, QUARTER, YEAR. Besides defining a duration and a unit for each granularity, there is also the option to set a granularity to 'forever'. E.g. reporting requires daily snapshots for 3 months, and after that the monthly snapshots should be kept forever.
 <p>If log_logic is not set, no logic will be applied, and all snapshots will stay active. The other dynamic columns are calculated anyway. </p>
 
 The duration is always counted from the current date.
+</td>
+</tr>
+<tr>
+<td>sdts_alias</td>
+<td>string</td>
+<td>optional</td>
+<td>datavault4dbt.sdts_alias</td>
+<td>Defines the name of the snapshot date timestamp column inside the snapshot_table. 
 </td>
 </tr>
 
