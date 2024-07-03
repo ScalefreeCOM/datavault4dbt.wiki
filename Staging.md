@@ -5,41 +5,55 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <th>Parameter</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>ldts</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the column inside the source data, that holds information about the Load Date Timestamp. Can also be a SQL expression. If no ldts is passed, the current timestamp will be used as value in the resulting staging table.
 </td>
 </tr>
 <tr>
 <td>rsrc</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the column inside the source data, that holds information about the Record Source. Can also be a SQL expression or a static string. A static string must begin with a '!'.
 </td>
 </tr>
 <tr>
 <td>source_model</td>
 <td>string | dictionary</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Can be just a string holding the name of the refered dbt model to use as a source. But if the 'source' functionality inside the .yml file is used, it must be a dictionary with 'source_name': 'source_table'.
 </td>
 </tr>
 <tr>
 <td>include_source_columns</td>
 <td>boolean</td>
+<td>important</td>
+<td>True</td>
 <td> Defines if all columns from the refered source table should be included in the result table, or if only the added columns should be part of the result table. By default the source columns should be included.
 </td>
 </tr>
 <tr>
 <td>hashed_columns</td>
 <td>dictionary</td>
+<td>important</td>
+<td>None</td>
 <td> Defines the names and input for all hashkeys and hashdiffs to create. The key of each hash column is the name of the hash column. The value for Hashkeys is a list of input Business Keys, for Hashdiffs another dictionary with the keys 'is_hashdiff:true', 'columns: <list of columns>' and optionally you can set a key 'use_rtrim:true' if you want the Hashdiff to be trimmed on the right side (for now option only available in Snowflake adapter)
 </td>
 </tr>
 <tr>
 <td>derived_columns</td>
 <td>dictionary</td>
+<td>important</td>
+<td>None</td>
 <td>
 
   Learn more about Derived Columns [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Derived-Columns).
@@ -49,12 +63,16 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <tr>
 <td>sequence</td>
 <td>string</td>
+<td>optional</td>
+<td>None</td>
 <td>Name of the column inside the source data, that holds a sequence number that was generated during the data source extraction process. Optional and not required.
 </td>
 </tr>
 <tr>
 <td>prejoined_columns</td>
 <td>dictionary</td>
+<td>important</td>
+<td>None</td>
 <td>
 
 Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt/wiki/Prejoining).
@@ -64,11 +82,15 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
 <tr>
 <td>missing_columns</td>
 <td>dictionary</td>
+<td>optional</td>
+<td>None</td>
 <td>If the schema of the source changes over time and columns are disappearing, this parameter gives you the option to create additional columns holding NULL values, that replace columns that were previously there. By this procedure, hashdiff calculations and satellite payloads wont break. The dictionary holds the names of those columns as keys, and the SQL datatypes of these columns as values. 
 </td>
 </tr>
 <td>multi_active_config</td>
 <td>dictionary</td>
+<td>important</td>
+<td>None</td>
 <td>If the source data holds multi-active data, define here the column(s) holding the multi-active key and the main hashkey column. If the source data is multi-active but has no natural multi-active key, create one using the row_number SQL function (or similar) one layer before. Then insert the name of that artificial column into the multi-active-key parameter. The combination of the multi-active key(s), the main-hashkey and the ldts column should be unique in the final result satellite. If not set, the stage will be treated as a single-active stage.
 </td>
 </tr>
