@@ -9,25 +9,33 @@ Features:
 
 <table border = "1" cellpadding = "5">
 <tr>
-<th>Parameter</td>
-<th>Data type</th>
-<th>Explanation</td>
+<th>Parameter</th>
+<th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
+<th>Explanation</th>
 </tr>
 <tr>
 <td>hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashkey column inside the stage, that should be used as PK of the Hub.
 </td>
 </tr>
 <tr>
 <td>business_keys</td>
 <td>string | list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name(s) of the business key columns that should be loaded into the hub and are the input of the hashkey column. Needs to be available inside the stage model. If the names differ between multiple sources, you should define here how the business keys should be called inside the final hub model. The actual input column names need to be defined inside the 'source_model' parameter then. 
 </td>
 </tr>
 <tr>
 <td>source_models</td>
 <td>string | list of dictionaries | dictionary</td>
+<td>mandatory</td>
+<th>-</th>
 <td> If single source, just a string holding the name of the stage model is required. For multi soure Hubs, a list of dictionaries with information about each source is required. For more information see <a href="https://https://github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models"> this </a> wiki page! The inner dictionaries need to have 'name' as a key, and optionally the keys 'rsrc_static', 'hk_column' and 'bk_columns'.
 
 For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
@@ -36,21 +44,28 @@ For further information about the rsrc_static attribute, please visit the follow
 <tr>
 <td>disable_hwm</td>
 <td>boolean</td>
-<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not. By default this is set to false, so the HWM is enabled.
+<td>optional</td>
+<td>False</td>
+<td>Whether the automatic application of a High-Water Mark (HWM) should be disabled or not.
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model</td>
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td> Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model</td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
 <td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>
     </tr>
 </table>
+
 
 <h1>Example 1</h1>
 
@@ -143,3 +158,12 @@ We recommend to **try a bit what works best in your environment**. You basically
 - **Disable the HWM entirely**. For multi-source Hubs you just need to not specify the rsrc_static attribute. For single-source Hubs you need to add the parameter *disable_hwm=true* to your Hub macro call.
 - **Move the HWM to a previous layer**: First, you apply the previous step to disable the HWM in the Hubs. Then you implement some kind of mechanism in previous dbt layers to ensure that only records newer than what you already processed are available there. This could be especially effective when combining with different materializations of these previous layers.
 
+Parameter	Data Type	Required	Default Value	Explanation
+hashkey	string	mandatory	-	Name of the hashkey column inside the stage, that should be used as PK of the Hub.
+business_keys	string | list of strings	mandatory	-	Name(s) of the business key columns that should be loaded into the hub and are the input of the hashkey column. Needs to be available inside the stage model. If the names differ between multiple sources, you should define here how the business keys should be called inside the final hub model. The actual input column names need to be defined inside the 'source_model' parameter then.
+source_models	string | list of dictionaries | dictionary	mandatory	-	If single source, just a string holding the name of the stage model is required. For multi soure Hubs, a list of dictionaries with information about each source is required. For more information see [this ](https://https//github.com/ScalefreeCOM/datavault4dbt/wiki/Multi-Source-Models)wiki page! The inner dictionaries need to have 'name' as a key, and optionally the keys 'rsrc_static', 'hk_column' and 'bk_columns'.
+For further information about the rsrc_static attribute, please visit the following wiki page: [rsrc_static Attribute](https://github.com/ScalefreeCOM/datavault4dbt/wiki/rsrc_static-Attribute)
+
+disable_hwm	boolean	optional	False	Whether the automatic application of a High-Water Mark (HWM) should be disabled or not.
+src_ldts	string	optional	datavault4dbt.ldts_alias	Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model
+src_rsrc	string	optional	datavault4dbt.rsrc_alias	Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
