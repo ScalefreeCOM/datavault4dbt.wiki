@@ -9,50 +9,74 @@ Features:
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>sat_v0</td>
 <td>string</td>
-<td>Name of the underlying version 0 satellite. 
+<td>mandatory</td>
+<th>-</th><td>Name of the underlying version 0 satellite. 
 </td>
 </tr>
 <tr>
 <td>hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the parent hashkey column inside the version 0 satellite. Would either be the hashkey of a hub or a link. Needs to be similar to the 'parent_hashkey' parameter inside the sat_v0 model.
 </td>
 </tr>
 <tr>
 <td>hashdiff</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashdiff column inside the underlying version 0 satellite. Needs to be similar to the 'src_hashdiff' pararmeter inside the sat_v0 model. 
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td> Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
+<td>Name of the rsrc column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>ledts_alias</td>
 <td>string</td>
-<td>Desired alias for the load end date column. Is optional, will use the global variable 'datavault4dbt.ledts_alias' if set here.
+<td>optional</td>
+<td>datavault4dbt.ledts_alias</td>
+<td>Desired alias for the load end date column.
 </td>
 </tr>
 <tr>
 <td>add_is_current_flag</td>
 <td>boolean</td>
-<td>Optional parameter to add a new column to the v1 sat based on the load end date timestamp (ledts). Default is false. If set to true it will add this is_current flag to the v1 sat. For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times. If its not, then the record is not current therefore it will be set to false.
+<td>optional</td>
+<td>False</td>
+<td>Optional parameter to add a new column to the v1 sat based on the load end date timestamp (ledts). If set to true it will add this is_current flag to the v1 sat. For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times. If its not, then the record is not current therefore it will be set to false.
 </td>
 </tr>
+<tr>
+<td>include_payload</td>
+<td>boolean</td>
+<td>optional</td>
+<td>True</td>
+<td>Optional parameter to specify if the v1 sat should have the payload columns from sat v0 or not.
+</td>
+</tr>
+
 </table>
 
 <h1>Example 1</h1>
