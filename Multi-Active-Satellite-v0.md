@@ -11,48 +11,64 @@ Features:
 <tr>
 <th>Parameters</th>
 <th>Data Type</th>
+<th>Required</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>parent_hashkey</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
 </td>
 </tr>
 <tr>
 <td>src_hashdiff</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the hashdiff column of this satellite, that was created inside the staging area and is calculated out of the entire payload of this satellite. The stage must hold one hashdiff per satellite entity.
 </td>
 </tr>
 <tr>
 <td>src_ma_key</td>
 <td>string | list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name(s) of the multi-active keys inside the staging area. Need to be the same ones, as defined in the stage model.
 </td>
 </tr>
 <tr>
 <td>src_payload</td>
 <td>list of strings</td>
+<td>mandatory</td>
+<th>-</th>
 <td>A list of all the descriptive attributes that should be included in this satellite. Needs to be the columns that are feeded into the hashdiff calculation of this satellite. Do not include the multi-active key in the payload of a multi-active satellite, it is included automatically!
 </td>
 </tr>
 <tr>
 <td>source_model</td>
 <td>string</td>
+<td>mandatory</td>
+<th>-</th>
 <td>Name of the underlying staging model, must be available inside dbt as a model.
 </td>
 </tr>
 <tr>
 <td>src_ldts</td>
 <td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.ldts_alias</td>
+<td> Name of the ldts column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
 <td>src_rsrc</td>
 <td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>optional</td>
+<td>datavault4dbt.rsrc_alias</td>
+<td>Name of the rsrc column inside the source models. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 </table>
