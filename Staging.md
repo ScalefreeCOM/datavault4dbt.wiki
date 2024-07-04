@@ -117,6 +117,53 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
                     - address
                     - phone
                     - email
+        {%- endset -%}
+
+        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+
+        {%- set source_model = metadata_dict.get('source_model') -%}
+        {%- set ldts = metadata_dict.get('ldts') -%}
+        {%- set rsrc = metadata_dict.get('rsrc') -%}
+        {%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
+
+        {{ datavault4dbt.stage(source_model=source_model,
+                            ldts=ldts,
+                            rsrc=rsrc,
+                            hashed_columns=hashed_columns }}
+
+<h2>Description:</h2>
+
+* <b>source_model:</b> The source model that you want to use for the stage is available as another dbt model with the name 'source_account'.
+
+* <b>ldts:</b> Uses the column called 'edwLoadDate' as it is from the source model.
+
+* <b>rsrc:</b> Uses the column called 'edwRecordSource' as it is from the source model.
+
+* <b>hashed_columns:</b>
+
+    * <i>hk_account_h:</i> A hashkey called 'hk_account_h' is defined, that is calculated out of the two business keys 'account_number' and 'account_key'
+   
+    * <i>hd_account_s:</i> A hashdiff called 'hd_account_s' is calculated out of the descriptive attributes 'name', 'address', 'phone', and 'email'.
+
+<h1>Example 2</h1>
+
+        {{ config(materialized='view') }}
+
+        {%- set yaml_metadata -%}
+        source_model: 'source_account'
+        ldts: 'edwLoadDate'
+        rsrc: 'edwRecordSource'
+        hashed_columns: 
+            hk_account_h:
+                - account_number
+                - account_key
+            hd_account_s:
+                is_hashdiff: true
+                columns:
+                    - name
+                    - address
+                    - phone
+                    - email
         derived_columns:
             conversion_duration:
                 value: 'TIMESTAMP_DIFF(conversion_date, created_date, DAY)'
@@ -193,7 +240,7 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
 
 * <b>missing_columns:</b> Two additional columns are added to the source table holding NULL values. The column 'legacy_account_uuid' will have the datatype 'INT64' and the column 'shipping_address' will have the datatype 'STRING'.
 
-<h1>Example 2</h1>
+<h1>Example 3</h1>
 
         {%- set yaml_metadata -%}
         source_model: 
