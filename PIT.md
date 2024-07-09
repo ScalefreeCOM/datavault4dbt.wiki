@@ -21,7 +21,7 @@ Features:
 <td>string</td>
 <td>optional</td>
 <td>None</td>
-<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
+<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default. String needs to be prefixed by a "!".
 </td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ Features:
             post_hook="{{ datavault4dbt.clean_up_pit('control_snap_v1') }}") }}
 
     {%- set yaml_metadata -%}
-    pit_type: 'Regular PIT'
+    pit_type: '!Regular PIT'
     tracked_entity: 'account_h'
     hashkey: 'hk_account_h'
     sat_names:
