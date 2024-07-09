@@ -112,7 +112,7 @@ Features:
             post_hook="{{ datavault4dbt.clean_up_pit('control_snap_v1') }}") }}
 
     {%- set yaml_metadata -%}
-    pit_type: '!Regular PIT'
+    pit_type: 'Regular PIT'
     tracked_entity: 'account_h'
     hashkey: 'hk_account_h'
     sat_names:
