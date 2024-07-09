@@ -21,7 +21,7 @@ Features:
 <td>string</td>
 <td>optional</td>
 <td>None</td>
-<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
+<td>String to insert into the 'pit_type' column. Has to be prefixed by "!". Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
 </td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ Features:
             post_hook="{{ datavault4dbt.clean_up_pit('control_snap_v1') }}") }}
 
     {%- set yaml_metadata -%}
-    pit_type: 'Regular PIT'
+    pit_type: '!Regular PIT'
     tracked_entity: 'account_h'
     hashkey: 'hk_account_h'
     sat_names:
@@ -142,7 +142,7 @@ Features:
 With this example, a PIT Table is created. In line three of this example, the post hook "clean_up_pit" is used. For further information about the hook, click on the following link: <a href='https://github.com/ScalefreeCOM/datavault4dbt/wiki/Hook-Cleanup-Pits'> Hook Clean Up PITs </a>
 
 * <b>pit_type:</b>
-    * <i>Regular PIT:</i> PIT type is set to 'Regular PIT'. Optional.
+    * <i>!Regular PIT:</i> PIT type is set to 'Regular PIT'. Optional.
 * <b>tracked_entity:</b>
     * <i>account_h:</i> This PIT table tracks the Hub Account.
 * <b>hashkey:</b> 
