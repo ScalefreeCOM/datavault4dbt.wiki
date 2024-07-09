@@ -21,7 +21,7 @@ Features:
 <td>string</td>
 <td>optional</td>
 <td>None</td>
-<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default. String needs to be prefixed by a "!" on BigQuery.
+<td>String to insert into the 'pit_type' column. Allows for future implementations of other PIT variants, like T-PITs etc. Can be set freely, something like 'PIT' could be the default.
 </td>
 </tr>
 <tr>
