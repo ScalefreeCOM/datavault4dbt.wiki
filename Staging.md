@@ -129,7 +129,7 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
         {{ datavault4dbt.stage(source_model=source_model,
                             ldts=ldts,
                             rsrc=rsrc,
-                            hashed_columns=hashed_columns }}
+                            hashed_columns=hashed_columns) }}
 
 <h2>Description:</h2>
 
