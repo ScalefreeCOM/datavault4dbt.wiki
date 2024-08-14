@@ -3,7 +3,7 @@ This macro creates a multi-active satellite version 0, meaning that it should be
 If a stage model is defined as multi-active, all satellites out of that stage model need to be implemented as multi-active satellites.
 
 Features: 
-* Can handle multiple updates per batch, without loosing intermediate changes. Therefor initial loading is supported.
+* Can handle multiple updates per batch, without losing intermediate changes. Therefore initial loading is supported.
 * Using a dynamic high-water-mark to optimize loading performance of multiple loads
 
 
