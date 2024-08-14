@@ -44,7 +44,7 @@ Features:
 <td>list of strings</td>
 <td>mandatory</td>
 <th>-</th>
-<td>A list of all the descriptive attributes that should be included in this satellite. Needs to be the columns that are feeded into the hashdiff calculation of this satellite. Do not include the multi-active key in the payload of a multi-active satellite, it is included automatically!
+<td>A list of all the descriptive attributes that should be included in this satellite. Needs to be the columns that are used for the hashdiff calculation of this satellite. Do not include the multi-active key in the payload of a multi-active satellite, it is included automatically!
 </td>
 </tr>
 <tr>
