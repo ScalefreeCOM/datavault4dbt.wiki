@@ -115,7 +115,7 @@ All the following variables are __prefixed with *datavault4dbt.*__
 <th>Explanation</th>
 </tr>
 <tr>
-<td>beginning_of_ all_times</td>
+<td>beginning_of_all_times</td>
 <td>Stage, Satellites, PIT</td>
 <td>The timestamp that represents your earliest technical timestamp. </td>
 </tr>
@@ -128,6 +128,21 @@ All the following variables are __prefixed with *datavault4dbt.*__
 <td>timestamp_format</td>
 <td>Stage, Version 1 Satellites, PIT</td>
 <td>The timestamp format of the two previous variables. </td>
+</tr>
+<tr>
+<td>beginning_of_all_times_date</td>
+<td>Stage</td>
+<td>The date that represents your earliest technical date. Used for ghost-record creation of columns with the date-datatype </td>
+</tr>
+<tr>
+<td>end_of_all_times_date</td>
+<td>Stage</td>
+<td>The date that represents your latest technical date. Used for ghost-record creation of columns with the date-datatype </td>
+</tr>
+<tr>
+<td>date_format</td>
+<td>Stage</td>
+<td>The date format of the two previous variables. </td>
 </tr>
 <tr>
 <td>default_unknown_rsrc</td>
