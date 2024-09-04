@@ -13,8 +13,8 @@ This macro creates the staging layer for the Data Vault model. This layer is mai
 <td>ldts</td>
 <td>string</td>
 <td>mandatory</td>
-<th>-</th>
-<td>Name of the column inside the source data, that holds information about the Load Date Timestamp. Can also be a SQL expression. If no ldts is passed, the current timestamp will be used as value in the resulting staging table.
+<td>current timestamp</td>
+<td>Name of the column inside the source data, that holds information about the Load Date Timestamp. Can also be a SQL expression. <br> If no ldts is passed, the current_timestamp-makro of datavault4dbt will be used to pass a value in the resulting staging table.
 </td>
 </tr>
 <tr>
@@ -94,42 +94,52 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
 <td>If the source data holds multi-active data, define here the column(s) holding the multi-active key and the main hashkey column. If the source data is multi-active but has no natural multi-active key, create one using the row_number SQL function (or similar) one layer before. Then insert the name of that artificial column into the multi-active-key parameter. The combination of the multi-active key(s), the main-hashkey and the ldts column should be unique in the final result satellite. If not set, the stage will be treated as a single-active stage.
 </td>
 </tr>
+<tr>
+<td>enable_ghost_records</td>
+<td>boolean</td>
+<td>optional</td>
+<td>True</td>
+<td>This parameter makes it possible to disable the creation of ghost records. It is not possible to disable only the error values or unknown values, only both at the same time.
+</td>
+</tr>
 
 </table>
 
 ***
 <h1>Example 1</h1>
 
-        {{ config(materialized='view') }}
+```
+{{ config(materialized='view') }}
 
-        {%- set yaml_metadata -%}
-        source_model: 'source_account'
-        ldts: 'edwLoadDate'
-        rsrc: 'edwRecordSource'
-        hashed_columns: 
-            hk_account_h:
-                - account_number
-                - account_key
-            hd_account_s:
-                is_hashdiff: true
-                columns:
-                    - name
-                    - address
-                    - phone
-                    - email
-        {%- endset -%}
+{%- set yaml_metadata -%}
+source_model: 'source_account'
+ldts: 'edwLoadDate'
+rsrc: 'edwRecordSource'
+hashed_columns: 
+    hk_account_h:
+        - account_number
+        - account_key
+    hd_account_s:
+        is_hashdiff: true
+        columns:
+            - name
+            - address
+            - phone
+            - email
+{%- endset -%}
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+{%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set source_model = metadata_dict.get('source_model') -%}
-        {%- set ldts = metadata_dict.get('ldts') -%}
-        {%- set rsrc = metadata_dict.get('rsrc') -%}
-        {%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
+{%- set source_model = metadata_dict.get('source_model') -%}
+{%- set ldts = metadata_dict.get('ldts') -%}
+{%- set rsrc = metadata_dict.get('rsrc') -%}
+{%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
 
-        {{ datavault4dbt.stage(source_model=source_model,
-                            ldts=ldts,
-                            rsrc=rsrc,
-                            hashed_columns=hashed_columns) }}
+{{ datavault4dbt.stage(source_model=source_model,
+                    ldts=ldts,
+                    rsrc=rsrc,
+                    hashed_columns=hashed_columns) }}
+```
 
 <h2>Description:</h2>
 
@@ -147,68 +157,70 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
 
 <h1>Example 2</h1>
 
-        {{ config(materialized='view') }}
+```
+{{ config(materialized='view') }}
 
-        {%- set yaml_metadata -%}
-        source_model: 'source_account'
-        ldts: 'edwLoadDate'
-        rsrc: 'edwRecordSource'
-        hashed_columns: 
-            hk_account_h:
-                - account_number
-                - account_key
-            hd_account_s:
-                is_hashdiff: true
-                columns:
-                    - name
-                    - address
-                    - phone
-                    - email
-        derived_columns:
-            conversion_duration:
-                value: 'TIMESTAMP_DIFF(conversion_date, created_date, DAY)'
-                datatype: 'INT64'
-            country_isocode:
-                value: '!GER'
-                datatype: 'STRING'
-            account_name:
-                value: 'name'
-                datatype: 'String'
-        prejoined_columns:
-            contractnumber:
-                src_name: 'source_data'
-                src_table: 'contract'
-                bk: 'contractnumber'
-                this_column_name: 'ContractId'
-                ref_column_name: 'Id'
-            master_account_key:
-                src_name: 'source_data'
-                src_table: 'account'
-                bk: 'account_key'
-                this_column_name: 'master_account_id'
-                ref_column_name: 'Id'
-        missing_columns:
-            legacy_account_uuid: 'INT64'
-            shipping_address: 'STRING'
-        {%- endset -%}
+{%- set yaml_metadata -%}
+source_model: 'source_account'
+ldts: 'edwLoadDate'
+rsrc: 'edwRecordSource'
+hashed_columns: 
+    hk_account_h:
+        - account_number
+        - account_key
+    hd_account_s:
+        is_hashdiff: true
+        columns:
+            - name
+            - address
+            - phone
+            - email
+derived_columns:
+    conversion_duration:
+        value: 'TIMESTAMP_DIFF(conversion_date, created_date, DAY)'
+        datatype: 'INT64'
+    country_isocode:
+        value: '!GER'
+        datatype: 'STRING'
+    account_name:
+        value: 'name'
+        datatype: 'String'
+prejoined_columns:
+    contractnumber:
+        src_name: 'source_data'
+        src_table: 'contract'
+        bk: 'contractnumber'
+        this_column_name: 'ContractId'
+        ref_column_name: 'Id'
+    master_account_key:
+        src_name: 'source_data'
+        src_table: 'account'
+        bk: 'account_key'
+        this_column_name: 'master_account_id'
+        ref_column_name: 'Id'
+missing_columns:
+    legacy_account_uuid: 'INT64'
+    shipping_address: 'STRING'
+{%- endset -%}
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+{%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set source_model = metadata_dict.get('source_model') -%}
-        {%- set ldts = metadata_dict.get('ldts') -%}
-        {%- set rsrc = metadata_dict.get('rsrc') -%}
-        {%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
-        {%- set derived_columns = metadata_dict.get('derived_columns') -%}
-        {%- set prejoined_columns = metadata_dict.get('prejoined_columns') -%}
-        {%- set missing_columns = metadata_dict.get('missing_columns') -%}
+{%- set source_model = metadata_dict.get('source_model') -%}
+{%- set ldts = metadata_dict.get('ldts') -%}
+{%- set rsrc = metadata_dict.get('rsrc') -%}
+{%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
+{%- set derived_columns = metadata_dict.get('derived_columns') -%}
+{%- set prejoined_columns = metadata_dict.get('prejoined_columns') -%}
+{%- set missing_columns = metadata_dict.get('missing_columns') -%}
 
-        {{ datavault4dbt.stage(source_model=source_model,
-                            ldts=ldts,
-                            rsrc=rsrc,
-                            hashed_columns=hashed_columns,
-                            derived_columns=derived_columns,
-                            prejoined_columns=prejoined_columns,
-                            missing_columns=missing_columns) }}
+{{ datavault4dbt.stage(source_model=source_model,
+                    ldts=ldts,
+                    rsrc=rsrc,
+                    hashed_columns=hashed_columns,
+                    derived_columns=derived_columns,
+                    prejoined_columns=prejoined_columns,
+                    missing_columns=missing_columns) }}
+```
 
 <h2>Description:</h2>
 
@@ -242,66 +254,71 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
 
 <h1>Example 3</h1>
 
-        {%- set yaml_metadata -%}
-        source_model: 
-            'source_data': 'source_account'
-        ldts: 'PARSE_TIMESTAMP('%Y-%m-%dT%H-%M-%S', edwLoadDate)'
-        rsrc: "CONCAT(source_system, '||', source_object)"
-        hashed_columns: 
-            hk_account_h:
-                - account_number
-                - account_key
-            hd_account_s:
-                is_hashdiff: true
-                columns:
-                    - name
-                    - address
-                    - phone
-                    - email
-            hk_account_contract_l:
-                - account_number
-                - account_name
-                - contractnumber
-        derived_columns:
-            conversion_duration:
-                value: 'TIMESTAMP_DIFF(conversion_date, created_date, DAY)'
-                datatype: 'INT64'
-            country_isocode:
-                value: '!GER'
-                datatype: 'STRING'
-            account_name:
-                value: 'name'
-                datatype: 'String'
-        prejoined_columns:
-            contractnumber:
-                src_name: 'source_data'
-                src_table: 'contract'
-                bk: 'contractnumber'
-                this_column_name: 'ContractId'
-                ref_column_name: 'Id'
-        multi_active_config:
-            multi_active_key: 'ma_attribute'
-            main_hashkey_column: 'hk_test'
-        {%- endset -%}
+```
+{%- set yaml_metadata -%}
+source_model: 
+    'source_data': 'source_account'
+ldts: 'PARSE_TIMESTAMP('%Y-%m-%dT%H-%M-%S', edwLoadDate)'
+rsrc: "CONCAT(source_system, '||', source_object)"
+hashed_columns: 
+    hk_account_h:
+        - account_number
+        - account_key
+    hd_account_s:
+        is_hashdiff: true
+        columns:
+            - name
+            - address
+            - phone
+            - email
+    hk_account_contract_l:
+        - account_number
+        - account_name
+        - contractnumber
+derived_columns:
+    conversion_duration:
+        value: 'TIMESTAMP_DIFF(conversion_date, created_date, DAY)'
+        datatype: 'INT64'
+    country_isocode:
+        value: '!GER'
+        datatype: 'STRING'
+    account_name:
+        value: 'name'
+        datatype: 'String'
+prejoined_columns:
+    contractnumber:
+        src_name: 'source_data'
+        src_table: 'contract'
+        bk: 'contractnumber'
+        this_column_name: 'ContractId'
+        ref_column_name: 'Id'
+multi_active_config:
+    multi_active_key: 'ma_attribute'
+    main_hashkey_column: 'hk_test'
+enable_ghost_records: False
+{%- endset -%}
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+{%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {%- set source_model = metadata_dict.get('source_model') -%}
-        {%- set ldts = metadata_dict.get('ldts') -%}
-        {%- set rsrc = metadata_dict.get('rsrc') -%}
-        {%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
-        {%- set derived_columns = metadata_dict.get('derived_columns') -%}
-        {%- set prejoined_columns = metadata_dict.get('prejoined_columns') -%}
-        {%- set multi_active_config = metadata_dict.get('multi_active_config') -%}
+{%- set source_model = metadata_dict.get('source_model') -%}
+{%- set ldts = metadata_dict.get('ldts') -%}
+{%- set rsrc = metadata_dict.get('rsrc') -%}
+{%- set hashed_columns = metadata_dict.get('hashed_columns') -%}
+{%- set derived_columns = metadata_dict.get('derived_columns') -%}
+{%- set prejoined_columns = metadata_dict.get('prejoined_columns') -%}
+{%- set multi_active_config = metadata_dict.get('multi_active_config') -%}
+{%- set enable_ghost_records = metadata_dict.get('enable_ghost_records') -%}
 
-        {{ datavault4dbt.stage(source_model=source_model,
-                            ldts=ldts,
-                            rsrc=rsrc,
-                            hashed_columns=hashed_columns,
-                            derived_columns=derived_columns,
-                            prejoined_columns=prejoined_columns,
-                            missing_columns=none,
-                            multi_active_config=multi_active_config) }}
+{{ datavault4dbt.stage(source_model=source_model,
+                    ldts=ldts,
+                    rsrc=rsrc,
+                    hashed_columns=hashed_columns,
+                    derived_columns=derived_columns,
+                    prejoined_columns=prejoined_columns,
+                    missing_columns=none,
+                    multi_active_config=multi_active_config,
+                    enable_ghost_records=enable_ghost_records ) }}
+```
 
 <h2>Description</h2>
 
@@ -334,3 +351,6 @@ Learn more about Prejoining [here](https://github.com/ScalefreeCOM/datavault4dbt
 * <b>multi_active_config:</b>
   * <i>multi_active_key</i>: The multi active key(s) inside the source data. The combination of all Business Keys and multi active keys needs to be unique per load date inside the source data.
   * <i>main_hashkey_column:</i> The one hashkey column, that would be unique over the stage when combined with the multi active key(s). Needs to be one of the columns that is generated inside <i>hashed_columns</i> and should be the hashkey of the Hub generated out of the source data.
+
+* <b>enable_ghost_records:</b>
+  * <i>False</i>: By passing False to this parameter no ghost records will be created in the resulting staging table.
