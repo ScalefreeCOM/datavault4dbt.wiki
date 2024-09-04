@@ -41,5 +41,4 @@
 #### "PostgeSQL":PostgreSQL-Specific-Notes
 #### "Exasol":Exasol-Specific-Notes
 #### "Synapse":Synapse-Specific-Notes
-## "Releases":Releases
 
