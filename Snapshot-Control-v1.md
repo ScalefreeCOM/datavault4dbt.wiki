@@ -88,28 +88,30 @@ The duration is always counted from the current date.
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='view') }}
+```
+{{ config(materialized='view') }}
 
-        {%- set yaml_metadata -%}
-        control_snap_v0: 'control_snap_v0'
-        log_logic: 
-            daily:
-                duration: 3
-                unit: 'MONTH'
-            weekly:
-                duration: 1
-                unit: 'YEAR'
-            monthly:
-                duration: 5
-                unit: 'YEAR'
-            yearly:
-                forever: true
-        {%- endset -%}    
+{%- set yaml_metadata -%}
+control_snap_v0: 'control_snap_v0'
+log_logic: 
+    daily:
+        duration: 3
+        unit: 'MONTH'
+    weekly:
+        duration: 1
+        unit: 'YEAR'
+    monthly:
+        duration: 5
+        unit: 'YEAR'
+    yearly:
+        forever: true
+{%- endset -%}    
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+{%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {{ datavault4dbt.control_snap_v1(control_snap_v0=metadata_dict.get('control_snap_v0'),
-                                               log_logic=metadata_dict.get('log_logic')) }}
+{{ datavault4dbt.control_snap_v1(control_snap_v0=metadata_dict.get('control_snap_v0'),
+                                       log_logic=metadata_dict.get('log_logic')) }}
+```
 
 <h2>Description</h2>
 
