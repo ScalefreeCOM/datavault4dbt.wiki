@@ -119,17 +119,19 @@ This macro creates a snapshot table to control snapshot-based tables like PITs a
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='incremental') }}
+```
+{{ config(materialized='incremental') }}
 
-        {%- set yaml_metadata -%}
-        start_date: '2015-01-01'
-        daily_snapshot_time: '07:30:00'
-        {%- endset -%}    
+{%- set yaml_metadata -%}
+start_date: '2015-01-01'
+daily_snapshot_time: '07:30:00'
+{%- endset -%}    
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+{%- set metadata_dict = fromyaml(yaml_metadata) -%}
 
-        {{ datavault4dbt.control_snap_v0(start_date=metadata_dict.get('start_date'),
-                                daily_snapshot_time=metadata_dict.get('daily_snapshot_time')) }}     
+{{ datavault4dbt.control_snap_v0(start_date=metadata_dict.get('start_date'),
+                        daily_snapshot_time=metadata_dict.get('daily_snapshot_time')) }}     
+```
 
 <h2>Description</h2>
 
