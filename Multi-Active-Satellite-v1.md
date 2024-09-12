@@ -1,4 +1,4 @@
-This macro calulates the load end dates for multi active data, based on a multi active attribute. It must be based on a version 0 multi-active satellite, that would then hold multiple records per hashkey+ldts combination.
+This macro calculates the load end dates for multi active data, based on a multi active attribute. It must be based on a version 0 multi-active satellite, that would then hold multiple records per hashkey+ldts combination.
 
 Features: 
 * Calculates virtualized load-end-dates to correctly identify multiple active records per batch
