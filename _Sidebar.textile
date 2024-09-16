@@ -36,6 +36,7 @@
 ### "Multi-Source Entites":Multi-Source-Models
 ### "How To Track Effectivity":Effectivity
 ### "The rsrc_static Attribute":rsrc_static-Attribute
+### "Testing a Data Vault":Testing-a-Data-Vault
 ### Adaper Specific Notes
 #### "RedShift":RedShift-Specific-Notes
 #### "PostgeSQL":PostgreSQL-Specific-Notes
